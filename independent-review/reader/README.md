@@ -4,7 +4,7 @@
 
 [**Read the paper on its own · 30 pages**](wilson-lattice-to-continuum.pdf)
 
-[Main paper in Markdown](wilson-lattice-to-continuum.md) · [Mass-gap appendix in Markdown](mass-gap.md)
+[Complete standalone TeX source](wilson-lattice-to-continuum-with-mass-gap.tex) · [Main paper in Markdown](wilson-lattice-to-continuum.md) · [Mass-gap appendix in Markdown](mass-gap.md)
 
 The first 30 pages give a single account of pure Yang–Mills theory, six-flavor QCD and the two different chiral SU(5) constructions. Theorems I–IV gather the principal results and their quantifiers. Named lemmas make intermediate implications explicit, including several spread across the originals. The paper locates the analytic estimates behind the lemmas and works through their use in the existence argument. Appendix A occupies pages 31–40 of the extended edition. It gives gapped and gapless examples consistent with the manuscripts' low-energy bound and identifies a sufficient estimate for a positive mass gap. This is an independent reader of the informal manuscripts circulated on 27 October and received on 15 November 2026. [October archive](https://github.com/yang-mills-group/OpenAI-informal-20261027) · [November archive](https://github.com/yang-mills-group/OpenAI-informal-20261115)
 
@@ -65,6 +65,15 @@ pandoc wilson-lattice-to-continuum.md --number-sections --pdf-engine=xelatex \
 pandoc wilson-lattice-to-continuum.md mass-gap.md --number-sections --pdf-engine=xelatex \
   -o wilson-lattice-to-continuum-with-mass-gap.pdf
 python3 checks/plaquette.py
+~~~
+
+The complete TeX source supplied for refereeing is generated with the same inputs. Two XeLaTeX passes on that file reproduced all 40 pages of the published PDF, including identical extracted text and rasterized pages at 90 dpi.
+
+~~~sh
+pandoc wilson-lattice-to-continuum.md mass-gap.md --number-sections --standalone \
+  --to=latex --pdf-engine=xelatex -o wilson-lattice-to-continuum-with-mass-gap.tex
+xelatex wilson-lattice-to-continuum-with-mass-gap.tex
+xelatex wilson-lattice-to-continuum-with-mass-gap.tex
 ~~~
 
 The plaquette calculation uses SciPy. For the extractive drafts, supply the two v2 files followed by an output directory. Their SHA-256 values were `fdd0547fb7f5689872af0b13bd524a25714d44dcc3ad97ebdec3c95f7e4e9aff` and `83f1593c9e78937ad27c6cbdee126f04ef9f1ab990a18a12a390fa6bb6c49c8a` respectively. The selector is deterministic. The v9 rewrite, restorations and appendix are authored Markdown. [Passage selector](select_passages.py) · [v2 transcription tool](../scripts/transcription/transcribe.py)
