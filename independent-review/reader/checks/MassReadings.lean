@@ -300,6 +300,25 @@ theorem sectorNormalization_counterexample :
       ¬ (light₁ * heavy₁ = target^2 ∧ light₂ * heavy₂ = target^2 ∧ light₃ * heavy₃ = target^2) := by
   norm_num
 
+/-- A positive nonconstant mass that is affine in the chosen control has
+a negative direct-root residual and a positive reciprocal-root residual. -/
+theorem affineMassControl (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (varies : a ≠ c) (affine : a^2 + c^2 = 2*b^2) :
+    directResidual a b c < 0 ∧ 0 < reciprocalResidual a b c := by
+  have spread : 0 < (a-c)^2 := sq_pos_of_ne_zero (sub_ne_zero.mpr varies)
+  have d : a+c < 2*b := by
+    by_contra! h
+    have sqh : (2*b)^2 ≤ (a+c)^2 :=
+      pow_le_pow_left₀ (by positivity) h 2
+    nlinarith [spread]
+  have rd : directResidual a b c < 0 := by unfold directResidual; linarith
+  refine ⟨rd, ?_⟩
+  have id := deformationResidualIdentity a b c ha hb hc
+  by_contra! h
+  have n := mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ 2*a*b*c by positivity) h
+  have m := mul_neg_of_pos_of_neg (show 0 < a+c by positivity) rd
+  linarith
+
 #print axioms unorderedPairs_count
 #print axioms lossGap
 #print axioms fitMinimizes
@@ -322,5 +341,6 @@ theorem sectorNormalization_counterexample :
 #print axioms directSquareResidual_zero
 #print axioms reciprocalSquareResidual_zero
 #print axioms sectorNormalization_counterexample
+#print axioms affineMassControl
 
 end WilsonReader.MassReadings

@@ -1105,10 +1105,11 @@ reference \(\bar\beta\), the difference between the measured transverse
 gauge stiffness and the running inverse coupling can be made at most
 that tolerance at each retained scale. Each one-step fermion rescaling
 \(w_m\) obeys the same tolerance on \(|w_m-1|\). In the source notation
-the stiffness is \(\beta_m+O_L(p_m^{-1/2})\), where \(p_m\) is the large
-control parameter of the block schedule. The uniform ultraviolet slope
-is \(\beta_m/\log a_m^{-1}\to b_g-6/(2\pi^2)>0\) in the manuscript's
-gauge normalization. The bare masses themselves are nondegenerate on the
+the stiffness is \(\beta_m+O_L(p_m^{-1/2})\), where \(p_m\) is the block
+schedule's large control parameter. With \(b_g\) the pure gauge
+contribution, the uniform ultraviolet slope is
+\(\beta_m/\log a_m^{-1}\to b_g-6/(2\pi^2)>0\) in the manuscript's gauge
+normalization. The bare masses themselves are nondegenerate on the
 selected sequence. At each finite weight the physical quark and
 curvature jets have the ranks of §107. The six diagonal flavor phases
 act on the hierarchy and its set of vacuum evaluations, and a single
@@ -1143,17 +1144,22 @@ Put \(x_i=b_0+b_i\) in dimensionless amplitude units. With \(B_i=y x_i\)
 and \(H_i=H\) one obtains \((|y|^2/H)x_i^2\). With \(B_i=y\) and
 \(H_i=H x_i^2\), one obtains \((|y|^2/H)x_i^{-2}\). The inverse
 assignment requires nonzero \(x_i\); uniform control of an inverse block
-requires a uniform lower singular-value bound. Gauge-covariant mixing,
-the heavy determinant, induced interactions and kinetic normalization
-all enter a continuum realization.
+requires a uniform lower singular-value bound. A quark bilinear mixing
+requires a heavy field of compatible color. A propagating extra flavor
+changes the six-flavor model, and leptons are external to it. Gauge
+covariance, induced interactions, determinant and kinetic normalization
+need independent matching.
 
 For a real symmetric two-mode mass matrix with diagonal entries
 \(0,H_i\) and mixing \(y\), its positive light singular mass is
 \(m_L=(\sqrt{H_i^2+4y^2}-H_i)/2\). Thus \(m_L(H_i+m_L)=y^2\) exactly.
 The familiar \(m_L\simeq y^2/H_i\) treats \(H_i\) as a large \emph{bare
 block entry}. If both arguments are physical singular masses of this
-matrix, their product is exactly \(y^2\), including finite mixing. This
-distinction fixes the observable to use in testing a reciprocal law.
+matrix, their product is exactly \(y^2\), including finite mixing. A
+zero direct light entry must itself be protected or tuned in a Wilson
+regulator with additive mass renormalization. With direct entry
+\(\delta\), the exact product of singular masses becomes
+\(|\delta H_i-y^2|\).
 
 \textbf{Compatibility with the Wilson readings.} In fixed reference
 units write \(M_i^+=C_+x_i^2\) or \(M_i^-=C_-x_i^{-2}\) with positive
@@ -1191,33 +1197,39 @@ readings coincide. If the true residuals are bounded in magnitude by
 \((a-c)^2\le(a+c)\eta_++2abc\,\eta_-\). Thus a resolvable endpoint
 change can rule out simultaneous agreement without fitting the offsets.
 The residuals and endpoint difference must be compared with propagated
-uncertainties. A nonlinear change of the control coordinate can change
-these predictions. Section 103 supplies a bare analytic splitting
-parameter; identifying it across physical cutoffs with this affine
-control is an additional matching problem.
+uncertainties. The ordinary affine-mass control is \(a^2+c^2-2b^2=0\).
+For a nonconstant positive triple it gives \(R_+<0<R_-\), which the
+companion proof also checks. A nonlinear change of the control
+coordinate can change these tests. Section 103 supplies a bare analytic
+splitting parameter; identifying it across physical cutoffs with this
+affine control is an additional matching problem.
 
 \textbf{What the comparison with \(f_\pi\) measures.} For direct and
-reciprocal sectors sharing the same \(x_i\), the family-wise prediction
-is \(M_i^+M_i^-=C_+C_-=S^2\). If \(M_i^+\) is written \((b_0+b_i)^2\) in
-mass units, its partner is \(S^2/(b_0+b_i)^2\). The scale \(S\) has
-units of mass. Randeep Chaudhary defines
-\(A_\ell=\sum_{\ell=e,\mu,\tau}m_\ell/6\) and
-\(A_d=6/\sum_{q=d,s,b}m_q^{-1}\). His §9 gives
-\(\sqrt{A_\ell A_d}=91.75\pm0.46\) MeV and compares it with
-\(f_\pi=92.1\pm0.6\) MeV in the 92 MeV current convention. The lepton
-pole masses and the author's quark running-mass prescription, including
-a light-quark scale near 2 GeV, are part of the comparison. Summing an
-exact family-wise reciprocal law would give \(S^2=A_\ell A_d\). For a
-check in arbitrary common mass units take light readings \((9/2,3/2,1)\)
-and heavy readings \((1,2,4)\). Their sum divided by the heavy
-reciprocal sum equals \(4\), exactly the sector normalization for
-\(S=2\). Their paired products are \(9/2,3,4\). Even exact agreement of
-the reported sector scale leaves an individual reciprocal model test to
-perform. A common rescaling \(m_q\mapsto c\,m_q\) sends this inferred
-\(S\) to \(\sqrt c\,S\) with fixed lepton inputs. Fixing the matching
-scheme and scale independently is necessary for a prediction.
+reciprocal sectors sharing \(x_i\), the family-wise prediction is
+\(M_i^+M_i^-=C_+C_-=S^2\). With amplitudes in square-root mass units, a
+direct mass \((b_0+b_i)^2\) has partner \(S^2/(b_0+b_i)^2\). Randeep
+Chaudhary's sector scales are \(A_\ell=\sum_{\ell=e,\mu,\tau}m_\ell/6\)
+and \(A_d=6/\sum_{q=d,s,b}m_q^{-1}\). The inputs \(313.856\) and
+\(26.657\) MeV in his §2.1 give \(\sqrt{A_\ell A_d}=91.47\) MeV. His §9
+uses \(313.85\) and \(26.82(27)\) MeV and calls \(91.75(46)\) MeV versus
+\(f_\pi=92.1(6)\) MeV a candidate equality. The uncertainty is
+conditional on his mass prescription, including lepton pole masses and a
+light-quark reference near 2 GeV. Under a common rescaling
+\(m_q\mapsto c\,m_q\) the inferred scale changes by \(\sqrt c\). A
+ten-percent rescaling would move 91.75 MeV by about 4.5 MeV.
 \href{https://ijqf.org/wp-content/uploads/2026/09/QS2026v8n3p22.pdf\#page=14}{Chaudhary,
-§§2.1 and 9, pp.~377, 385}
+pp.~377, 385 and numerical inputs}
+
+The individual test can be run on those inputs. Exact positive
+reciprocity pairs the two ordered spectra in reverse. With
+\((m_d,m_s,m_b)=(4.70,93.46,4200)\) MeV, the three scales
+\(\sqrt{m_e m_b},\sqrt{m_\mu m_s},\sqrt{m_\tau m_d}\) are \(46.33\),
+\(99.37\) and \(91.39\) MeV. Thus the numerical agreement concerns the
+sector normalizations. It does not extend to a single family-wise pivot
+for these data and this prescription. Changing quark mass schemes or
+postulating additional mixings would require explicit matching. The
+companion Lean calculation illustrates the same logical distinction with
+exact rational inputs.
 
 To test \(S=f_\pi\) on a lattice one needs two independent readings. The
 calibrated Ward currents give quark masses. At the physical comparison
@@ -1645,20 +1657,17 @@ partial stress has a separated witness. Identifying that witness with a
 \emph{specified} curvature--quark force vector requires the two extra
 comparisons in Proposition 109.2. A choice of coordinates making the
 matrix look like a tree-level force law would not suffice. In particular
-the loss of six conservation laws follows from the proven rank statement
-even when identification with a preassigned force probe is conditional.
-Momentum exchange, the graded-local baryon and the Ward masses are
-supported by different measurements of the same theory. (November,
-§§109--114.)
+the loss of six conservation laws follows from the reported rank
+statement even when identification with a preassigned force probe is
+conditional. Momentum exchange, the graded-local baryon and the Ward
+masses are supported by different measurements of the same theory.
+(November, §§109--114.)
 
-In the ordinary-pion test the action and all sea masses are held fixed
-under an off-diagonal axial rotation. Its flavor trace vanishes. The
-anticommuting kinetic term, commuting Wilson term and variations of
-spectators give the finite identity. Contact terms drop on separated
-supports. A measured coefficient needs a nonzero limiting denominator,
-whereas the field identity needs the remaining Wilson insertion
-controlled for every spectator. (November, §108, eqs. 108.1--108.6,
-108.21.)
+In the ordinary-pion Ward variation the action and all sea masses are
+fixed. The off-diagonal axial generator has zero flavor trace. Contact
+terms drop at separated supports, but the Wilson remainder must vanish
+against every spectator to justify the local field identity. (November,
+§108, eqs. 108.1--108.6, 108.21.)
 
 \textbf{A check on the submitted QCD target.} The authentic Lean
 definition \texttt{Signals.loss} uses 30 ordered off-diagonal readings,
@@ -1672,9 +1681,11 @@ within the target's raw error allowance. This is a counterexample for
 mass inference from the fit alone. Realizing a perturbed data set as
 physical currents requires the separate PCAC and field conditions.
 Inspect the raw pair residuals before the density rescalings of (108.17)
-when testing a constituent model. The target contains a chosen family
-with calibrated masses and currents. A pion pole, its residue and a mass
-response along an independently prescribed family are additional
+when testing a constituent model. The target asks for a chosen family
+with calibrated masses and currents. The release proves its goal
+separately as \texttt{YM.Massive.interacting\_six}. Our loss check
+imports the actual target definitions. A pion pole, its residue and a
+mass response along an independently prescribed family are additional
 observables.
 \href{https://github.com/yang-mills-group/OpenAI-QCD-20261104/blob/53f81cafe5cb9cd18cd0d5b49b8364cce50a0fe7/proof/YM/Massive/Target/Physics.lean\#L59}{QCD
 target definitions}
@@ -1778,22 +1789,22 @@ carrying all stated tests \\
 in wording from the October 27 informal Theorem 4.2. The Lean
 proposition \texttt{YangMills.JointExistence} already quantifies over
 \emph{every} strictly increasing input period sequence. November
-subsequently states that quantifier explicitly in prose. Our proof
-\texttt{WilsonReader.continuumExistence} constructs the public witness
-from \texttt{YM.Nonperturbative.existence}, a proved theorem in the
-archived development at revision \texttt{3456e5e75cf8}, with the Wilson,
-reconstruction, OPE and trace bridge lemmas. The public regularity
-clause asks for some positive logarithmic slope. Keeping the witness of
-the lower-level estimate in the construction also gives the explicit
-slope \(11C_A/(24\pi^2)\) for the very same Wilson family, uniformly in
-the period. All four final conclusions refer to its hierarchy on the
-requested refinement. Lean reported \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound} for this proof. An
-independent kernel replay checked 93,999 project declarations reachable
-from the original public theorem and its SU(2) realization. This
-verifies specific formal statements and imports. Checking the
-correspondence between those definitions and each natural-language
-theorem is a further mathematical task.
+subsequently states that quantifier explicitly in prose. The archived
+solution already proves that public proposition. Our refinement
+constructs its witness from \texttt{YM.Nonperturbative.existence}, a
+proved theorem in the archived development at revision
+\texttt{3456e5e75cf8}, with the Wilson, reconstruction, OPE and trace
+bridge lemmas. The public regularity clause asks for some positive
+logarithmic slope. Keeping the witness of the lower-level estimate in
+the construction also gives the explicit slope \(11C_A/(24\pi^2)\) for
+the very same Wilson family, uniformly in the period. All four final
+conclusions refer to its hierarchy on the requested refinement. Lean
+reported \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} for this proof. An independent kernel replay checked
+93,999 project declarations reachable from the original public theorem
+and its SU(2) realization. This verifies specific formal statements and
+imports. Checking the correspondence between those definitions and each
+natural-language theorem is a further mathematical task.
 \href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Nonperturbative/Headlines.lean\#L19}{Archived
 theorem}
 
@@ -1806,7 +1817,7 @@ higher-dimensional application, plaquette incidence and the Haar-ball
 comparison are supplied in the paper. The SU(2) table is a numerical
 cross-check of an exact integral. Neither the spectral criterion nor the
 formal existence theorem supplies a positive four-dimensional mass gap.
-\href{https://github.com/arivero/OpenAI-YM-20261028/tree/independent-review/independent-review/reader/checks}{Companion
+\href{https://github.com/arivero/OpenAI-YM-20261028/tree/26309de1f230707e4767aa5c653855f0b9adbb68/independent-review/reader/checks}{Companion
 proofs and outputs}
 
 \subsection{Bibliography}\label{bibliography}
@@ -1852,38 +1863,25 @@ proofs and outputs}
   · \href{https://doi.org/10.1103/PhysRevD.100.114514}{Mai et al.}
 \end{itemize}
 
-\subsubsection{Locating the proof steps in the
-originals}\label{locating-the-proof-steps-in-the-originals}
+\subsubsection{Locating the proofs in the
+originals}\label{locating-the-proofs-in-the-originals}
 
-The section numbers coincide through massive QCD. The October and
-November chiral constructions require different passages.
+\textbf{Pure gauge.} The section numbers agree in both editions. For
+exact blocking, tuning and the fixed-period limits use §§7--19, 34. For
+stencils, null fields and derivatives use §§21--23, 28--32. Rotations,
+vacuum selection and low energies occupy §§36--46. OPE detectors and
+nested products are in §§50, 61--73, with the common subsequence and
+detector inversion explicit in November Propositions 69.1 and 71.3.
+Subtraction, contacts and the spectral trace test are in §§79--93.
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4286}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5714}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Argument
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Original sections
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Block step, tuning and fixed-period limits & Both §§7--19, 34 \\
-Stencils, null fields and derivatives & Both §§21--23, 28--32 \\
-Rotations, vacua and low energies & Both §§36--46 \\
-OPE detectors and nested products & Both §§50, 61--73. November Props.
-69.1, 71.3 \\
-Subtraction, contacts and trace spectrum & Both §§79--93 \\
-Determinants, mass splitting and currents & Both §§98--104, 108 \\
-QCD stress and graded reconstruction & Both §§109--114 \\
-Chiral phase and reflection positivity & October §§119--120, 125--131.
-November §§117, 119--125 \\
-Chiral vacuum, currents and running & October §§139--149. November
-§§121--122, 131--140 \\
-\end{longtable}
+\textbf{Massive QCD.} Both editions treat the determinants and mass
+splitting in §§98--104, the mass readings in §108, and the stress and
+graded reconstruction in §§109--114.
+
+\textbf{Chiral SU(5).} The October phase and positivity arguments are in
+§§119--120, 125--131, followed by the current and running measurements
+in §§139--149. The corresponding November constructions are in §§117,
+119--125, 121--122 and 131--140.
 
 \clearpage
 \appendix
@@ -2322,13 +2320,13 @@ parameter becomes small and the one-loop candidate scale again becomes
 exponentially small. Along paths with \(\hbar g_R^2\to\infty\) even the
 weak-coupling premise of this extrapolation fails. On a \emph{fixed
 finite pure gauge lattice} the normalized law in that last case tends to
-Haar, as the plaquette calculation shows. On a periodic SU(2) lattice in
-more than four dimensions the theorem in §2 exhibits this order
-dependence even for the trace around a fixed physical rectangle.
-Establishing a trajectory from a strong bare ensemble to the desired
-continuum theory requires uniform comparisons across many scales.
-Sending a finite number of links to Haar and removing the continuum
-ultraviolet cutoff are distinct limiting operations.
+Haar, as the plaquette calculation shows. Section 2 distinguishes the
+\(D>4\) plaquette obstruction from the perimeter suppression of a bare
+fixed-size rectangle, which already occurs at fixed bare coupling in
+\(D=4\). Establishing a trajectory from a strong bare ensemble to the
+desired continuum theory requires uniform comparisons across many
+scales. Sending a finite number of links to Haar and removing the
+continuum ultraviolet cutoff are distinct limiting operations.
 
 A frequency gap is a property of one fixed vacuum theory. To follow it
 as \(\hbar\) changes would require common field units, a family of

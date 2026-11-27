@@ -38,6 +38,7 @@ All-pairs fit, direct and reciprocal mass laws, finite empirical tests
 'WilsonReader.MassReadings.sectorNormalization_counterexample' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'WilsonReader.MassReadings.affineMassControl' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Projection and symmetric residual on the authentic November QCD target
 'QCDTargetReadings.blind_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -87,3 +88,7 @@ hbar       g=1       g=h^(-1/4)   g=h^(-1/2)   g=h^(-3/4)
  0.0001    0.0001500     0.0149621     0.7598063     0.9975000
 D=5, a=0.0001, hbar=a^(1/2): full-torus mean cost >= 0.852143789
 D=5, a=0.0001, hbar=a^2:     full-torus mean cost <= 0.001568286
+
+Numerical source check (Chaudhary, published pp. 377, 385 and numerical inputs)
+Square roots of the products of sector normalizations: 91.46835, 91.74670 MeV
+Reverse-paired scales with quoted quark inputs 4.70, 93.46, 4200 MeV: 46.32705, 99.37219, 91.38693 MeV
