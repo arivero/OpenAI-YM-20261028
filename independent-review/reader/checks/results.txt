@@ -1,16 +1,17 @@
-New proof of the public pure-gauge existence statement
+Complete October public existence with an explicit one-loop slope
+'WilsonReader.continuumExistenceWithSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.continuumExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Iteration, common refinements and extension to every test
+Common refinements and extension to every test
 'WilsonReader.Assembly.iterateRemainderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.Assembly.commonPeriodRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.Assembly.refinementOnAllTests' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Replay of the archived pure-gauge proof
+Kernel replay of the archived pure-gauge proof
 OWN_REPLAY_START projectDecls=93999 externalRefs=14112 baseModules=10910
 OWN_REPLAY_PASS projectDecls=93999 seconds=677
 
-All-pairs mass fit and squared-mass tests
+All-pairs fit, direct and reciprocal mass laws, finite empirical tests
 'WilsonReader.MassReadings.unorderedPairs_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.MassReadings.lossGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.MassReadings.fitMinimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,19 +22,43 @@ All-pairs mass fit and squared-mass tests
 'WilsonReader.MassReadings.sqrtRecoveredMass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.MassReadings.squareMassDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.MassReadings.recoveredMassDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WilsonReader.MassReadings.tripletMomentRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.directInverseMassProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.recoverInverseSquareMasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.pairedFitsMassProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.sqrtRecoveredInverseMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.inverseSquareMassDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.seesawLightMassIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.deformationResidualIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.deformationResidualBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.zeroDeformationResiduals_imply_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WilsonReader.MassReadings.directSquareResidual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.reciprocalSquareResidual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.sectorNormalization_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Projection and symmetric residual on the authentic November QCD target
+'QCDTargetReadings.blind_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCDTargetReadings.fourEdge_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCDTargetReadings.fourEdge_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCDTargetReadings.fit_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCDTargetReadings.arbitrary_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCDTargetReadings.tolerance_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QCDTargetReadings.target_has_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Finite-measure semiclassical limit and critical scaling
 'ClassicalLimit.finite_measure_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalLimit.critical_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalLimit.finite_measure_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Uniform Gibbs energy inequality from a low-action event
+Uniform Gibbs energy inequality
 'WilsonReader.GibbsEnergy.gibbsEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.GibbsEnergy.energyPerPlaquette_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.GibbsEnergy.energyPerPlaquette_le_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-One-link strong-coupling comparison and five-dimensional noncommuting limits
+One-link comparison and five-dimensional limits
 'HigherDimension.joint_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HigherDimension.normalized_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HigherDimension.beta5_fixed_h' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,7 +67,18 @@ One-link strong-coupling comparison and five-dimensional noncommuting limits
 'HigherDimension.strong_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HigherDimension.weak_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Independent quadrature, Bessel evaluation and bounds at fixed five-dimensional spacing
+Spectral counterexample and susceptibility implications
+'WilsonReader.SpectralReadings.lowWeightBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.SpectralReadings.noEmptyPositiveBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.SpectralReadings.exactHeatReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.SpectralReadings.totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.SpectralReadings.emptyBand_of_susceptibilityBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WilsonReader.SpectralReadings.normalizedCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.SpectralReadings.collectiveReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Haar quadrature, Bessel evaluation and full-torus bounds
 hbar       g=1       g=h^(-1/4)   g=h^(-1/2)   g=h^(-3/4)
       1    0.7598063     0.7598063     0.7598063     0.7598063
     0.1    0.1458147     0.4148756     0.7598063     0.9212704

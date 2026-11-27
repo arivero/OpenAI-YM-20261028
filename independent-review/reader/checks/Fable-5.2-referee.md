@@ -2,6 +2,8 @@
 
 Claude Code 2.1.332 dispatched a named referee subagent on 27 November 2026. The recorded model for the referee was `claude-fable-5-2`. It read the complete 2,431-line TeX file, including the ten-page appendix, and consulted the source passages listed below. The reviewed source compiles to the 40-page PDF. Its SHA-256 was checked independently, and all 40 pages matched the published PDF in extracted text and raster comparison. [Exact reviewed TeX](https://github.com/arivero/OpenAI-YM-20261028/blob/c1faaa1cfa6003fbeb2cf594237303828409ac43/independent-review/reader/wilson-lattice-to-continuum-with-mass-gap.tex)
 
+This report concerns the archived first submission. The revised reader and its [response to the referee](revision-response.md) address the subsequent scientific scope clarification.
+
 The report below is the child referee's response. Local path prefixes in its identification have been shortened. The editorial verification following the report was written separately.
 
 ---

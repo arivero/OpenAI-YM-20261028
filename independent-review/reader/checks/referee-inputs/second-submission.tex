@@ -1,0 +1,2462 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  american,
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{xcolor}
+\usepackage[left=1.14in,right=1.14in,top=0.95in,bottom=1.0in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Pagella}
+  \setmathfont[]{TeX Gyre Pagella Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[]{TeX Gyre Pagella}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small From the Wilson lattice to continuum gauge fields}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={From the Wilson lattice to continuum gauge fields},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{From the Wilson lattice to continuum gauge fields}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Pure Yang--Mills theory, six-flavor QCD and chiral SU(5)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\setstretch{1.13}
+\textbf{Abstract.} Two informal OpenAI manuscripts report constructions
+of four-dimensional pure Yang--Mills theory, massive six-flavor QCD and
+chiral SU(5) from a Wilson lattice. We trace the estimates and choices
+of cutoffs, volumes and vacua behind their claims, including
+perturbative matching and the distinct chiral regulators. We give two
+tests of scope. At fixed dimensionful bare coupling in SU(2), an
+elementary plaquette has noncommuting semiclassical and mesh limits in
+\(D>4\). A bare loop of fixed physical perimeter can show order
+dependence already in \(D=4\). For QCD we show how direct and reciprocal
+square mass laws enter a Gaussian elimination and the calibrated Ward
+measurements, and what would be needed to identify their seesaw scale
+with the pion decay constant. The source theorems, our finite-regulator
+calculations and the exact scope of the Lean checks are identified
+separately. A positive mass gap in four-dimensional pure Yang--Mills
+remains open.
+
+\section{A question at two points}\label{a-question-at-two-points}
+
+Place two small squares on a four-dimensional lattice with their centers
+a fixed physical distance apart. Carry a color vector around each square
+and take the trace of its return map. Each trace is a number one can
+average. As the mesh shrinks, the squares also shrink, so even the
+meaning of measuring the \emph{same} local quantity changes. A square in
+a smooth classical field differs from the identity by an amount set by
+its area. The quantum integral averages over rough fields, and a product
+of squares can acquire contributions with the same symmetries as a
+simpler observable, including a constant. A continuum two-point function
+requires a rule for subtracting and normalizing these contributions at
+every mesh.
+
+The authors prescribe a reading at a fixed physical length and choose a
+microscopic observable that reproduces it after block integration.
+Further insertions, normalized in the same way, give a hierarchy of
+Euclidean correlations. Reflection positivity, spacetime symmetry and
+estimates for continuation in time give its relativistic vacuum
+representation.
+
+The pure gauge input is a compact matrix gauge group \(G\) with
+non-Abelian simple Lie algebra \(\mathfrak g\) and a fixed faithful
+unitary representation. The lattice is a periodic Euclidean
+four-dimensional box. The matter theories have different inputs. QCD has
+gauge group SU(3) and six massive Dirac fields in its fundamental
+representation. The chiral theory has gauge group SU(5) and left-handed
+Weyl matter in \(\overline{\boldsymbol 5}\oplus\boldsymbol{10}\). Color
+appears in the regulator in all three cases. The fields ultimately
+reconstructed are gauge invariant. For instance, a QCD baryon is a local
+fermionic color singlet, whereas the SU(5) observable algebra studied
+here has even fermion parity.
+
+The mesh \(a\) is the shortest lattice length, the reference length
+fixes the field and coupling units, and \(R\) is the period. A fourth
+length \(r\) will shrink a cluster of \emph{continuum} insertions. Pure
+gauge theory first takes a full mesh limit at prescribed \(R\), then a
+subsequence of periods. QCD and chiral SU(5) each specify a different
+lattice sequence and vacuum selection.
+
+The Yang--Mills group archived these as OpenAI's informal submissions of
+27 October and 15 November 2026. Sections 1--114 share their
+organization. November sharpens the pure gauge limit and changes the QCD
+mass fit. It replaces the chiral construction. We report the source
+theorems and exhibit the intermediate implications required to use them.
+The long analytic estimates are cited inputs. The finite-regulator,
+mass-fit and spectral calculations below can be checked within this
+paper. (October, §§4, 96, 116. November, §§4, 96, 115.)
+
+For two fields smeared in disjoint physical balls, the joint site sum
+has weight \(a^8\) in four dimensions. For \(n\) insertions it has
+weight \(a^{4n}\) and takes any compact smooth joint test supported off
+pairwise collisions. On a torus use a cell containing the test support,
+with kernel separation measured modulo the period. The renormalized sums
+define a distribution there. The fixed-period estimates also control its
+kernels and derivatives on separated compact sets. (November, §§3--4,
+23, 29.)
+
+The authors generally set \(\hbar=1\). We use \(c=1\), keep \(\hbar>0\),
+and write the connection so that parallel transport depends on \(A\) and
+the classical gauge action is \(S_0[A]/g^2\). Here \(g\) is the
+\emph{classical} coupling at the specified scale. The dimensionless
+parameter multiplying quantum fluctuations is \[
+                 \lambda=\hbar g^2,\qquad u=\sqrt{\lambda}.
+\] Thus the manuscripts' small coupling in quantum units is \(u\).
+Classical fields in this convention use inverse-length coordinates. A
+physical energy \(E_{\rm phys}\) generates time translations with
+frequency \(E_{\rm phys}/\hbar\). This last conversion will matter for a
+gap and for what one elects to hold fixed in a mass limit. (Both
+editions, §2, p.~12.)
+
+\section{The Wilson integral at several
+resolutions}\label{the-wilson-integral-at-several-resolutions}
+
+Assign a group element \(U_e\) to each positively oriented link and its
+inverse to the reversed link. The product \(U_p\) around an elementary
+plaquette \(p\) changes by conjugation under a sitewise gauge
+transformation. Its trace therefore defines a gauge-invariant cost. In
+the representation of dimension \(d_\rho\), write \[
+ s(U)=1-\frac{1}{d_\rho}\operatorname{Re}\operatorname{Tr}U,\qquad
+ d\mu_{a,R}(U)=\frac{1}{Z_{a,R}}
+       \exp\!\left[-\beta\sum_p s(U_p)\right]\prod_e dU_e .
+\] Here \(dU_e\) is normalized Haar measure. The normalization
+\(Z_{a,R}\) is a finite integral. Near the identity, \(s\) is quadratic
+in the infinitesimal curvature. With the representation metric
+\(-\operatorname{ReTr}(XY)/d_\rho\), we absorb the gauge normalization
+in \(g_{\rm bare}\) so \(\beta=1/(\hbar g_{\rm bare}^2)\). Below,
+\(\kappa\) displays the conversion to a differently normalized \(g_D\).
+Finer lattices require a different bare value of \(\beta\) to produce a
+fixed gauge response at the reference length.
+
+\textbf{An exact change of resolution.} Transport candidate fine paths
+to common endpoints. For closely agreeing paths use a smooth group
+average. Otherwise sample one transport. The resulting conditional law
+\(K(dV\mid U)\) for the coarse links includes the choices shared by
+neighbors. Integrating \(\mu(dU)K(dV\mid U)\) over \(V\) recovers the
+original law, and integrating over \(U\) gives the coarse law on all
+configurations. (Both editions, §§6--7.)
+
+Coarse integration produces interactions on connected sets of
+plaquettes. The authors retain the normalization and leading curvature
+terms and bound the corrections by summing their magnitudes over regions
+containing a fixed site. An exponential weight in the number of covering
+neighborhoods pays for the number of possible regions. The resulting
+local norm is independent of the size of the torus.
+
+Small and large fluctuations enter this argument in different ways.
+Where the local curvature and the mismatch with the proposed coarse
+links are small, one fixes a tree gauge in a local window and expands
+around a stationary connection. Its quadratic fluctuations supply a
+Gaussian reference. Where a test fails, the nearby links are integrated
+directly with Haar measure. Local energy costs suppress such regions
+even after their placements have been summed. At a threshold \(t\) large
+compared with the fluctuation size \(u=\beta^{-1/2}\), the weighted
+contribution of new large-field corrections is bounded at one step by
+\(\exp[-c(t/u)^2]\). A smooth-field approximation alone would omit these
+configurations. (Both editions, §6, eq. 6.3, and §§8--12.)
+
+The old regular remainder contracts and integration generates a new one.
+The quadratic curvature coefficient must be kept separately because its
+successive shifts accumulate. The stationary fluctuation determinant
+supplies the leading shift. The quantitative induction below controls
+the errors in the resulting trajectory of exact measures. (Both
+editions, §§13--19.)
+
+Write \(a_0=1\) and \(a_{m-1}=L_m a_m\) on the prescribed schedule. In
+the normalization with adjoint Casimir \(C_A\) the result for the fitted
+scalar inverse coupling is \[
+ \beta_m=\bar\beta+\frac{11 C_A}{24\pi^2}\log(a_m^{-1})
+                 +o\!\left(\log(a_m^{-1})\right).
+\] The positive sign means that \(u_m=\beta_m^{-1/2}\) decreases toward
+shorter distances. The chosen schedule is common to the boxes. At each
+allowed cutoff and period the bare parameter is tuned to give
+\(\beta_0=\bar\beta\) at unit length. It can depend on both cutoff and
+period. The uniqueness asserted for this tuning is within the admitted
+real trials. Uniqueness of the resulting infinite-volume theory is a
+separate question. (November, Def. 4.1, Thm. 4.2 and Prop. 34.1.)
+
+Complex disks for the coupling control derivatives when comparing
+different ultraviolet starting meshes tuned to the same coarse reading.
+The normalized density data allow a common analytic neighborhood. For
+normalized correlations the radius may depend on period and fields while
+remaining independent of the top mesh. (November, §§17--19 and Prop.
+34.1.)
+
+\subsection{Holding the classical coupling
+fixed}\label{holding-the-classical-coupling-fixed}
+
+\textbf{Finite-lattice concentration lemma.} Fix the mesh, period,
+group, representation and \(g>0\). Let \(S_0(U)=\sum_p s(U_p)\) and let
+\(\nu\) be normalized product Haar measure. The classical minimum is
+zero. For every \(\varepsilon>0\) put
+\(c_\varepsilon=\nu\{S_0<\varepsilon/2\}\). This is positive because the
+identity-link configuration has zero action and a neighborhood of it has
+positive measure. Then \[
+ \mu_{\hbar,g}\{S_0\ge\varepsilon\}
+     \le c_\varepsilon^{-1}
+        \exp\!\left(-\frac{\varepsilon}{2\hbar g^2}\right)
+            \longrightarrow 0\qquad(\hbar\downarrow0).
+\]
+
+\emph{Proof.} The numerator is at most
+\(\exp[-\varepsilon/(\hbar g^2)]\). The denominator is at least
+\(c_\varepsilon\exp[-\varepsilon/(2\hbar g^2)]\) by integration on the
+stated neighborhood. Division proves the inequality. At fixed finite
+volume the configuration space is compact. Each accumulation measure is
+supported on the zero-action set. A continuous observable equal to a
+constant on that set has expectation tending to that constant, by
+compactness and the tail estimate. Distinct flat holonomies around a
+periodic cycle can survive, so the assertion permits more than one flat
+gauge orbit. This is an additional consequence of the finite Wilson law.
+It requires neither an expansion nor the infinite-volume theorem.
+
+This estimate holds at fixed mesh and period. Its Haar-volume constant
+changes when either regulator is removed. Theorem 4.2 selects trajectory
+data with a sufficiently large reference inverse coupling \(\bar\beta\).
+Proposition 34.1 gives local analytic variation near that choice for its
+fixed prescriptions. We use no claim that an independently specified
+family \(\bar\beta(\hbar)=1/(\hbar g_R^2)\) is admissible for every
+\(\hbar\), or that its field coordinates, phases and bounds are uniform.
+A semiclassical limit of the reconstructed continuum theories at fixed
+\(g_R\) would need those additional controls.
+
+\textbf{A check with the actual SU(2) plaquette integral.} Take four
+independent links around one plaquette with free boundary. Their product
+has Haar law before weighting. Write its eigenvalues as
+\(e^{\pm i\theta}\). The normalized class measure is
+\((2/\pi)\sin^2\theta\,d\theta\), \(0\le\theta\le\pi\), and
+\(s=1-\cos\theta\). For \(k=1/\lambda\) direct angular integration gives
+\[
+ Z(k)=\frac{2}{k}e^{-k}I_1(k),\qquad
+ \langle s\rangle=-\frac{d}{dk}\log Z(k)=1-\frac{I_2(k)}{I_1(k)} .
+\] The modified Bessel functions here can be defined by
+\(I_n(k)=\pi^{-1}\int_0^\pi e^{k\cos\theta}\cos(n\theta)\,d\theta\) for
+integer \(n\). This also yields the result by integration by parts. We
+evaluated the Haar integral by adaptive quadrature in \(s\) rescaled by
+\(\min(\lambda,1)\), and compared each entry with the scaled Bessel
+ratio (relative tolerance \(2\times10^{-10}\), absolute
+\(2\times10^{-15}\)). The table rounds to seven decimals. The observable
+is the dimensionless plaquette cost. One plaquette is sufficient to test
+the limit and does not model an infinite-volume spectrum.
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\(\hbar\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(g=1\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(g=\hbar^{-1/4}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(g=\hbar^{-1/2}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(g=\hbar^{-3/4}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & .7598063 & .7598063 & .7598063 & .7598063 \\
+\(.1\) & .1458147 & .4148756 & .7598063 & .9212704 \\
+\(.01\) & .0149621 & .1458147 & .7598063 & .9750104 \\
+\(.001\) & .0014996 & .0470468 & .7598063 & .9920946 \\
+\(.0001\) & .0001500 & .0149621 & .7598063 & .9975000 \\
+\end{longtable}
+
+\textbf{Corollary (competing limits).} With \(g=c_1\hbar^{-\alpha}\) and
+\(c_1>0\), \(\lambda=c_1^2\hbar^{1-2\alpha}\). For \(\alpha<1/2\) the
+finite system concentrates on minima. At \(\alpha=1/2\) the full pure
+gauge lattice law is exactly constant along the path. For \(\alpha>1/2\)
+the weight tends uniformly to one on a fixed finite lattice, and the
+measure tends to product Haar. In particular a growing classical
+coupling can exactly offset, undercompensate or overcompensate the
+semiclassical suppression. In the SU(2) example the small-\(\lambda\)
+cost is asymptotic to \(3\lambda/2\) and its Haar limit is one. These
+outcomes concern the bare finite-regulator law. Following a renormalized
+coupling toward the ultraviolet is a different path through the
+parameters.
+
+\subsection{A counterexample above four
+dimensions}\label{a-counterexample-above-four-dimensions}
+
+\textbf{Plaquette theorem (noncommuting limits above four dimensions).}
+Fix \(D>4\), physical period \(R\), a positive dimensionful classical
+bare coupling \(g_D\), and \(a=R/n\) with integer \(n\ge3\). Use the
+defining two-dimensional irreducible representation of SU(2). On the
+isotropic periodic torus let \(M_n(\hbar)\) be the expectation of
+\(s(U_p)=1-\tfrac12\operatorname{Re}\operatorname{Tr}U_p\) for one
+elementary plaquette. Then \[
+ \lim_{\hbar\downarrow0}\lim_{n\to\infty} M_n(\hbar)=1,\qquad
+ \lim_{n\to\infty}\lim_{\hbar\downarrow0} M_n(\hbar)=0 .
+\] This example uses the full periodic Wilson measure with shared links.
+In these conventions the Boltzmann weight is
+\(\exp[-\beta\sum_p s(U_p)]\), with \[
+       \beta=\frac{\kappa\,a^{D-4}}{\hbar g_D^2},\qquad \kappa>0 .
+\] The power of \(a\) follows because a smooth plaquette cost is of
+order \(a^4F^2\) while the number of plaquettes per physical volume is
+of order \(a^{-D}\). The constant \(\kappa\) fixes the normalization of
+\(g_D\). The standard five-dimensional SU(2) convention gives
+\(\kappa=4\). \href{https://arxiv.org/pdf/0911.3609\#page=2}{Kurkela, de
+Forcrand and Panero, eq. 2.2}
+
+\emph{Refinement first.} Condition on all links except one edge of
+\(p\). There are \(2(D-1)\) distinct incident plaquettes since
+\(n\ge3\). Each costs between zero and two, so the normalized
+conditional density \(\rho\) with respect to Haar lies between
+\(e^{-b_D\beta}\) and \(e^{b_D\beta}\), where \(b_D=4(D-1)\). Haar
+averaging that link makes \(U_p\) Haar. The defining representation has
+zero Haar mean, so its mean cost is one. Since \(|s-1|\le1\),
+conditional averaging and then averaging the other links gives \[
+       |M_n(\hbar)-1|\le e^{b_D\beta}-1,\qquad M_n(\hbar)\ge e^{-b_D\beta}.
+\] The constants are independent of the number of sites. At fixed
+\(\hbar>0\), refinement sends \(\beta\) to zero. This proves the first
+iterated limit.
+
+\emph{Classical limit first.} Write \(N_e=Dn^D\), \(N_p=\binom D2 n^D\)
+for the numbers of positive links and unoriented plaquettes. Let
+\(v_\eta>0\) be the Haar volume of a ball of radius \(\eta\) around the
+identity in Hilbert--Schmidt norm divided by \(\sqrt{2}\). Write
+\(d(U,I)=\|U-I\|_{\rm HS}/\sqrt2\), so \(s(U)=d(U,I)^2/2\). If all links
+lie in the ball, the triangle inequality on a product of four unitaries
+gives \(s(U_p)\le8\eta^2\). Hence \[
+ Z(\beta)\ge v_\eta^{N_e}e^{-8\beta N_p\eta^2}.
+\] Set \(f=-\log Z/N_p\). Symmetry gives \(f'=M_n\), and
+\(f''=-\operatorname{Var}(\sum_p s)/N_p\le0\). Since \(f(0)=0\),
+concavity gives \(f'(\beta)\le f(\beta)/\beta\). Thus, uniformly in
+\(n\), \[
+       0\le M_n(\hbar)\le 8\eta^2+
+                    \frac{2|\log v_\eta|}{(D-1)\beta}.
+\] First send \(\beta\) to infinity and then \(\eta\) to zero. At fixed
+mesh this is the \(\hbar\downarrow0\) limit. It proves the second
+assertion. The upper bound and the earlier lower bound together give a
+sharp criterion along varying meshes. The mean plaquette cost tends to
+zero \textbf{if and only if} \(\hbar g_D^2/a^{D-4}\to0\).
+
+For example, in \(D=5\) take \(\hbar=\hbar_0(a/R)^p\). Both \(p=1/2\)
+and \(p=2\) send \(\hbar\) to zero. The first gives mean cost one and
+the second gives zero. At \(p=1\) the lattice inverse coupling stays
+fixed and the conditional lower bound keeps the cost away from zero. In
+units \(R=\kappa=g_D^2=\hbar_0=1\), take \(a=10^{-4}\). The first path
+gives \(M_n>0.852\) and the second gives \(M_n<0.00157\). The upper
+bound uses \(\eta=0.01\) and the SU(2) ball volume
+\(v_\eta=(\theta-\sin\theta\cos\theta)/\pi\), with
+\(\theta=2\arcsin(\eta/2)\). These bounds concern the entire periodic
+torus. In general the dividing power is \(p=D-4\). Four dimensions are
+marginal in this engineering argument; there the manuscripts control
+logarithmic running. Holding a renormalized coupling fixed would require
+a map to these bare parameters. Different tuning, dimensional reduction
+and other ultraviolet completions remain outside this counterexample.
+
+\textbf{Bare loops in four and higher dimensions.} Let a simple
+contractible rectangle have a straight side containing \(L\) links, with
+\(L\to\infty\) at fixed physical side length. No elementary plaquette
+contains two links of that collinear side. Conditional on its complement
+the links are independent. Each conditional law has a Haar component of
+weight \(d=\exp[-b_D\beta]\). Since the Haar mean of a defining
+representation matrix is zero, the conditional mean link has operator
+norm at most \(1-d\). The remaining parallel transports are unitary.
+Multiplication along the side therefore bounds the absolute expected
+normalized loop trace by \((1-d)^L\). At fixed \(\hbar>0\) this tends to
+zero also in \(D=4\), where fixed bare \(g_4\) makes \(\beta\)
+independent of \(a\). In the reverse order, flatness on each fixed mesh
+gives identity holonomy on a contractible contour and trace one. This
+perimeter bound concerns a bare extended observable. For the \emph{local
+plaquette} in \(D=4\), \(\beta\to\infty\) as \(\hbar\downarrow0\)
+uniformly in the mesh, so the cost tends to zero on every such path. It
+is the plaquette counterexample that distinguishes \(D>4\). Existence of
+a continuum limit of renormalized fields or loops is a separate
+question.
+
+\subsection{Why the estimates can be
+iterated}\label{why-the-estimates-can-be-iterated}
+
+\textbf{Lemma 1 (closing a block step).} Under the admissible-density,
+coupling-band, localization and support hypotheses of Theorem 7.1, fix
+the derivative orders and let \(\widehat u\) denote the comparison
+fluctuation size, and \(u\) the actual coupling in its allowed band. The
+regular remainder on the incoming lattice is bounded by
+\(\widehat u^{11/5}\) in the weighted local norm. The one-step theorem
+estimates the outgoing remainder by \[
+ C\{C/L+\epsilon_L(u)\}\widehat u^{11/5}
+                 +\mathcal R_{\rm new}(u)
+             <(\widehat u')^{11/5}.
+\] For fixed \(L\) and the stated smoothing data, \(\epsilon_L(u)\to0\)
+and \(\mathcal R_{\rm new}(u)=u^{3-o(1)}\) in the weak regime. The
+large-curvature activities satisfy the separate exponential bound given
+above. The proof first integrates each connected group of factors
+sharing fine links, fluctuations, or an auxiliary random choice. Between
+disjoint independent groups the integrals factor. Taking the logarithm
+retains linked clusters. In a regular region a stationary expansion
+extracts the leading curvature terms. The inherited remainder then has
+its low local coefficients removed, giving the \(L^{-1}\) gain. The
+direct energy cost in the other regions pays for the number of ways to
+place them. These are the analytic inputs in the inequality. (November,
+§6, eq. 6.8 and Thm. 7.1, with §§8--15.)
+
+\emph{Iteration.} Choose the block ratio sufficiently large at the
+present order, and then the coupling sufficiently small at that fixed
+ratio. Because three is greater than \(11/5\), the new contribution fits
+inside the outgoing allowance. Exact integration preserves the physical
+marginal. The inequality puts the represented remainder back in the
+class on which the next step is defined. Induction now controls
+arbitrarily many steps, provided the running couplings stay in their
+bands. This last premise explains the separate tuning and scheduling
+proof in §16. A bound on a single graph, even at every perturbative
+order, would leave the induction without the local norm it needs.
+
+The schedule uses odd \(L_m\ge3\), \(a_m\ge c_*a_{m-1}^2\) and
+\(\log L_m=o(\log a_{m-1}^{-1})\) as the refinement index grows. The
+prescribed periods lie in an unbounded list of multiples of four. One
+holds a set of accuracy and regularity requirements fixed over a
+succession of levels, then admits a stronger finite set once the
+coupling is small enough for it. This diagonal choice places all fixed
+derivative orders and finite field demands on a single trajectory. In
+the running law the \(o(\log a_m^{-1})\) is uniform over the admitted
+histories through level \(m\). Normalized represented vacuum data and
+the effective couplings at each fixed level have full fixed-period
+ultraviolet limits. Their convergence excludes the field-independent
+scalar normalization where specified in the analytic statement.
+(November, Def. 4.1, Thm. 4.2(1) and Prop. 34.1.)
+
+\section{Measuring the same field on different
+meshes}\label{measuring-the-same-field-on-different-meshes}
+
+A local \emph{cylinder} is a function of finitely many links near its
+base point. Traces of small loops and differences of nearby loops give
+many candidates for local continuum observables. Distinct cylinders can
+represent the same field in separated correlations. A proposed
+curvature-squared cylinder, for example, can also have a component
+proportional to the identity. Discarding that component after measuring
+a product would treat the lower-point terms inconsistently. The authors
+fix a finite list of coefficients, including the coefficient of the
+unit, before placing or multiplying the insertions.
+
+At a fixed engineering weight only finitely many local curvature
+polynomials and derivatives need to be distinguished. Curvature has
+weight two and a covariant derivative has weight one. One chooses a
+finite arrangement of links, or stencil, and a reference scale for a
+given weight bound. Propagation to that scale reads off a vector of
+coefficients. Inverting this finite normalization map specifies the
+microscopic linear combination with the desired reading. Its translates
+use the same coefficients. Increasing weight gives a compatible
+collection of field spaces, with an inclusion for lower weights and maps
+for taking derivatives. This prescription supplies the information
+missing from the instruction to ``take the continuum limit of a
+plaquette.'' (Both editions, §§20--22, 28--30.)
+
+Consider two such readings \(A\) and \(B\). Introduce independent marks
+\(t_1,t_2\) and multiply the lattice density by \[
+ (1+t_1A)(1+t_2B)=1+t_1A+t_2B+t_1t_2\,AB .
+\] The coefficient of \(t_1t_2\) transports the joint insertion. A
+coarse neighborhood can contain both marks even when their original
+supports were disjoint. Replacing each insertion by its individual
+coarse average and then multiplying would lose the term generated at the
+meeting of the two supports. Integrating the marked density propagates
+that term. With finitely many marks the same identity carries every
+subset through the common integration. The estimates depend on the
+prescribed finite family and on the separation of external points. (Both
+editions, §§21--23.)
+
+\textbf{What survives the limit.} A label is null if all its allowed
+separated readings vanish. Haar integration by parts produces null
+directions. In the other direction, short-distance reflected probes give
+a matrix close to the free curvature matrix. Its rank persists on the
+nondegenerate subspace. The two arguments identify the field quotient,
+while its correlations at finite distance still depend on the
+interacting measure. (Both editions, §§24--31.)
+
+At prescribed period the kernels and each indicated fixed order of
+differences converge along the full chosen mesh sequence on separated
+compacts. November extracts a common refinement from \emph{any} strictly
+increasing sequence of prescribed periods. Different extractions can
+still give different hierarchies. (November, Thm. 4.2, Cor. 29.4 and
+Prop. 69.1.)
+
+Zero expectation alone does not make a field null. A nonzero reflected
+two-point test distinguishes it from an equation insertion that vanishes
+with every separated spectator. Taking differences of equivalent fields
+gives equivalent derivatives, so differentiation acts on physical
+classes. (November, §§28--32.)
+
+\subsection{The normalization and compactness
+lemmas}\label{the-normalization-and-compactness-lemmas}
+
+\textbf{Lemma 2 (the reference field).} For a fixed weight bound \(d\),
+choose a stencil and a reference level \(m_d\). The transfer of its
+chosen cutoff cylinder \(O^N(v)\) back to that level has the exact
+readout \(v\) on every sufficiently fine admitted mesh. The readout
+records the global unit, the weighted canonical coefficients, and
+separate regular and forced terms. The physical unit corresponds to
+\(a_{m_d}^{\,d}e_0\). It is important that the equation for the
+coefficients has an exact inverse at a finite mesh. An approximate
+equality with an unspecified error at each mesh would leave the
+normalization of products unsettled. The finite matrix inverse is
+constructed after propagation in the marked density. Uniform estimates
+control the accompanying regular remainder, which can feed local
+coefficients when marks meet. (November, §3.3, Thm. 4.2(2) and
+§§21--23.)
+
+\textbf{Lemma 3 (a single extraction).} Suppose the readings are bounded
+on a countable dense test set in each fixed family's test seminorm, and
+share a uniform bound in that seminorm. From any increasing sequence of
+admissible periods one can extract a subsequence on which all the
+readings converge. Enumerate the tests, choose successive subsequences
+on which their scalar readings converge and take the diagonal.
+Approximate an arbitrary test in its seminorm by one on the countable
+list. The uniform bound makes the approximation error small on every
+remaining period. The same diagonal argument applies to countably many
+auxiliary measurements if their bounds are included before extraction.
+This last condition gives the November comparison data and the hierarchy
+one common sequence. It cannot provide convergence of the whole period
+sequence. (November, §§23, 29 and Prop. 69.1.)
+
+A second compactness argument is hidden in the passage from lattice
+positions to smooth kernels. On a compact separated set, uniform bounds
+on first differences give equicontinuity of the interpolations. For a
+desired accuracy choose a finite net of aligned points dense enough that
+the change to the nearest point costs at most that accuracy. Convergence
+at the finitely many points bounds the error on the whole set. Apply
+this argument also to each fixed finite composition of differences.
+Discrete summation by parts against smooth tests identifies their limits
+as derivatives of the first kernel. The existence of the bounds and of
+the dense-grid limits is the analytical content of §§17, 23 and 29. This
+explains why November includes positions with tied coordinate
+projections in its full fixed-period statement. (November, Cor. 29.4.)
+
+Multilinearity, symmetry of the Euclidean gauge fields, reality and the
+unit pass through these limits. For reflection positivity take any
+\emph{fixed finite} linear combination and pass its nonnegative
+reflected quadratic form to the limit. The argument works simultaneously
+for all smearings by the preceding extension. Separated kernels obey a
+bound by a power of the inverse minimum separation, with the distance
+capped at unit length. At large separations this gives boundedness. The
+graded ranks of the physical quotient agree with the gauge-invariant
+free Maxwell curvature jets modulo the free linear field equations and
+Bianchi relations, with the real representations of the signed axis
+group identified. At weight four the symmetric conserved stress
+direction is fixed up to scale and addition of a constant identity
+tensor before flux normalization. (November, §§3.4--3.7, Thms.
+4.2(2--3), 30.1 and §§31--32.)
+
+\section{From Euclidean measurements to a vacuum
+theory}\label{from-euclidean-measurements-to-a-vacuum-theory}
+
+In an ordinary Euclidean correlation function a coordinate can be
+declared time. A quantum interpretation requires a positive inner
+product on states prepared on its positive side. Let \(\Theta\) reflect
+time, conjugate coefficients and act on field components with their
+prescribed reflection signs. If \(F\) is a combination of positive-time
+measurements, the required inequality is \(S((\Theta F)F)\geq 0\).
+Polarizing this expression gives an inner product after vectors of zero
+norm are removed. Completion produces a Hilbert space. Translation of an
+insertion farther into positive time acts by a contraction \(e^{-tH}\)
+with generator \(H\geq 0\). For the pure gauge theory the reflection
+estimates originate on the Wilson lattices and persist through the
+separated limits. (Both editions, §§23, 35, 42--45.)
+
+The hypercubic lattice has only a finite group of axis symmetries. Full
+rotation covariance requires additional work. The constructed symmetric
+stress tensor has a local normalization. Its flux on a shell surrounding
+just one insertion gives the corresponding translation derivative with
+coefficient one. The angular version also has a distant boundary term.
+Reflection estimates available in different coordinate directions,
+together with stress conservation, control that term. Relations obtained
+for points on an axis can then be extended to the separated
+configurations by the local identities. The emerging continuous
+rotations are needed to turn Euclidean covariance into Lorentz
+covariance on the real boundary. (Both editions, §§31--32, 36--41.)
+
+An infinite-volume state can mix vacua. Compressing time-slab operators
+to zero energy gives a commutative ground algebra. A character
+\(\alpha\) evaluates products there multiplicatively. Evaluating every
+cluster with the same character defines a consistent phase hierarchy
+\(S^\alpha\). (Both editions, §§42--44.)
+
+The corrected probe estimates, uniform over arbitrarily many reflected
+copies, preserve every nonzero pure gauge field in every character
+phase. Uniqueness of the invariant vacuum within each phase requires the
+separate argument of Lemma 5. (Both editions, §§44--46.)
+
+At ordered Euclidean times each gap is a positive semigroup parameter.
+Complex gaps of positive real part give holomorphic functions. Bounds as
+the damping vanishes yield jointly tempered boundary distributions. The
+word domain is dense and invariant, continued rotations give proper
+orthochronous Poincaré covariance, translations have forward spectrum,
+and opposite orderings agree at spacelike separation. (November, Thm.
+4.2 and §§45--48.)
+
+\subsection{Two uses of positivity}\label{two-uses-of-positivity}
+
+\textbf{Lemma 4 (an angular Ward identity).} Surround each of several
+insertions by a small shell. Integrate the divergence of the angular
+current outside those shells and inside a large shell. Away from
+insertions the stress tensor is conserved and symmetric, so the inner
+angular fluxes sum to the outer one with the corresponding orientation.
+For points on a coordinate line there are several transverse choices of
+time. Their reflection-positive spectral estimates, combined with the
+conservation equation for diagonal stress components, send the outer
+flux to zero. The inner fluxes consequently obey a rotation identity for
+the local labels. Short-distance reflected probes identify that action
+on the finite field space. The result extends off the line and joins the
+original reflections to give the prescribed \(O(4)\) action. The
+distant-flux estimate is a dynamical step of the proof. A change of
+variables by a general rotation on the microscopic lattice would have no
+such justification. (November, Thm. 36.1 and §§37--41.)
+
+\textbf{Lemma 5 (from almost every character to every character).} For a
+compactly smeared word \(A\), let \(H_\alpha\) generate Euclidean time
+in a vacuum component. A bound on low positive energies gives a constant
+\(C_A\), uniform in \(\alpha\), for the contribution of positive
+energies to
+\(\langle A\Omega_\alpha,e^{-sH_\alpha}A\Omega_\alpha\rangle\) at
+\(s\ge1\). The bound is \(C_A/s^2\). On the set of full component
+measure where the ground projection is already known to be the vacuum
+line, subtracting \(|\langle\Omega_\alpha,A\Omega_\alpha\rangle|^2\)
+isolates this contribution. For each fixed \(s\) the difference is
+continuous in the character. A continuous inequality on a set of full
+measure extends to the support of the measure, which here is the whole
+character space. Sending \(s\) to infinity proves that the vacuum line
+is the entire ground subspace for every character, by density of the
+words. This argument explains why uniformity in the character matters
+even though the estimate has only polynomial time decay. (November,
+§46.4, eqs. 46.4--46.5.)
+
+Both the mean hierarchy and every character hierarchy have the ordered
+analytic continuation and joint tempered boundary. The selected phase
+has a cyclic vacuum and no additional null field on the dense word
+domain. Its bounded weak commutant consists of scalars, a form of weak
+irreducibility. The continued stress has the specified local real-time
+action. These conclusions add content to the bare statement that the
+Euclidean functions can be continued. They specify on which states the
+fields act and how the symmetry generator is detected on that domain.
+(November, Thm. 4.2(4), Cor. 46.2 and Prop. 46.4.)
+
+\section{Resolving a small cluster of
+fields}\label{resolving-a-small-cluster-of-fields}
+
+Hold an exterior field at a fixed positive distance from \(x\) and place
+several fields at \(x+r y_i\). The dimensionless points \(y_i\) describe
+a separated shape while \(r\) shrinks the cluster. From the exterior,
+the cluster is detected through the local fields it can create near
+\(x\). Wilson's operator product expansion (OPE) assigns coefficients to
+those fields. A meaningful expansion must specify how an error is
+measured, how many fields are retained and which exterior tests are
+allowed.
+
+Let \(d_i\) be the engineering weights of the inputs, \(e=\sum_i d_i\),
+and retain output fields \(O_c\) of weights \(d_c\leq h\). For an
+exterior test \(X\), the construction gives \[
+ \left\langle \prod_i A_i(x+r y_i)\,X\right\rangle
+   = \sum_{d_c\leq h} C^c_{\boldsymbol A}(r,y)
+                   \langle O_c(x)X\rangle
+     + E_h(r,y;X).
+\] Here \(h\) is fixed before \(r\) is sent to zero. On the specified
+compact sets of separated shapes and for the stated exterior tests the
+estimates take the form \[
+ |C^c_{\boldsymbol A}|\le C r^{d_c-e}(1+|\log r|)^K,\qquad
+ |E_h|\le C_X r^{h+1-e}(1+|\log r|)^K .
+\] The constants and log powers may depend on the fields, the weight
+bound and the tests. Raising \(h\) improves the power of \(r\) in the
+remainder. Only finitely many terms are involved at any chosen \(h\).
+(Both editions, §§49--50, 67--68, 77.)
+
+To determine the coefficients, measure each retained field against a
+basis of exterior probes and measure the entire cluster against the same
+probes. The field measurements form a matrix, and the cluster readings
+form its proposed linear combination. Subtracting the lower-weight
+contributions preserves compatibility as the horizon increases. Lemma 6
+gives the error calculation. (November, Props. 50.1, 71.3.)
+
+In October the construction fixes an adapted splitting and basis.
+November chooses a real basis in the common detector-projection
+complements of the weight filtration. In these coordinates the
+coefficients are common to the unselected hierarchy and every character
+phase constructed from it. Vacuum dependence can still enter through the
+expectation of an output field. In pure gauge theory the first
+nonconstant gauge-invariant physical fields occur at weight four. The
+unit has expectation one in every normalized state, so its contribution
+cancels in a difference of two phases. In the fields normalized at
+measuring length \(r\), November bounds this difference by
+\(O(r^\gamma)\) for every fixed \(0<\gamma<4\), at separated rescaled
+shapes in the same hierarchy. The statement refers to short distances
+and a particular measuring frame. Two phases that agree to this accuracy
+there can differ at macroscopic distances. (November, Cor. 71.2.)
+
+For several shrinking clusters the theorem tracks a tree of
+replacements. Coincident configurations also need a specified extension
+of a singular distribution. The next two examples explain the separate
+hypotheses. (Both editions, §§72--77, 90.)
+
+Consider three input fields, two at \(x+r y_1,x+r y_2\) and a third at
+\(x+r_{\rm out}z\). Take \(r\ll r_{\rm out}\) and keep the exterior
+spectators a fixed clearance from the entire cluster. The inner
+expansion through weight \(h_1\) produces coefficients for an
+intermediate field \(O_b(x)\). The next expansion for
+\(O_b(x)A_3(x+r_{\rm out}z)\) uses \(r_{\rm out}\) as its small length
+and a possibly different horizon \(h_2\). A retained channel has the
+product of coefficients
+\(C_{12}^{\,b}(r,y)C_{b3}^{\,c}(r_{\rm out},z)\). Each factor has its
+own engineering power and logarithms. The errors include the discarded
+inner term tested against the third field as well as each outer
+truncation weighted by its inner coefficient. The geometry tells us why
+an estimate for a fixed distant spectator at the first fusion is
+insufficient when \(r_{\rm out}\) also shrinks. The finite-tree theorem
+controls these costs with the prescribed scale separations. Corollary
+73.3 in November then permits the specified perturbative coefficient
+prescription at the vertices. (November, §§72--77.)
+
+There is a simple way to see the independent ambiguity at coincidence.
+Suppose a scalar distribution in the relative position \(y\) has already
+been determined on \(\mathbb R^4\setminus\{0\}\). Adding
+\(c\,\delta_0(y)\), whenever the allowed scaling degree permits that
+counterterm, gives exactly the same measurements on every test supported
+away from zero. Finite changes of this kind alter a contact correlation
+even if every separated OPE coefficient is known. The subtraction choice
+fixes the extensions used in the stated theorem. This example prevents
+an invalid step in the matching proof, namely inferring general
+agreement of contact Ward identities from separated agreement.
+(November, §§74--77, 90.)
+
+\textbf{Lemma 6 (stability of exterior measurements).} Let \(D\) be the
+matrix with one field at the center, \(Y\) the vector of readings with a
+shrinking cluster there, and \(c\) its true vector of retained
+coefficients. If \(\|Dc-Y\|\le\epsilon\) and \(D\) has a bounded inverse
+in the fixed measuring units, then
+\(\|c-D^{-1}Y\|\le\|D^{-1}\|\epsilon\). If both \(D\) and \(Y\) are
+compared with their diagram values, the errors of \emph{both}
+comparisons enter this estimate. The nontrivial input in §71 is control
+of those errors when the exterior probes are taken far away in units of
+\(r\), including the cost of the inverse matrix. Applying the elementary
+inequality after this control compares the \emph{whole} output field at
+order \(q\). A different test for each entry with an uncontrolled
+inverse would allow a poorly measured linear combination to escape.
+(November, §§61--65 and Prop. 71.3.)
+
+For two weight-four inputs, the unit coefficient can diverge like
+\(r^{-8}\) up to logarithms, a weight-four coefficient like \(r^{-4}\),
+and the remainder through weight four like \(r^{-3}\). An error can thus
+diverge while improving on the retained singular orders. Symmetry may
+kill an allowed coefficient. November's sharp finite-tree estimate uses
+separated scales. With an arbitrarily small power loss it also allows
+child-to-parent ratios up to one and exterior fields at fixed positive
+clearance, subject to the stated separation of child subtrees.
+(November, Thms. 68.1, 73.1, 77.1 and Cor. 73.2.)
+
+\section{Matching the short-distance
+calculation}\label{matching-the-short-distance-calculation}
+
+The OPE weight cutoff chooses the fields used to replace a cluster.
+Perturbative order fixes the precision of a coefficient as the inverse
+measuring length \(\mu=1/r\) grows. Comparing two calculations also
+requires common units for the coupling and every composite field.
+
+In position space the free reflected measurements give an invertible
+system for the field units. A connected three-point test with a cubic
+curvature insertion and two quadratic insertions of specified dualities
+has a nonzero first coupling-dependent coefficient. Its sign and size
+normalize the weak coupling used in the physical and diagrammatic
+calculations. (Both editions, §§53--55, 58--65.)
+
+The exact Wilson integrals give physical correlations. Their regulated
+formal expansion gives lattice diagrams, which are compared with
+dimensionally regularized continuum diagrams in modified minimal
+subtraction, \(\overline{\mathrm{MS}}\). Successive block estimates
+control the actual-to-formal error. Comparing kernels and local
+counterterms relates the diagrams in the two regulators. Distant
+internal vertices require separate bounds. (Both editions, §§59--71,
+78--87.)
+
+A single formal coupling change and compatible dimension-preserving
+field changes align the calculations at all specified separated
+positions and throughout the character phases. Those units then
+determine predictions at other shapes. November extracts a common volume
+subsequence also for the auxiliary comparison data. (November, Prop.
+69.1 and Thms. 71.1, 87.1.)
+
+Let \(u=\sqrt{\hbar}\,g_R\) denote the exact measured quantum coupling
+in the position scheme. At high inverse-length scale \(\mu\) (energy
+\(\hbar\mu\)), one has, in the source normalization, \[
+ u(\mu)\sim(2b_0\log\mu)^{-1/2},\qquad
+ b_0=\frac{11 C_A}{48\pi^2}.
+\] For fixed engineering weights, a fixed output horizon and each fixed
+integer \(q\), the difference between the measured quantity and its
+expansion through order \(q\) is \(O(|u|^{q+1})\) on the specified
+compact separated shapes. Fixed orders of shape differentiation are
+allowed. An asymptotic estimate at each \(q\) leaves the growth of its
+constants with \(q\) open. Thus summability or convergence of an
+infinite series at a fixed physical coupling would be a further result.
+(November, Thm. 4.2, part 5.)
+
+In the position scheme the formal beta function is
+\(\mu\,du/d\mu=-b_0u^3+O(u^5)\). With fixed positive \(\hbar\) this
+gives \(\mu\,dg_R/d\mu=-b_0\hbar g_R^3+O(\hbar^2g_R^5)\). The leading
+flow integrates to \(u(\mu)^{-2}=u(\mu_0)^{-2}+2b_0\log(\mu/\mu_0)\) at
+one loop. It shows which parameter a double scaling must keep small to
+stay within perturbative control. The constant-product path of the
+plaquette example holds a finite-regulator quantum coupling fixed. It
+cannot reverse the sign of the beta function or make a strong
+\emph{quantum} coupling accessible to the weak-coupling proof. In the
+formal comparison of §81 the symbol \(\hbar\) itself is used as a loop
+counter set equal to the squared quantum coupling. With physical units
+restored that loop counter is \(\lambda\). Counting it a second time as
+a physical Planck constant would give incorrect loop orders. (November,
+§§2, 65, 79, 81--82.)
+
+In the gauge action substitute \(A=uB\), with \(F=dA+[A,A]\) in
+component conventions. The quadratic term in \(B\) has coefficient
+independent of \(u\), the cubic vertex is proportional to \(u\) and the
+quartic vertex to \(u^2\). At fixed classical \(g\) a fluctuation
+expansion becomes Gaussian as \(\hbar\downarrow0\). The unrescaled
+classical equations obtained by varying \(S_0[A]\) can still be
+nonlinear.
+
+\textbf{Where the comparison holds.} Section 79 first gives a finite
+conversion to minimal subtraction in lattice spacing. Section 87 then
+relates the physical, dimensionally continued and projected composite
+operators to modified minimal subtraction. The field and coupling
+conversions transport the scale laws, including the stress sector. On
+the prescribed shrinking tests at proper and total collision strata, the
+position-subtraction extension of the Euclidean correlations and OPE
+readings has a fixed-order comparison in the mean and character states.
+The prescription at a contact is part of the statement. For real time,
+the all-fixed-order calculations apply on compact subsets of the ordered
+complex tube and in the stated neighborhoods of real Jost
+configurations, where spacelike analytic continuation works. The full
+real boundary carries distributional bounds and specified leading
+predictions. Timelike and lightlike singularities prevent inferring an
+all-order boundary comparison from an interior Taylor estimate.
+(November, Thms. 87.1, 90.1 and Prop. 91.1.)
+
+\textbf{A two-point test of interaction.} Take the trace of the
+normalized stress tensor and subtract its expectation. Write the
+resulting field as \(\Theta_c\). At zero spatial displacement and
+Euclidean time separation \(s>0\), the manuscripts find \[
+ \langle\Theta_c(s,\mathbf 0)\Theta_c(0)\rangle
+       \sim A\,s^{-8}\,[\log(1/s)]^{-2},\qquad s\downarrow0,\quad A>0 .
+\] Computing a nonzero leading coefficient matters. A bound by the same
+inverse eighth power would also hold for many free fields. Wick
+contractions of a finite polynomial in massless free Maxwell fields and
+their derivatives give finitely many powers on this ray. They cannot
+reproduce the nonzero inverse-logarithmic factor. The manuscripts use
+the trace to exclude specified vacuum- and translation-preserving
+identifications with free Maxwell realizations, including a stronger
+version under a relative locality assumption. They also derive a scaling
+law for the positive spectral measure of this trace at \emph{large}
+momentum. The scale direction in this test is essential. A short-time
+asymptotic probes excitations far above the vacuum. (Both editions,
+Props. 92.1 and 93.1.)
+
+More precisely, the measured two-point Wightman functions approach their
+free Wick values as tempered distributions, including mixed and tensor
+components. For the centered trace spectral measure \(M\) one obtains a
+finer normalization. In the source frequency variables \(p\), for
+continuous compactly supported or Schwartz tests \(\phi\), \[
+ \lim_{\mu\to\infty}\mu^{-8}(\log\mu)^2\int\phi(p/\mu)\,dM(p)
+  =\frac{A}{1536\pi}\int_{p^0\ge|\mathbf p|}
+       \phi(p)\big((p^0)^2-|\mathbf p|^2\big)^2\,d^4p .
+\] This formula ties the nonzero coefficient of the Euclidean trace to
+an actual positive spectral measurement. It excludes the specified
+finite differential mass-shell/Wick alternatives. For the stronger free
+Maxwell Fock exclusion, the candidate isometry must preserve the vacuum
+and translations and satisfy relative locality for the identified trace
+with local electric Weyl operators. The vacuum correlator fixes what the
+proposed equivalence would have to preserve. (November, Props.
+92.1--93.1.)
+
+\section{Six-flavor QCD and a measurable quark
+mass}\label{six-flavor-qcd-and-a-measurable-quark-mass}
+
+The gauge integral now includes six fundamental Wilson--Dirac species.
+At each cutoff every observable is evaluated with the same gauge action,
+all six fermion factors and the same denominator. Integrating a Dirac
+species with no external sources gives its determinant. Correlations
+with quark insertions also carry fermion kernels with their spin, color,
+flavor and signs. Reusing a pure gauge expectation for those insertions
+would change the theory. In particular, the determinant contributes to
+the running of the gauge coefficient. The block integration must follow
+the inserted fermions as well as this change in the vacuum weight. (Both
+editions, §§95--101.)
+
+Tuning all masses to be equal supplies a reference trajectory. A
+traceless flavor perturbation then separates them. The authors must make
+the splitting resolvable at the reference scale and also control the
+normalized partition function at the stopping scales of the finite
+systems. They choose a splitting within the allowed family using
+analytic estimates. Its bare parameters can depend on cutoff and box.
+One sequence of finer lattices and larger periods gives the separated
+readings used for the physical fields and the mass test. The existence
+statement supplies a positive, pairwise unequal mass vector. It does not
+prescribe six experimental values or prove that every six-tuple is
+attained. (November, Thm. 96.1 and §§102--104.)
+
+Restoring \(\hbar\) in the finite fermionic integral is easiest before
+calibrating any field. Write its Gaussian factor as
+\(\exp[-\bar\psi D_m(U)\psi/\hbar]\). The finite change of Grassmann
+variables \(\psi=\sqrt{\hbar}\,\chi\),
+\(\bar\psi=\sqrt{\hbar}\,\bar\chi\) makes the quadratic form
+\(\bar\chi D_m(U)\chi\). The Jacobian contributes only a
+gauge-independent power to the normalization. Insertions still carry
+their field factors. For example an unrescaled bilinear contributes one
+power of \(\hbar\), and its spectator factors cancel in a ratio only if
+the same normalization is used in both readings. Here the mass \(m\) in
+\(D_m\) is an inverse length, so the corresponding energy parameter in
+ordinary units is \(\hbar m\) at \(c=1\). Holding \(\hbar m\) fixed
+during a classical limit changes \(D_m\). The calibrated six-mass
+theorem fixes its reference units on a single construction and supplies
+no uniform bound for that different family. In the chiral overlap
+regulator one must in addition keep its common phase prescription and
+control of its complex denominator. The positive pure-gauge
+concentration proof uses neither ingredient and cannot be substituted
+for them.
+
+A meson contracts a quark with an antiquark in color. A baryon of three
+distinct flavors contracts with \(\epsilon_{ijk}\) and has odd fermion
+parity. Reflected short-distance probes detect nonzero combinations. The
+odd-field exchange sign persists in graded spacelike locality. An
+isolated baryon particle would require a separate spectral measurement.
+(Both editions, §§104--107, 112--114.)
+
+\textbf{Reading a mass from a current.} Fix a reference-scale
+normalization of the off-diagonal axial current \(A_\mu^{ab}\) and
+pseudoscalar density \(P^{ab}\) for flavors \(a\ne b\). Use a separated,
+reflected pseudoscalar as a probe \(X\). At a placement with a nonzero
+denominator the coefficient in the current identity can be read as \[
+ b_{ab}=
+ \frac{\langle(\partial_\mu A_\mu^{ab})\,X\rangle}
+      {\langle P^{ab}X\rangle}.
+\] The identities of the physical quotient justify reading the same
+coefficient with suitable probes. Reversing the flavor pair leaves
+\(b_{ab}\) unchanged. The off-diagonal vector coefficient has the
+opposite exchange symmetry and measures a difference in the appropriate
+scalar units. These are reference-scale measurements of renormalized
+mass parameters. A meson energy would instead enter the long-time decay
+of a meson correlation. (Both editions, §108.)
+
+In October, the six chosen pairs are \(12,13,23,14,15,16\). The triangle
+of the first three flavors determines them separately, for instance \[
+ m_1=\tfrac12(b_{12}+b_{13}-b_{23}),\qquad
+ m_j=b_{1j}-m_1\quad(j=4,5,6).
+\] The other two triangle masses follow by permuting its indices. This
+definition uses exactly six readings, and the nine unused pairs give
+consistency tests. In November every one of the fifteen unordered pairs
+has equal weight. The masses minimize \(\sum_{a<b}(b_{ab}-m_a-m_b)^2\).
+With \(t_a=\sum_{b\ne a}b_{ab}\) and \(T=\sum_{a<b}b_{ab}\) the solution
+is \[
+             m_a=\tfrac14\,t_a-\tfrac1{20}\,T .
+\] This is a change in how the observable is defined. Even perfect
+knowledge of the fifteen coefficients does not make the two
+prescriptions algebraically identical for inconsistent pair data.
+(October and November, §108, eqs. 108.12--108.15.)
+
+The November construction controls the discrepancy of each raw
+coefficient from the sum of the corresponding reference masses. The
+bound is small enough compared with both the smallest mass and the
+smallest splitting that the fitted masses are positive and pairwise
+distinct. After the fit, finite positive factors fix the pseudoscalar
+and scalar units separately in each channel. In these units the
+separated Ward identities become \[
+ \partial_\mu A_\mu^{ab}=(m_a+m_b)P_{\rm ren}^{ab},\qquad
+ \partial_\mu V_\mu^{ab}=(m_a-m_b)S_{\rm ren}^{ab}.
+\] The order matters. The authors calibrate the currents and densities
+first, read the coefficients, fit the masses, and only then apply the
+finite density factors. Imposing exact additivity in the original
+density units would be a stronger condition than this result. (November,
+Prop. 108.1.)
+
+For ordinary Wilson pions, the axial identity contains a Wilson-term
+remainder. The pseudoscalar denominator must survive, and the subtracted
+remainder must vanish against every separated spectator in the same
+limit. A single ratio cannot establish the local identity. November's
+ordinary-field upgrade is conditional. (November, Prop. 108.3.)
+
+Rescaling \(A\), \(P\) and the spectator by \(c\), \(d\) and \(k\)
+respectively changes the Ward ratio by \(c/d\). The spectator
+normalization cancels. Charge conjugation makes the axial pair reading
+symmetric and the vector coefficient antisymmetric, so unordered pairs
+suffice in the axial fit. (November, §§95, 108.)
+
+\subsection{The information in fifteen pair
+sums}\label{the-information-in-fifteen-pair-sums}
+
+\textbf{Lemma 7 (inversion and error of the Ward readings).} Write \(B\)
+for the matrix with a row \(e_a+e_b\) for each unordered pair. Each
+flavor occurs in five pairs and each distinct pair shares one row.
+Therefore \(B^\top B=4I+\boldsymbol 1\boldsymbol 1^\top\), whose
+eigenvalues are \(10\) on the constant direction and \(4\) on its
+orthogonal complement. The loss is strictly convex. Its normal equations
+give \(4m_a+\sum_jm_j=t_a\), and summing them gives \(\sum_jm_j=T/5\).
+This proves the displayed inversion formula and uniqueness.
+Orthogonality of the residual to the columns also gives the exact
+identity \[
+ L(w)-L(m)=4\sum_a(w_a-m_a)^2+
+                 \left(\sum_a(w_a-m_a)\right)^2 .
+\] It applies to arbitrary real data on the fifteen pairs. Symmetric
+ordered-pair data double both sides of the loss identity. (November,
+§108, eqs. 108.12--108.14.)
+
+Suppose each \(b_{ab}\) is within \(\delta\) of \(\mu_a+\mu_b\). Then
+\(|t_a-t_a^{\rm ideal}|\le5\delta\) and
+\(|T-T^{\rm ideal}|\le15\delta\). Substituting in the formula proves the
+manuscript's bounds \(|m_a-\mu_a|\le2\delta\) and
+\(|(m_a-m_b)-(\mu_a-\mu_b)|\le4\delta\). The dynamics must make these
+errors smaller than the positive mass and splitting margins. One
+sharpens the purely algebraic constants by collecting the repeated
+errors first. Each incident pair has coefficient \(1/5\) in \(m_a\), and
+each of the ten nonincident pairs has coefficient \(-1/20\). The sum of
+absolute coefficients is \(3/2\). In \(m_a-m_b\) the common pair cancels
+and eight remaining coefficients have magnitude \(1/4\), giving \(2\).
+October's six-pair formula has coefficients with absolute sums \(3/2\)
+for the triangle flavors and \(5/2\) for the remaining three. The
+different error constants are consequences of different reading
+prescriptions. (Both editions, §108.)
+
+The calibrated QCD theorem also controls how a change of resolution
+treats the action. For each calibration tolerance and sufficiently large
+reference \(\bar\beta\), the difference between the measured transverse
+gauge stiffness and the running inverse coupling can be made at most
+that tolerance at each retained scale. Each one-step fermion rescaling
+\(w_m\) obeys the same tolerance on \(|w_m-1|\). In the source notation
+the stiffness is \(\beta_m+O_L(p_m^{-1/2})\), where \(p_m\) is the large
+control parameter of the block schedule. The uniform ultraviolet slope
+is \(\beta_m/\log a_m^{-1}\to b_g-6/(2\pi^2)>0\) in the manuscript's
+gauge normalization. The bare masses themselves are nondegenerate on the
+selected sequence. At each finite weight the physical quark and
+curvature jets have the ranks of §107. The six diagonal flavor phases
+act on the hierarchy and its set of vacuum evaluations, and a single
+vacuum may have a smaller invariance group. (November, Thm. 96.1 and
+§§98--107.)
+
+\subsection{Direct and reciprocal square mass
+laws}\label{direct-and-reciprocal-square-mass-laws}
+
+The microscopic mass in the Wilson--Dirac operator \(D_W+u_i\) is a
+linear scalar parameter. Two square roots in the construction serve
+other purposes. Section 98 factors a \emph{massless} comparison symbol
+as \(h_\ell(p)=(\bar\rho_\ell(p)-\mu_J)^{1/2}\), where \(\mu_J\) depends
+on smoothing. Section 103 splits the singular values of a covariance
+between the two sides of a Gram determinant bound. Neither operation
+reads a quark mass. In a canonically normalized Dirac system the
+eigenvalues of the mass matrix's Gram operator are \emph{squared}
+singular masses. The techniques relevant to the proposed mass laws are
+Gaussian elimination, analytic flavor splitting and the Ward readout.
+(Both editions, §§97--98, 103, 108.)
+
+\textbf{Gaussian elimination.} In a Hermitian two-block example couple a
+light fermion to an invertible heavy block \(H_i\) by \(B_i\) and
+\(B_i^\dagger\). Integrating the heavy Grassmann field gives its
+determinant and the exact light inverse propagator
+\(D_{\rm light}-B_iH_i^{-1}B_i^\dagger\). Section 98 uses this
+Schur-complement algebra for a change of resolution. A physical heavy
+fermion with specified charges and mixing would be an additional model
+input. At zero momentum, with a positive heavy mass entry \(H_i\) and
+zero direct light mass, the induced mass magnitude is \(|B_i|^2/H_i\).
+Put \(x_i=b_0+b_i\) in dimensionless amplitude units. With \(B_i=y x_i\)
+and \(H_i=H\) one obtains \((|y|^2/H)x_i^2\). With \(B_i=y\) and
+\(H_i=H x_i^2\), one obtains \((|y|^2/H)x_i^{-2}\). The inverse
+assignment requires nonzero \(x_i\); uniform control of an inverse block
+requires a uniform lower singular-value bound. Gauge-covariant mixing,
+the heavy determinant, induced interactions and kinetic normalization
+all enter a continuum realization.
+
+For a real symmetric two-mode mass matrix with diagonal entries
+\(0,H_i\) and mixing \(y\), its positive light singular mass is
+\(m_L=(\sqrt{H_i^2+4y^2}-H_i)/2\). Thus \(m_L(H_i+m_L)=y^2\) exactly.
+The familiar \(m_L\simeq y^2/H_i\) treats \(H_i\) as a large \emph{bare
+block entry}. If both arguments are physical singular masses of this
+matrix, their product is exactly \(y^2\), including finite mixing. This
+distinction fixes the observable to use in testing a reciprocal law.
+
+\textbf{Compatibility with the Wilson readings.} In fixed reference
+units write \(M_i^+=C_+x_i^2\) or \(M_i^-=C_-x_i^{-2}\) with positive
+mass scales \(C_\pm\). Each assignment can enter the axial pair sums and
+vector differences. For example, \[
+ M_i^--M_j^-=-C_-\,\frac{(b_i-b_j)(2b_0+b_i+b_j)}{x_i^2x_j^2}.
+\] Reciprocal masses reverse the direct ordering of \(|x_i|\). The
+fifteen-pair fit recovers either mass vector from exact additive
+readings in the specified units. At the common positive mass point
+\(x_i(t)=b_0+t b_i\), \(b_0\ne0\), the derivatives of the two
+assignments are \(2C_+b_0b_i\) and \(-2C_-b_i/b_0^3\). Both are
+traceless if \(\sum_i b_i=0\). Both generically produce a singlet shift
+at second order. The inverse expansion is valid away from its poles, for
+instance when \(|t b_i|<|b_0|\). Section 103's linearized mass transfer
+acts by a scalar on traceless flavors. The construction actually tunes
+one particular splitting direction proportional to \((-5,-3,-1,1,3,5)\).
+Determinant control, nonlinear terms and an independently specified set
+of offsets must all be carried along to obtain an exact dynamical law.
+Its near-degenerate witness is compatible with either parametrization
+individually when the offsets can be chosen freely. (November, §§98,
+103.2--103.3 and Prop. 108.1.)
+
+\textbf{A three-reading test.} A single freely fitted mass vector cannot
+distinguish the alternatives. Measure one flavor at three equally spaced
+settings of an \emph{independently calibrated affine deformation} \(t\).
+Write \(a,b,c>0\) for the square roots of its three measured masses.
+Suppose the underlying \(b_0+t b_i\) stays on one sign branch and the
+normalization and pivot are fixed. A direct square predicts
+\(R_+=a+c-2b=0\). A reciprocal square predicts \(R_-=1/a+1/c-2/b=0\).
+The Lean calculation gives an exact diagnostic, \[
+       (a-c)^2=(a+c)R_+ +2abc\,R_- .
+\] It follows by multiplying out. If both residuals vanish, all three
+readings coincide. If the true residuals are bounded in magnitude by
+\(\eta_+\) and \(\eta_-\), simultaneous compatibility requires
+\((a-c)^2\le(a+c)\eta_++2abc\,\eta_-\). Thus a resolvable endpoint
+change can rule out simultaneous agreement without fitting the offsets.
+The residuals and endpoint difference must be compared with propagated
+uncertainties. A nonlinear change of the control coordinate can change
+these predictions. Section 103 supplies a bare analytic splitting
+parameter; identifying it across physical cutoffs with this affine
+control is an additional matching problem.
+
+\textbf{What the comparison with \(f_\pi\) measures.} For direct and
+reciprocal sectors sharing the same \(x_i\), the family-wise prediction
+is \(M_i^+M_i^-=C_+C_-=S^2\). If \(M_i^+\) is written \((b_0+b_i)^2\) in
+mass units, its partner is \(S^2/(b_0+b_i)^2\). The scale \(S\) has
+units of mass. Randeep Chaudhary defines
+\(A_\ell=\sum_{\ell=e,\mu,\tau}m_\ell/6\) and
+\(A_d=6/\sum_{q=d,s,b}m_q^{-1}\). His §9 gives
+\(\sqrt{A_\ell A_d}=91.75\pm0.46\) MeV and compares it with
+\(f_\pi=92.1\pm0.6\) MeV in the 92 MeV current convention. The lepton
+pole masses and the author's quark running-mass prescription, including
+a light-quark scale near 2 GeV, are part of the comparison. Summing an
+exact family-wise reciprocal law would give \(S^2=A_\ell A_d\). For a
+check in arbitrary common mass units take light readings \((9/2,3/2,1)\)
+and heavy readings \((1,2,4)\). Their sum divided by the heavy
+reciprocal sum equals \(4\), exactly the sector normalization for
+\(S=2\). Their paired products are \(9/2,3,4\). Even exact agreement of
+the reported sector scale leaves an individual reciprocal model test to
+perform. A common rescaling \(m_q\mapsto c\,m_q\) sends this inferred
+\(S\) to \(\sqrt c\,S\) with fixed lepton inputs. Fixing the matching
+scheme and scale independently is necessary for a prediction.
+\href{https://ijqf.org/wp-content/uploads/2026/09/QS2026v8n3p22.pdf\#page=14}{Chaudhary,
+§§2.1 and 9, pp.~377, 385}
+
+To test \(S=f_\pi\) on a lattice one needs two independent readings. The
+calibrated Ward currents give quark masses. At the physical comparison
+point the isovector current with generators \(\tau^a/2\) must also give
+the one-pion matrix element
+\(\langle0|A_\mu^a|\pi^b(p)\rangle=i f_\pi p_\mu\delta^{ab}\) in the
+same convention. For a relativistically normalized pion state, the
+zero-spatial-momentum axial two-point function has a pion contribution
+\((f_\pi^2m_\pi/2)e^{-m_\pi t}\) in units \(\hbar=c=1\). In ordinary
+energy units the inverse lengths are multiplied by \(\hbar\). Isolating
+that pole and matching the current and physical masses are extra
+infrared inputs. The separated Ward identity fixes a ratio of
+current-divergence and pseudoscalar readings. It does not fix the pion
+residue or an independent mixing coefficient \(y/f_\pi\). A physical
+seesaw could be tested by comparing three separately matched products
+\(M_i^+M_i^-/f_\pi^2\), using flavor assignments and scales fixed before
+observing their values. (November, Thm. 96.1 and Prop. 108.3.)
+\href{https://doi.org/10.1103/PhysRevD.100.114514}{Lattice axial-current
+measurement}
+
+\section{Momentum exchange in the QCD
+vacuum}\label{momentum-exchange-in-the-qcd-vacuum}
+
+The free gluons and six quark flavors have seven independent stresses.
+In the coupled theory a nonzero divergence has a separated witness, so
+the number of independently conserved stress directions tests momentum
+exchange.
+
+The relevant linear map takes a symmetric tensor field to its
+divergence, after imposing the equations of motion. Its domain in the
+theorem is the flavor-neutral, charge-conjugation-even symmetric tensor
+system through engineering weight four. A constant identity tensor
+shifts the vacuum energy and always has zero divergence. Modulo that
+direction, the conserved subspace is one-dimensional. In the specified
+field systems the divergence rank rises from fourteen in the decoupled
+calculation to twenty in QCD. The difference of six accounts for the
+lost independent stress directions. The result concerns a stated
+symmetry and weight sector. Its proof does not require classifying all
+conservation laws of all dimensions. (November, §§109--110, 141.)
+
+There are two steps between counting a conserved direction and obtaining
+the stress tensor of the relativistic theory. The direction needs a
+normalization that translates \emph{both} gauge and matter observables.
+Integrating its flux on a shell around an insertion fixes that
+normalization. The angular identities and large-distance stress
+estimates must also recover rotations with the same action on the
+sectors. Component selection is then carried out while retaining the
+local fields. In the weak frames the conserved line tends to the span of
+\(t^g+\tfrac14\sum_i t^i\) along the selected comparison subsequence. In
+the chosen component every nonzero field has a positive reflected
+two-point test. The resulting vacuum correlations give graded-local
+relativistic fields and a unique invariant vacuum in a selected
+component. A color singlet carrying baryon number can therefore belong
+to the same spacetime theory in which the mass coefficients and momentum
+transfer were measured. (Both editions, §§110--114.)
+
+\section{Two regulators for chiral
+SU(5)}\label{two-regulators-for-chiral-su5}
+
+A Weyl fermion supplies a new finite-cutoff problem. With vectorlike
+matter one has both chiralities and can pair determinant factors in ways
+unavailable to a single handed representation. In the overlap
+description for chiral matter, the fermion amplitude involves a filled
+subspace of a Hermitian lattice kernel. A choice of orthonormal basis
+for that subspace determines its exterior product only up to a phase. An
+expectation integrates amplitudes from \emph{different} gauge
+configurations, so a link-dependent phase matters even in a normalized
+gauge observable. Selecting it separately in a numerator and denominator
+would destroy their common origin.
+
+Each generation has the conjugate fundamental
+\(\overline{\boldsymbol 5}\) and the antisymmetric two-index
+representation \(\boldsymbol{10}\). Their cubic gauge anomaly cancels.
+This is a necessary compatibility of the gauge transformation law. The
+cancellation is a statement about color traces. It does not supply by
+itself a local phase prescription over the allowed gauge configurations,
+a nonzero integrated denominator or a positive continuum reflected norm.
+Both manuscripts address these additional requirements. (October,
+§§116--120. November, §§115--117, 123--125.)
+
+\textbf{The October construction.} The first manuscript treats one
+generation and three generations as separate theories. It uses a
+mixed-resolution regulator, an auxiliary singlet per generation, pairing
+fields taking values on a sphere, and a layer representation of the
+fermions. The pairing supplies a skew form on the occupied modes. Its
+Pfaffian gives an orientation relative to the determinant line. The
+phase and the auxiliary averages belong to the finite prescription used
+for insertions. The layer limit is taken at fixed finite cutoff and
+period in the order specified by the construction. Later selections
+produce continuum correlations of even, gauge-invariant local fields.
+(October, Thm. 116.1 and §§118--125.)
+
+October follows the stress of the gauge sector and of the two matter
+species through these limits. In its specified tensor and vector
+channels, four singular values of the normalized divergence map stay of
+order one and two are of order \(u=\sqrt{\hbar}g_R\) at sufficiently
+short scales. The small directions correspond to stresses that become
+separately conserved in the decoupled limit. A coupling can consequently
+be defined from the inverse squares of the nonzero singular values with
+the prescribed normalization. Its inverse square grows logarithmically
+with inverse length with the coefficient predicted from the gauge and
+matter determinants. October also gives an oriented three-current
+measurement sensitive to Weyl handedness. These are results of its own
+regulator and its own choices of fields. (October, §§139--149,
+especially Prop. 147.6.)
+
+The ordering and scope of the October theorem matter here. After fixing
+the regulator choices it admits every sufficiently large reference
+inverse coupling. The bare tuning is made on one reference period and
+its data are used on the other admitted periods. At fixed cutoff depth
+and period the layer count \(N_s\) goes to infinity at finite projection
+length \(\tau_N=A_\tau\log(1/u_N)\), with \(u_N\) the weak reference
+coupling at that depth. This layer-refined theory has a nonzero
+partition function and the finite reflected inequalities used in the
+construction. One then passes down a subsequence of cutoffs at each
+fixed period, and along a further subsequence of periods to infinite
+volume. The resulting even generators through weight four admit
+separated words of every finite length. The rank comparison before
+component selection uses the prescribed weight systems through ten and
+the free \emph{linear} Maxwell--Weyl equations. The supplementary weak
+product comparison has a fixed finite length bound \(m_*\ge8\) and uses
+scale-dependent coordinates. Weight five supplies the vector tests in
+the divergence calculation. These distinctions matter if one tries to
+reuse the proof for charged fields or to deduce an OPE in this chiral
+theory. (October, Thm. 116.1, pp.~910--911.)
+
+Almost every component for the indicated measure retains the shell
+identities and has a one-dimensional ground space. Its common dense word
+domain carries tempered, spacelike-commuting fields with proper
+orthochronous Poincaré covariance, forward spectrum and a cyclic unique
+vacuum. Modulo the unit there is one conserved stress line. In the
+specified polar channel the stress divergence maps onto the weight-five
+vector channel and has rank \(2+2s=6\) for two species. Four order-one
+directions and two weak exchange directions yield a reflected Gram
+determinant between constant multiples of the fourth power of the
+measured weak coupling. These tests and the oriented three-current test
+survive in the selected component. One exclusion of finite Wick
+polynomials assumes preservation of transformation labels. A logarithmic
+exchange test gives a further exclusion under preservation of the
+indicated fields, derivatives, adjoints and reflected two-point
+measurements. The theorem leaves equivalence of different phase
+prescriptions, further local fields and sectors, confinement, and the
+mass gap open. (October, Thm. 116.1 and Cors. 147.4, 147.7.)
+
+\textbf{The November construction.} The new Part VII fixes three
+generations and uses an overlap amplitude on plaquette-admissible
+fields. The gauge mesh is twice as fine as the matter mesh. A fermion
+transport between adjacent matter sites sees the product of two gauge
+links. Admissibility gives the Hermitian Wilson kernel a band gap that
+controls the occupied-space projection at this regulator. This gap is a
+property of the auxiliary kernel defining chirality. The physical
+mass-gap question concerns the Hamiltonian of the reconstructed
+continuum theory.
+
+For an orthonormal matrix of occupied columns \(W=(w_1,\ldots,w_k)\) and
+a local pairing with skew matrix \(C\), the oriented vector has the form
+\[
+   \operatorname{Pf}(W^* C\overline W)\,
+                    w_1\wedge\cdots\wedge w_k .
+\] Changing basis by a unitary matrix gives opposite determinant phases
+in the two factors. Their product is basis independent. On allowed
+pairings the Pfaffian is nonzero. The authors compare phases along paths
+of pairings and use the additivity of the logarithmic change to average
+the relative phase angles. The resulting prescription assigns an
+occupied state to each admitted gauge field. It is this state that
+enters the common chiral integral. (November, eq. 115.1 and §§116--119.)
+
+Even with this prescription, the partition function involves a complex
+amplitude. A local upper bound on its absolute value cannot rule out
+cancellation on integration. The authors establish a lower bound for a
+compensated partition function on the selected finite histories and
+choose reference parameters and volumes that allow normalized
+measurements there. The numerical reference inverse coupling can be
+chosen above any stipulated lower bound. The theorem asserts the
+existence of a suitable common value, a sequence of cutoffs and periods,
+and a vacuum component carrying the stated readings. In particular its
+quantifiers differ from the full fixed-period mesh limits proved for
+pure gauge theory. (November, Thm. 115.1 and §§122--124.)
+
+Reflection positivity also needs its own argument. On auxiliary data the
+two reflected halves of an even fermionic observable can be paired as a
+squared norm. A comparison transfers the result to the limiting chiral
+expectations for positive-time observables supported away from the
+reflection plane. Thus the continuum construction has a positive inner
+product on the even observable system used for reconstruction. Local
+generators through engineering dimension four give separated
+correlations of every finite order. A fifth-weight space helps test
+stress conservation. The same selected vacuum supports a nonzero
+symmetric Hermitian stress tensor conserved as a real-time distribution,
+with unit translation flux, and the chiral and mixed measurements below.
+(November, §§125, 129--137, 140.)
+
+The choice of component in November is coordinated across the different
+observables. First the mean hierarchy supplies the stress identities and
+enough covariance to analyze the vacuum components. Clustering and
+reflection transfer the required identities to a set of full component
+measure. A separate lower bound for the mixed current and gauge
+measurement identifies a set of positive component measure on which the
+signal survives. The two sets intersect. Choosing one character in that
+intersection puts the stress tensor, handedness tests and direct
+gauge--matter signal in one and the same theory. Taking a separate
+favorable component for each measurement would lose this conclusion.
+(November, §§133--140.)
+
+\textbf{Lemma 8 (positivity after dividing a complex integral).} For a
+fixed finite collection \(F_i\) at a positive distance from the
+reflecting plane, form \(F=\sum_i z_iF_i\). The auxiliary reflected
+expectation of \((\Theta F)F\) is nonnegative. On the selected histories
+a lower bound on the compensated physical denominator permits a
+normalized comparison with error tending to zero for each such \(F\).
+Passing to the limit gives \(S((\Theta F)F)\ge0\) for every \(z\).
+Polarization gives a positive semidefinite Gram matrix. The inputs are
+the buffer between support and plane, the finite denominator estimate,
+and the vanishing comparison error on a common history. Finite-cutoff
+positivity of the physical chiral overlap is not one of the premises.
+(November, Prop. 123.1, Lemmas 125.1--125.2 and Prop. 125.3.)
+
+\section{Reading handedness and coupling from
+singlets}\label{reading-handedness-and-coupling-from-singlets}
+
+November uses currents in one color representation with transitions
+\(1\to2\), \(2\to3\) and \(3\to1\). The generation labels select a
+cyclic Wick contraction. Color supplies a positive multiplicity. At an
+oriented triple and with fixed spatial components, opposite Weyl
+handedness reverses the real spin trace.
+
+At fixed separated shape the comparison errors shrink below the nonzero
+spin contraction along the short-distance sequence. The real part has
+the left-handed sign for each color representation in the same vacuum.
+November uses three generations here. October gives its own test for one
+generation. (November, §138 and Thm. 115.1.)
+
+November tests six currents, one for each cyclic transition in each
+representation. Their connected two-point matrix has positive-definite
+Hermitian part for suitable spacelike smearings. In a product of the
+link and uncontracted fermion marginals a color rotation kills an
+unmatched endpoint. In the joint reading the transporter transforms too,
+so the contraction survives. A seventh channel built from squared
+curvatures can be included. (November, Props. 139.5, 139.8.)
+
+The most direct mixed test uses two fields with distinct microscopic
+origins. The matter current \(j_\mu\) is specified at one calibration
+scale by an on-site, link-independent bilinear selecting the first
+generation of the \(\boldsymbol{10}\). The gauge pseudoscalar \(q_*\)
+uses plaquette curvatures in complementary planes. The species Ward
+identity relates a current divergence to this gauge quantity, whose
+short-distance fluctuations survive. After choosing the vacuum in which
+the mixed signal persists, one can fix a spatial component \(j_\mu\),
+two spacelike-separated open regions, a sign \(\sigma\) and a constant
+\(d>0\). For all smooth nonnegative unit-integral tests \(f,h\)
+compactly supported respectively in those regions, \[
+ \sigma\,\operatorname{Re}\!\left(
+    \langle j_\mu(f) q_*(h)\rangle-
+    \langle j_\mu(f)\rangle\langle q_*(h)\rangle
+                       \right)\ge d .
+\] The gauge one-point function vanishes. The inequality holds for both
+Euclidean and real-time readings in the selected vacuum, and the latter
+is real. Its uniformity over positive smearings follows from a nonzero
+point signal on the two regions. (November, Prop. 139.10 and Thm.
+115.1.)
+
+The same tuned histories measure the change in the fitted inverse
+squared coupling over long ultraviolet intervals. In the conventional
+one-loop normalization with \(T(\boldsymbol 5)=1/2\) and
+\(T(\boldsymbol{10})=3/2\), the coefficient is \[
+  \frac{11}{3}\,5-\frac{2}{3}\,3
+          \left(\frac12+\frac32\right)=\frac{43}{3}.
+\] The second term is the screening from the three \emph{Weyl}
+generations. The fitted lattice coefficient uses the inner product
+\(-\operatorname{tr}_{\boldsymbol 5}(XY)/5\). For a fitted increment
+\(z\) across \(m\) blocks of ratio \(L\), Proposition 122.1 converts to
+the displayed conventional units by multiplying \(z/(m\log L)\) by
+\(4\pi^2/5\). The theorem estimates increments averaged over
+sufficiently long intervals sufficiently far into the ultraviolet,
+uniformly over the selected periods and cutoff depths containing the
+interval. A slope for an arbitrary single step, or a running law all the
+way to infrared scales, would be a different assertion. (November, Prop.
+122.1 and Thm. 115.1.)
+
+\subsection{Could auxiliary constituents implement the lattice
+fermions?}\label{could-auxiliary-constituents-implement-the-lattice-fermions}
+
+For a regular periodic free-fermion symbol, conventional local chiral
+symmetry and translation invariance force opposite-chirality zeros to
+balance. Wilson fermions lift the unwanted modes, leaving the axial Ward
+remainder. The Ginsparg--Wilson relation changes the lattice chiral
+transformation. Wang and Wen propose gapping a mirror sector in a
+Spin(10) model. An auxiliary-constituent regulator must specify what
+changes in its own spectrum and symmetries. (Nielsen--Ninomiya, Lüscher
+and Wang--Wen, bibliography.)
+
+A \emph{technical preon} could be an auxiliary constituent projected
+onto the physical algebra. Bosonic operators on disjoint lattice sites
+commute, and restriction to a subspace preserved by both preserves their
+commutator. Such operators cannot realize odd creations with a nonzero
+product and a minus sign on exchange. Graded constituents or nonlocal
+representatives for odd fields change that premise. The QCD baryon tests
+the exchange sign. The oriented currents in the two SU(5)
+representations test chirality even on the even algebra.
+
+A constituent model must supply its action, projection and
+gauge-covariant current, and show that unwanted modes decouple while the
+calibrated current and spacelike mixed signal survive. Direct or
+reciprocal flavor masses further require the offsets or the mixing
+coefficient in those physical units. These are open modeling and
+continuum-matching questions.
+
+For a lattice string, an ordered link product \(U_\Gamma\) transports
+color between the endpoints of a path. Matter fields can close the
+indices, or the path can be closed and traced. Wilson's strong-coupling
+expansion assigns plaquette surfaces to such boundaries, and Kogut and
+Susskind identify electric flux lines in the Hamiltonian picture.
+Continuum survival and finite tension require their own large-distance
+estimates. The analogous constituent question is survival of a field
+with the required exchange signs. (Wilson and Kogut--Susskind,
+bibliography.)
+
+\section{Reported existence theorems and their
+dependencies}\label{reported-existence-theorems-and-their-dependencies}
+
+Theorems I--IV below report the claims of the two source manuscripts.
+Their proofs rely on the original estimates for the density, marked
+insertions, stress and continuation to real time. The assembly
+paragraphs identify how those inputs are used. The finite calculations
+and Lean checks in this reader have the separate scope stated at the
+end.
+
+\subsection{Pure gauge theory}\label{pure-gauge-theory}
+
+\textbf{Reported Theorem I (Wilson continuum hierarchy).} For each
+allowed \(G\) and its fixed representation there is one family of
+prescribed Wilson cutoffs, a schedule and normalized local field
+stencils. Their normalized vacuum data and couplings at each retained
+level converge in the fixed-period ultraviolet limit. For every finite
+list of these fields, the hierarchy has the separated limits,
+symmetries, positivity, derivatives and capped separation bounds
+described above. November provides a common period refinement from every
+increasing prescribed period sequence, compatible also with the
+comparison data. The quotient fields form a filtered real \(O(4)\)
+system with the stated free-jet ranks, inclusions and derivatives. It
+contains the symmetric conserved translation-normalized stress tensor.
+Every character of the ground algebra preserves this structure and every
+nonnull field. The mean state and phase states have the ordered
+continuation and tempered boundary. Each phase realizes the stated
+adjoints, locality, forward spectrum, a cyclic unique invariant vacuum
+and weak irreducibility on its common word domain. The continued
+compactly smeared stress charges act locally by translations and Lorentz
+transformations. (October, Thm. 4.2, pp.~22--23. November, Thm. 4.2,
+pp.~22--24.)
+
+On that same construction a single set of separated OPE coefficients
+works for the mean and all character phases, with the finite-horizon
+remainder and nested estimates of part (5) of Theorem 4.2. The physical
+measured correlations and coefficients match the position scheme and,
+after the finite conversions, dimensional modified minimal subtraction
+at every fixed perturbative order. The prescribed contact extensions,
+complex-time comparisons and distributional two-point limits have the
+separate domains stated above. The trace coefficient is nonzero and
+yields the specified exclusions of a free realization. November also
+compares the entire retained output field via the two separated
+measurements and bounds phase differences against both other characters
+and the mean state. These are simultaneous properties of one
+construction, so proving them one by one on unrelated sequences would
+give a weaker theorem. (Both editions, §§48--50, 68--94.)
+
+\emph{Proof assembly.} Exact blocking gives a new representation of the
+same measure. The local energy and cluster estimates put it in the class
+needed for induction (Lemma 1). Tuning fixes the reference coupling and
+the full mesh limit in a fixed box. Marked transfer and reference
+normalization then produce the literal lattice representatives (Lemma
+2). Equicontinuity, distributional differentiation and a common
+extraction (Lemma 3) give one hierarchy for all finite tests.
+Integration by parts kills the equation directions and reflected probes
+detect the complement. Stress conservation and the angular flux bound
+give rotations (Lemma 4). The slab and character construction preserves
+the field space, and the low-energy estimate yields uniqueness within
+every phase (Lemma 5). The finite detector inversion (Lemma 6)
+identifies the local output of a shrinking product. Comparing its two
+measurements to diagrams gives the fixed-order coefficients, followed by
+finite scheme conversion. The starting local estimate is the cited
+analytic input from Part I.
+
+\subsection{Vectorlike matter}\label{vectorlike-matter}
+
+\textbf{Reported Theorem II (six-flavor QCD in a calibrated scheme).} An
+isotropic Wilson regulator for SU(3) with six fundamental Dirac quarks
+has selected cutoffs and volumes giving one four-dimensional hierarchy.
+In October the reference coupling is sufficiently weak and nonzero.
+November gives the calibrated stiffness and wave rescaling for every
+tolerance and all sufficiently large reference inverse couplings. The
+actual scalar readings of the blocked Dirac kernel at reference level
+have positive, distinct limits. There are finite margins for those
+masses and splittings. In November, writing a common lower margin as
+\(h_M>0\), the raw axial and vector pair readings differ from the
+corresponding sums and differences by at most \(h_M/100\). The source
+fit, with its edition-specific choice of pairs, therefore gives
+positive, distinct masses in physical reference units. One set of
+density rescalings gives the separated Ward identities. The same
+hierarchy carries nonzero meson and odd baryon fields, the jet ranks in
+each finite weight, and the stress rank distinguishing interacting from
+decoupled sectors. In a selected component their joint tempered
+real-time distributions give graded-local fields on a common dense
+domain, with positive energy and a unique invariant vacuum. (October,
+Thm. 96.1, pp.~751--752. November, Thm. 96.1, pp.~765--766 and Prop.
+108.1.)
+
+\emph{Assembly lemma (choosing a mass-split spacetime diagonal).} For
+each member of a sequence of periods suppose the cutoff readings of a
+countable set of prescribed observables converge on a subsequence in
+common units, with bounds uniform for increasing periods. Choose a mesh
+fine enough at the \(k\)th period that the first \(k\) readings are
+within \(1/k\) of their period limits. Extract a subsequence of the
+periods for the bounded readings as in Lemma 3. The selected pairs of
+mesh and period converge together for each reading. Closed inequalities
+and polynomial identities survive. To pass a quotient one also needs a
+denominator bounded away from zero. The determinant selection in §103
+and the reference-scale pseudoscalar detector supply different
+nonvanishing estimates, for the full expectation and the measured ratio
+respectively. The argument needs no interchange of infinite volume and
+the mesh limit. (November, Lemma 103.1 and §§104--108.)
+
+Rank twenty for the interacting divergence shows that a nonconserved
+partial stress has a separated witness. Identifying that witness with a
+\emph{specified} curvature--quark force vector requires the two extra
+comparisons in Proposition 109.2. A choice of coordinates making the
+matrix look like a tree-level force law would not suffice. In particular
+the loss of six conservation laws follows from the proven rank statement
+even when identification with a preassigned force probe is conditional.
+Momentum exchange, the graded-local baryon and the Ward masses are
+supported by different measurements of the same theory. (November,
+§§109--114.)
+
+In the ordinary-pion test the action and all sea masses are held fixed
+under an off-diagonal axial rotation. Its flavor trace vanishes. The
+anticommuting kinetic term, commuting Wilson term and variations of
+spectators give the finite identity. Contact terms drop on separated
+supports. A measured coefficient needs a nonzero limiting denominator,
+whereas the field identity needs the remaining Wilson insertion
+controlled for every spectator. (November, §108, eqs. 108.1--108.6,
+108.21.)
+
+\textbf{A check on the submitted QCD target.} The authentic Lean
+definition \texttt{Signals.loss} uses 30 ordered off-diagonal readings,
+and \texttt{Signals.PCAC.axialCross} requires axial symmetry. Add \(+t\)
+to pairs \(12,34\), add \(-t\) to \(13,24\), and mirror those changes.
+Every row sum and the grand sum stay fixed. The change in the actual
+loss is independent of the mass vector being tried, so the six fitted
+masses cannot see this perturbation. Starting with ideal readings one
+can choose \(t\) equal to one two-hundredth of the positive margin,
+within the target's raw error allowance. This is a counterexample for
+mass inference from the fit alone. Realizing a perturbed data set as
+physical currents requires the separate PCAC and field conditions.
+Inspect the raw pair residuals before the density rescalings of (108.17)
+when testing a constituent model. The target contains a chosen family
+with calibrated masses and currents. A pion pole, its residue and a mass
+response along an independently prescribed family are additional
+observables.
+\href{https://github.com/yang-mills-group/OpenAI-QCD-20261104/blob/53f81cafe5cb9cd18cd0d5b49b8364cce50a0fe7/proof/YM/Massive/Target/Physics.lean\#L59}{QCD
+target definitions}
+
+\subsection{Chiral matter}\label{chiral-matter}
+
+\textbf{Reported Theorem III (October chiral construction).} For each of
+the two multiplicities, one and three, the layer and pairing regulator
+admits a common reference coupling, tuned bare data and the ordered
+subsequential limits described above. The even gauge-invariant system
+through weight four has a reflection-positive, covariant separated
+hierarchy and reconstructs a local relativistic observable theory in a
+selected vacuum. The finite weak comparisons detect the free ranks, the
+specified oriented current sign and the nontrivial exchange of gauge and
+matter stresses. In the scale-dependent weak coordinates the nonzero
+singular values and Gram bounds give a running \emph{observable}
+coupling. In the conventions \(C_A=50\) and \(C_R=20n\) for \(n\)
+generations, the conventional one-loop coefficients are \(17\) for one
+generation and \(43/3\) for three. The theorem specifies the preserved
+data for its free-field exclusions. Its constructed observable algebra
+leaves open the existence of locally acting charged fields, enlarged
+contact prescriptions and an OPE for this chiral construction. (October,
+Thm. 116.1 and §117, pp.~909--916, and §§143--149.)
+
+\textbf{Reported Theorem IV (November chiral construction).} For every
+prescribed lower bound on the reference inverse squared coupling there
+is a common value above it, a sequence of coupled three-generation SU(5)
+lattices and a selected vacuum component. The even gauge-invariant
+fields through dimension four have separated Euclidean correlations at
+every finite order, continuum reflection positivity, and local tempered
+relativistic fields on a common invariant domain. A strongly continuous
+unitary action of the proper orthochronous Poincaré group gives
+covariance and a joint forward spectrum with a cyclic unique invariant
+vacuum. The nonzero symmetric Hermitian total stress is conserved in
+real time and has unit translation flux through an isolating shell at
+strictly ordered Euclidean times. In \emph{that} vacuum each
+representation has a left-handed three-current reading. The six- and
+seven-channel connected matrices have positive-definite Hermitian parts
+in the indicated Euclidean and spacelike measurements. The six-current
+product-marginal comparison vanishes at sufficiently fine measuring
+resolution. For the separate current--pseudoscalar pair the uniform
+signed lower bound holds and the real-time value is real. The exactly
+tuned histories underlying this vacuum yield the three uniform
+long-interval coefficients \(55/3\), \(4\) and \(43/3\). (November, Thm.
+115.1, pp.~925--926, and §§137--140.)
+
+\emph{Assembly lemma (selecting one component for an open family of
+measurements).} A property holding for almost every component and a
+signal of one sign holding on a set of positive component measure occur
+together in at least one component. One may intersect countably many
+full-measure requirements before selecting it. In the selected component
+choose a spacelike point pair with nonzero signed mixed reading. The
+separated Euclidean kernel is smooth and the specified analytic
+spacelike continuations agree at the chosen placement. By continuity one
+can shrink a pair of open neighborhoods so the signed reading is bounded
+below by some \(d>0\) throughout their product, for the two kernels
+simultaneously. Integrating against positive tests of integral one
+preserves the bound. The hard input here is producing a nonzero signal
+with the required common component and continuation. The elementary
+neighborhood argument explains the broad quantifier over smearings in
+the final theorem. (November, §§134--140, especially Props.
+139.9--139.10.)
+
+\section{Limits, formal checks and
+sources}\label{limits-formal-checks-and-sources}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1857}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4143}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Construction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mesh and volume
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reference coupling and vacuum
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pure YM, October informal & Full mesh limit at sufficiently large
+admitted periods, then one common period subsequence & Chosen
+sufficiently weak trajectory, every character phase \\
+Pure YM, November informal & Full mesh limit at each prescribed period,
+refinement of any increasing prescribed sequence & Chosen trajectory and
+local variation near its reference, every character phase \\
+Massive QCD & One joint family of cutoffs and periods & November admits
+every calibration tolerance and all sufficiently large reference inverse
+couplings, then a selected component \\
+Chiral SU(5), October & Layer count first, mesh subsequences at fixed
+period, then a period subsequence & All sufficiently large reference
+inverse couplings after regulator choices, suitable components \\
+Chiral SU(5), November & Selected coupled cutoffs and volumes & A common
+inverse coupling above any prescribed lower bound, one component
+carrying all stated tests \\
+\end{longtable}
+
+\textbf{What Lean checked.} The October 28 public formal target differs
+in wording from the October 27 informal Theorem 4.2. The Lean
+proposition \texttt{YangMills.JointExistence} already quantifies over
+\emph{every} strictly increasing input period sequence. November
+subsequently states that quantifier explicitly in prose. Our proof
+\texttt{WilsonReader.continuumExistence} constructs the public witness
+from \texttt{YM.Nonperturbative.existence}, a proved theorem in the
+archived development at revision \texttt{3456e5e75cf8}, with the Wilson,
+reconstruction, OPE and trace bridge lemmas. The public regularity
+clause asks for some positive logarithmic slope. Keeping the witness of
+the lower-level estimate in the construction also gives the explicit
+slope \(11C_A/(24\pi^2)\) for the very same Wilson family, uniformly in
+the period. All four final conclusions refer to its hierarchy on the
+requested refinement. Lean reported \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} for this proof. An
+independent kernel replay checked 93,999 project declarations reachable
+from the original public theorem and its SU(2) realization. This
+verifies specific formal statements and imports. Checking the
+correspondence between those definitions and each natural-language
+theorem is a further mathematical task.
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Nonperturbative/Headlines.lean\#L19}{Archived
+theorem}
+
+Separate Lean proofs check common refinement from quantitative reading
+bounds, the direct and reciprocal mass tests, the four-pair perturbation
+on the actual QCD fit, finite-measure concentration, the
+conditional-link and Gibbs bounds, the five-dimensional limit
+implications and the gapless spectral example. For the
+higher-dimensional application, plaquette incidence and the Haar-ball
+comparison are supplied in the paper. The SU(2) table is a numerical
+cross-check of an exact integral. Neither the spectral criterion nor the
+formal existence theorem supplies a positive four-dimensional mass gap.
+\href{https://github.com/arivero/OpenAI-YM-20261028/tree/independent-review/independent-review/reader/checks}{Companion
+proofs and outputs}
+
+\subsection{Bibliography}\label{bibliography}
+
+\begin{itemize}
+\tightlist
+\item
+  OpenAI, \emph{A Euclidean construction of four-dimensional Yang--Mills
+  fields}, circulated 27 October 2026, 1,149
+  pp.~\href{https://github.com/yang-mills-group/OpenAI-informal-20261027}{Archived
+  manuscript}
+\item
+  OpenAI, \emph{Continuum Yang--Mills theory}, received 15 November
+  2026, 1,147
+  pp.~\href{https://github.com/yang-mills-group/OpenAI-informal-20261115}{Archived
+  manuscript}
+\item
+  A. Jaffe and E. Witten, \emph{Quantum Yang--Mills Theory}, §4. K. G.
+  Wilson, \emph{Confinement of quarks} (1974). J. Kogut and L. Susskind,
+  \emph{Hamiltonian formulation of Wilson's lattice gauge theories}
+  (1975).
+  \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten}
+  · \href{https://doi.org/10.1103/PhysRevD.10.2445}{Wilson} ·
+  \href{https://doi.org/10.1103/PhysRevD.11.395}{Kogut--Susskind}
+\item
+  H. B. Nielsen and M. Ninomiya, \emph{A no-go theorem for regularizing
+  chiral fermions} (1981). M. Lüscher, \emph{Exact chiral symmetry on
+  the lattice and the Ginsparg--Wilson relation} (1998). J. Wang and
+  X.-G. Wen, \emph{A Non-Perturbative Definition of the Standard Models}
+  (2020).
+  \href{https://doi.org/10.1016/0370-2693(81)91026-1}{Nielsen--Ninomiya}
+  · \href{https://arxiv.org/abs/hep-lat/9802011}{Lüscher} ·
+  \href{https://arxiv.org/abs/1809.11171}{Wang--Wen}
+\item
+  A. Kurkela, Ph. de Forcrand and M. Panero, \emph{Dimensional reduction
+  and the phase diagram of 5d Yang-Mills theory} (2009), eq. (2.2). R.
+  Chaudhary, \emph{The Fermion Mass and Charge Spectrum from Unified
+  Equations}, Quantum Speculations \textbf{8} (2026), 372--396. M. Mai
+  et al., \emph{Cross-channel study of pion scattering from lattice QCD}
+  (2019). \href{https://arxiv.org/pdf/0911.3609\#page=2}{Kurkela et al.}
+  ·
+  \href{https://ijqf.org/wp-content/uploads/2026/09/QS2026v8n3p22.pdf}{Chaudhary}
+  · \href{https://doi.org/10.1103/PhysRevD.100.114514}{Mai et al.}
+\end{itemize}
+
+\subsubsection{Locating the proof steps in the
+originals}\label{locating-the-proof-steps-in-the-originals}
+
+The section numbers coincide through massive QCD. The October and
+November chiral constructions require different passages.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4286}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5714}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Argument
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Original sections
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Block step, tuning and fixed-period limits & Both §§7--19, 34 \\
+Stencils, null fields and derivatives & Both §§21--23, 28--32 \\
+Rotations, vacua and low energies & Both §§36--46 \\
+OPE detectors and nested products & Both §§50, 61--73. November Props.
+69.1, 71.3 \\
+Subtraction, contacts and trace spectrum & Both §§79--93 \\
+Determinants, mass splitting and currents & Both §§98--104, 108 \\
+QCD stress and graded reconstruction & Both §§109--114 \\
+Chiral phase and reflection positivity & October §§119--120, 125--131.
+November §§117, 119--125 \\
+Chiral vacuum, currents and running & October §§139--149. November
+§§121--122, 131--140 \\
+\end{longtable}
+
+\clearpage
+\appendix
+
+\section{The Yang--Mills mass gap}\label{the-yangmills-mass-gap}
+
+The two manuscripts report the construction of a Hamiltonian in each
+selected pure gauge vacuum. They identify its zero-energy states and
+give a quantitative upper bound on the spectral weight just above zero.
+Why does that still leave the mass gap unresolved? This appendix follows
+the actual estimate far enough to answer the question. It also gives a
+sufficient condition, expressed as a Euclidean measurement, for
+completing the missing part of the argument.
+
+\subsection{The spectral question with units
+restored}\label{the-spectral-question-with-units-restored}
+
+Let \(\mathcal H\) be the Hilbert space in one vacuum phase, \(\Omega\)
+its normalized vacuum, and \(K\) the nonnegative generator of
+translations measured in inverse time. We choose \(c=1\) and keep
+\(\hbar>0\). Physical time evolution is \(e^{-itH_{\rm phys}/\hbar}\),
+with \(H_{\rm phys}=\hbar K\). Euclidean time evolution is \(e^{-sK}\),
+\(s>0\). Write \(P_0=\boldsymbol 1_{\{0\}}(K)\) for the projection onto
+all zero-frequency states. The reconstructed phase has
+\(P_0\mathcal H=\mathbb C\Omega\). These definitions identify the
+operator, its units and its state before asking about a gap.
+
+A positive gap in frequency units means that some \(\delta>0\) satisfies
+\[
+       \boldsymbol 1_{(0,\delta)}(K)=0,
+       \qquad\text{or equivalently}\qquad
+       \operatorname{spec}K\subset\{0\}\cup[\delta,\infty).
+\] For a nontrivial excitation space the largest admissible threshold is
+\(\delta_*=\inf(\operatorname{spec}K\setminus\{0\})\), where the infimum
+can be zero. In physical energy units the gap is
+\(\Delta_*=\hbar\delta_*\). A positive threshold need not be a
+one-particle eigenvalue. The spectrum above the vacuum can begin with a
+continuum. The finiteness of the threshold excludes the vacuous theory
+whose entire Hilbert space is its vacuum. This is the spectral property
+in the Yang--Mills problem formulated by Jaffe and Witten.
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe
+and Witten, \emph{Quantum Yang--Mills Theory}, §4}
+
+Lorentz covariance supplies joint energy-momentum spectrum in the closed
+forward cone \(p^0\ge|\mathbf p|\). Points arbitrarily close to the cone
+tip satisfy that constraint. A massive orbit with invariant
+frequency-mass \(\mu>0\) has energies down to \(\mu\) in its rest frame.
+A massless orbit can be boosted arbitrarily close to zero. More
+generally the definition above makes sense directly through a spectral
+projection and requires no assumption of isolated particles or
+asymptotic completeness. That is important for a theory initially given
+by local gauge-invariant correlation functions.
+
+There are three different possible statements about the same
+Hamiltonian. It can have nonnegative spectrum, a one-dimensional
+eigenspace at zero, and a vacuum eigenvalue isolated from the rest of
+its spectrum. Each of the first two has a natural construction in the
+manuscripts. Reflection positivity supplies a nonnegative generator. The
+ground-algebra argument in a phase identifies the vacuum line. Isolation
+is quantitative and concerns the location of the \emph{support} outside
+that line. A bound on the dimension of the kernel counts states at one
+point and is consistent with every neighborhood of that point containing
+additional spectral support.
+
+\subsection{A Euclidean characterization one can try to
+prove}\label{a-euclidean-characterization-one-can-try-to-prove}
+
+For a compactly smeared word \(A\) in the fields let \(\psi=A\Omega\),
+and let \(\nu_\psi(B)=\langle\psi,\boldsymbol 1_B(K)\psi\rangle\). These
+finite positive measures are the spectral readings of local experiments
+in the vacuum. Since words applied to the vacuum span a dense space,
+vanishing of all their readings on one fixed interval implies that the
+projection on that interval is zero. Indeed
+\(\nu_\psi(B)=\|\boldsymbol 1_B(K)\psi\|^2\). A bounded operator which
+vanishes on a dense set vanishes on the Hilbert space.
+
+The connected Euclidean reading of a word and its reflected adjoint at
+time separation \(s\) is \[
+ C_\psi(s)=\langle\psi,(e^{-sK}-P_0)\psi\rangle
+          =\int_{(0,\infty)}e^{-s\omega}\,d\nu_\psi(\omega).
+\] In a phase, subtracting \(P_0\) is just subtracting the product of
+vacuum expectations. For a state mixing phases, subtracting one rank-one
+projection could leave a zero-energy contribution. The distinction
+matters even at infinite time. In a finite box the use of a
+corresponding vacuum transfer matrix or an appropriate vacuum projection
+is likewise part of the experiment.
+
+\textbf{Gap criterion.} A frequency gap of size at least \(\delta>0\) is
+equivalent to the following estimate on a dense linear set of words. For
+the \emph{same} \(\delta\) and each word vector \(\psi\) there are
+finite constants \(B_\psi\) and \(s_\psi\) such that \[
+           0\le C_\psi(s)\le B_\psi e^{-\delta s}
+                          \qquad(s\ge s_\psi).
+\] If a gap exists, the spectral theorem gives this inequality with
+constant \(\|(1-P_0)\psi\|^2\). Conversely choose \(0<b<\delta\).
+Positivity of the measure gives \[
+  e^{-bs}\,\nu_\psi((0,b])\ \le\ C_\psi(s)\
+                       \le B_\psi e^{-\delta s}.
+\] Multiplying by \(e^{bs}\) and sending \(s\) to infinity shows that
+the spectral weight in \((0,b]\) vanishes. Let \(b\) increase to
+\(\delta\) and use density to remove dependence on \(\psi\). This proves
+the criterion. The exponential rate must be common to the words.
+Allowing a different rate for each word permits excited states with
+smaller and smaller thresholds as new probes are added.
+
+One can express the difference in terms of an operator norm. For
+\(K\ge0\) the operators \(e^{-sK}\) always converge \emph{strongly} to
+\(P_0\), by dominated convergence in each vector's spectral measure. If
+\(\delta_*>0\) then \(\|e^{-sK}-P_0\|=e^{-s\delta_*}\). If positive
+spectral values accumulate at zero, the same norm is one at every finite
+\(s>0\). For a fixed vector the two statements can look much closer than
+these norm values suggest. Very low-frequency states may have minuscule
+overlap with that particular vector. A test on an operator that barely
+excites them can appear to decay rapidly over a long interval.
+
+\subsection{The small-energy argument in the
+manuscripts}\label{the-small-energy-argument-in-the-manuscripts}
+
+Section 46.4 works with compactly smeared word polynomials in one
+character phase. With constants depending on the word but uniform in the
+character, its central estimates are \[
+ \nu_{A\Omega}\{0<\omega\le w\}\le C_Aw^2\quad(0<w\le1),
+ \qquad
+ 0\le C_{A\Omega}(s)\le C'_A s^{-2}\quad(s\ge1).
+\] These are equations (46.4)--(46.5), October p.~390 and November
+p.~391. We write \(w\) for the upper frequency of the band, so its
+physical energies satisfy \(0<E\le\hbar w\). The upper endpoint can
+approach zero continuously. (October and November, §46.4.)
+
+The proof uses spatial locality in an essential way. Translate a word
+\(A\) by \((t,\mathbf x)\) and take the vacuum expectation of its
+commutator with \(A^*\). Its energy-momentum representation is a
+difference of terms with opposite signs of frequency. One time
+derivative at zero changes the critical sign, producing two nonnegative
+energy-weighted measures in the spatial Fourier representation. Local
+commutativity makes the position-space derivative vanish outside a
+spatial ball determined by the compact supports. Norm bounds for
+\(A\Omega\) and its fixed time derivatives control its magnitude.
+Testing at momenta \(|\mathbf p|\) of order \(w\) now yields a bound of
+order \(w^3\), the volume of a spatial momentum ball in three
+dimensions. Cone support ensures that the shell \(w/2\le\omega\le w\) is
+covered. The energy factor on this shell is at least \(w/2\), hence the
+shell mass is at most a constant times \(w^2\). Summing the dyadic
+shells down to zero gives (46.4). The factor of \(w\) dividing the
+momentum-volume bound is exactly why the estimate has a power two.
+(November, §46.4, pp.~390--391.)
+
+The heat bound follows by a short integration that also fixes its
+interpretation. Put \(F(x)=\nu_\psi((0,x])\). Positivity and the
+identity \(e^{-s\omega}=\int_\omega^\infty s e^{-sx}\,dx\) give \[
+ C_\psi(s)=s\int_0^\infty e^{-sx}F(x)\,dx
+ \le C_A s\int_0^1 e^{-sx}x^2\,dx+\|\psi\|^2e^{-s}.
+\] The first term is at most \(2C_A/s^2\) after the change of variable
+\(y=sx\). A nonzero atom at zero would never enter \(F\) as defined.
+Thus the estimate controls the positive-energy tail regardless of the
+size of the zero eigenspace at this point in the proof.
+
+The authors next use a \emph{different} premise about that eigenspace,
+obtained for almost every character by vacuum disintegration and
+long-time evolution. For those characters its dimension is one. At
+finite \(s\) the heat matrix element and the vacuum expectation are
+continuous functions of the character. Subtract the squared vacuum
+expectation on the full-measure set, apply the uniform \(s^{-2}\) bound
+and extend by continuity to the support of the character measure. That
+support is the entire character space. Sending \(s\) to infinity
+identifies the zero-energy projection with the vacuum line for every
+character. The estimates for compactly smeared words then extend by
+density. This is a genuine use of a quantitative low-energy bound. Its
+conclusion is vacuum uniqueness \emph{within each phase}. (November,
+Thm. 46.1 and §46.4.)
+
+\subsection{An exact model of the remaining
+freedom}\label{an-exact-model-of-the-remaining-freedom}
+
+A positive measure can assign weight to every interval \((0,u]\) and
+still obey the stated power law. For an explicit calculation in
+frequency units take \[
+ d\nu_0(\omega)=\omega e^{-\omega}\boldsymbol 1_{\omega>0}\,d\omega .
+\] Its total mass is one. For every \(w>0\), bounding \(e^{-\omega}\) on
+\((0,w]\) gives a two-sided estimate \[
+       0< e^{-w}w^2/2\le F_0(w)\le w^2/2 .
+\] Thus the same word can satisfy a quadratic upper bound and excite
+\emph{every} positive low-energy band. Direct integration gives
+\(F_0(w)=1-(1+w)e^{-w}\) and \(C_0(s)=(1+s)^{-2}\). The companion Lean
+check proves both integral bounds, total weight one and this exact heat
+reading. The support reaches zero and every finite-\(s\) reading is
+strictly positive. A Hamiltonian realizing the example acts by
+multiplication by \(\omega\) on \(L^2(d\nu_0)\), with the unit vector
+\(1\) creating this spectral measure. Adjoin one orthogonal zero-energy
+vacuum vector. This model has a unique ground vector, positive energy
+and precisely the heat asymptotic allowed by (46.5).
+
+For comparison, translate the same probability density by a fixed
+\(\delta>0\), taking
+\(d\nu_\delta(\omega)=(\omega-\delta)e^{-(\omega-\delta)}\boldsymbol 1_{\omega>\delta}d\omega\).
+Now \(F_\delta(u)=0\) for \(u\le\delta\) and
+\(C_\delta(s)=e^{-\delta s}(1+s)^{-2}\). This measure obeys the same
+power upper bound and has a genuine threshold. The two measures
+correspond to different spectral systems. They demonstrate precisely
+what is undecided by the inequality. Neither is presented as a
+constructed Yang--Mills phase. In this example
+\(-d\log C_\delta(s)/ds=\delta+2/(1+s)\), so even a gapped continuum
+with no particle pole reaches its limiting effective mass only
+algebraically.
+
+There is also a relativistic reason to expect the power two in a gapless
+example. Smear a free massless scalar field in four spacetime dimensions
+by a smooth compact test whose Fourier transform has a nonzero value at
+the origin. Its one-particle vector has mass-shell measure proportional
+to \[
+ |\widehat f(|\mathbf p|,\mathbf p)|^2
+                   \frac{d^3\mathbf p}{2|\mathbf p|}.
+\] Integrating in polar coordinates over \(|\mathbf p|\le u\) gives a
+leading positive multiple of \(\int_0^u p\,dp=u^2/2\). The vacuum is
+unique, spacelike commutativity holds and the energy-momentum spectrum
+satisfies the forward-cone condition. Low-frequency excitations persist
+arbitrarily close to the tip. This example addresses the locality and
+spectral inputs that produced (46.4). Other parts of the Yang--Mills
+construction, including the trace test excluding specified free
+realizations, distinguish its theory from free fields. The inference
+from a \(u^2\) upper bound to an empty interval nevertheless already
+fails for a relativistic theory.
+
+\subsection{What a measured decay rate tells
+us}\label{what-a-measured-decay-rate-tells-us}
+
+The most familiar lattice procedure estimates a decay rate from
+correlators at neighboring time separations. It is instructive to ask
+precisely what information that method can establish. Suppose
+\(C_\psi(s)>0\) for a centered vector and choose \(\tau>0\). Define \[
+ m_{\rm eff}(s;\tau)=-\frac1{\tau}
+            \log\frac{C_\psi(s+\tau)}{C_\psi(s)}.
+\] For a pure spectral atom at \(\omega=M\), the ratio is exactly
+\(e^{-\tau M}\). For a general positive spectral measure it is a
+weighted average of \(e^{-\tau\omega}\). Its weight at \(\omega\) is
+proportional to \(e^{-s\omega}\,d\nu_\psi(\omega)\), so lower
+frequencies become comparatively more important as \(s\) grows.
+
+Let \(\omega_\psi\) be the infimum of the support seen by this
+particular centered vector. The ratio is at most
+\(e^{-\tau\omega_\psi}\), hence \(m_{\rm eff}(s;\tau)\ge\omega_\psi\).
+In the differential version
+\(m_{\rm eff}(s)=-\partial_s\log C_\psi(s)\), differentiation gives the
+mean frequency in the tilted measure. Differentiating once more gives
+minus its variance. The effective frequency therefore decreases, and so
+does its average over an interval of length \(\tau\). The limiting value
+is the lower edge actually seen by \(\psi\). To see this last assertion
+directly, choose any \(\eta>0\). There is positive weight below
+\(\omega_\psi+\eta/2\). At large \(s\) it dominates the part above
+\(\omega_\psi+\eta\) by at least an exponential factor. Letting \(\eta\)
+decrease gives the stated limit. The argument makes no assumption of an
+isolated spectral pole.
+
+This method has two limitations pertinent to a rigorous gap. The global
+threshold is the infimum over all nonvacuum sectors present in
+\(\mathcal H\) and can be smaller than \(\omega_\psi\). Moreover, even
+when a vector overlaps the lowest channel, finite-time effective
+frequencies approach its edge from above. A lower bound on this measured
+effective frequency at one time does not give a lower bound on the
+global gap. A uniform \emph{upper} bound on the correlation valid at all
+large times can exclude low-frequency weight, as in the gap criterion
+above. This reversal is one reason numerically convincing effective-mass
+fits do not immediately become a proof.
+
+For an explicit example of a misleading finite window, take \[
+ C(s)= (1-\eta)e^{-Ms}+\eta(1+s)^{-2},
+     \qquad 0<\eta\ll1,\quad M>0 .
+\] On a sufficiently short fixed window the readings and their
+logarithmic slopes are arbitrarily close to those of frequency \(M\),
+simply by choosing \(\eta\) small. At long times the algebraic tail
+dominates, and the spectrum seen by this very vector extends to zero.
+Both terms are positive Laplace transforms. Interference or cancellation
+plays no role. The example shows why a proof using finite measurements
+needs an additional estimate valid beyond the last separation tested.
+
+\subsection{Finite volume and the order of
+limits}\label{finite-volume-and-the-order-of-limits}
+
+In a transfer-matrix formulation, let \(a\) be the Euclidean time
+spacing and normalize a positive transfer operator \(T\) by its vacuum
+eigenvalue to obtain \(\widehat T\). If it acts as \(e^{-aK}\) in a
+vacuum representation, its maximum eigenvalue on the orthogonal
+excitation space, or the supremum of its spectrum there, is
+\(q_a=e^{-a\delta_a}\). The corresponding frequency threshold is
+\(\delta_a=-a^{-1}\log q_a\). Both the spacing and the volume enter this
+quantity. For a fixed continuum frequency gap \(\delta>0\), the per-step
+norm \(e^{-a\delta}\) tends to one as \(a\to0\). A uniform bound on the
+transfer in \emph{physical} time is the relevant estimate. A fixed gap
+in raw eigenvalues per step would assert a much stronger scaling law. On
+a finite time torus one must also pass from periodic trace expectations
+to the vacuum or control the winding contributions before using the
+spectral formula in this form.
+
+As an elementary finite-volume diagnostic, put frequencies
+\(2\pi|\mathbf n|/R\) on a periodic spatial box and keep the zero mode
+separate. The least nonzero frequency at each finite \(R\) is
+\(2\pi/R\). It is positive in every box and tends to zero as the box
+grows. Alternatively, add a mass frequency \(M>0\) and use
+\(\sqrt{M^2+(2\pi|\mathbf n|/R)^2}\). When a rest excitation is present,
+the threshold stays \(M\). These are free dispersions illustrating two
+mathematically different volume behaviors. A proof at one box, even on
+an arbitrarily fine mesh, does not distinguish them.
+
+There is a sufficient way to transport a finite-regulator estimate to a
+constructed continuum hierarchy. For the fixed dense family of centered
+words, assume that at each fixed physical separation the reflected
+vacuum readings converge to the continuum ones on the chosen sequence.
+Assume in addition an upper bound
+\(C_{\psi,a,R}(s)\le B_\psi e^{-\delta s}\) throughout the physical-time
+windows of this sequence, for one \(\delta>0\), with \(B_\psi\)
+independent of the cutoff and period. Every fixed sufficiently large
+\(s\) must eventually lie in a window where this inequality holds. Then
+the same inequality holds for the limit at that \(s\). Apply the
+continuum gap criterion to obtain the gap. If finite-volume centered
+states converge only to a mixture of vacua, the limiting vacuum
+subtraction needs separate justification. Indeed, if
+\(S=\int S^\alpha\,d\pi(\alpha)\) is the vacuum disintegration, the mean
+reading centered by its scalar expectation equals
+\(\int C_A^\alpha(s)\,d\pi+\operatorname{Var}_\pi(S^\alpha(A))\). Both
+terms are nonnegative. A decaying mean bound forces the variance to
+vanish for that word. Passing a common exponential rate from mean to
+every character would also require a common dense family, spectral
+control and continuity in the character.
+
+The logical order is useful. One may take the continuum limit at each
+fixed \(s\), preserving a uniform bound, and \emph{then} take \(s\)
+large in an already constructed hierarchy. One does not need uniform
+convergence of the measured correlations themselves over the entire
+half-line to run this implication. Conversely, knowledge of all
+fixed-\(s\) limits without a bound on their dependence on \(s\) supplies
+no exponential majorant. The manuscripts' capped inverse-separation
+bounds protect local measurements when their insertion points draw
+together. Once the separations exceed the reference length their
+right-hand side can be constant. Those estimates serve compactness and
+distribution theory. The retained infrared information in §46 is
+stronger than boundedness but remains polynomial.
+
+\subsection{Why the trace and the matter tests do not settle the
+gap}\label{why-the-trace-and-the-matter-tests-do-not-settle-the-gap}
+
+The trace two-point function in pure gauge theory is a particularly good
+\emph{ultraviolet} measurement because its leading nonzero logarithmic
+normalization survives exact construction. Its spectral limit probes
+\(p/\mu\) as \(\mu\to\infty\). To see the direction of inference
+explicitly, add any finite positive measure supported in a fixed bounded
+momentum region to the spectral measure in that test. Its contribution
+to the scaled reading is bounded by \[
+   \mu^{-8}(\log\mu)^2\,\|\phi\|_\infty
+                        \,M_{\rm added}(\mathbb R^4)\longrightarrow0 .
+\] The additional part can carry weight arbitrarily close to zero. Thus
+the leading large-momentum formula alone cannot locate a threshold. This
+modification is a demonstration about what that one spectral observable
+can determine. It does not construct a second Yang--Mills theory with
+arbitrary added low-energy weight, which would have to satisfy locality,
+covariance and all the other correlation identities simultaneously.
+(November, Prop. 92.1, pp.~749--751.)
+
+There is a second obstacle even if the trace channel were itself shown
+to have an exponential threshold. Its spectral measure covers vectors
+made by smearing that one scalar field. Other tensor or parity sectors
+can have lower excitations and vanish identically against the trace by
+symmetry. Cyclicity says the whole local \emph{word} algebra acting on
+the vacuum is dense. It does not say that the single centered trace
+produces every excitation by one application. Extending a trace-sector
+gap to a gap of the Hilbert space would require a reason that the chosen
+probes control all spectral subspaces near zero. The proof of
+finite-dimensional rank at each fixed engineering weight is a
+short-distance measurement and supplies a different kind of separation.
+
+The same caution applies to the matter theories. A QCD mass obtained by
+the axial Ward measurement is a coefficient in a relation between
+\emph{local composite fields}, in specified current and density units. A
+baryon energy is the lower edge seen by a baryon two-point spectral
+measure, and a hadronic gap concerns all relevant gauge-singlet
+excitations. A positive Ward mass can coexist with very different
+spectral behavior among those channels. A direct or reciprocal square
+law in one reference scheme would constrain the fit. A pion residue or a
+common spectral gap requires a separate long-time measurement. In chiral
+SU(5) the gap of a Hermitian Wilson kernel on admissible finite gauge
+configurations protects its occupied band and makes an overlap phase
+manageable. Its operator acts on single-particle regulator modes in a
+specified background. \(K\) acts on the gauge-invariant many-body
+continuum vacuum representation after integration over the backgrounds.
+
+Likewise a connected current--gauge reading bounded away from zero on
+specified spacelike regions detects an interaction. The regions have
+fixed separation. A gapped theory can have such a nonzero reading at
+that separation, as can a gapless theory. To say something about a
+correlation length one must control an infinite family in which the
+distance between the regions tends to infinity in physical units. One
+would further need to identify the spectral channel being constrained.
+The November theorem carefully keeps its regions fixed while taking the
+lattice spacing to zero. (November, Props. 139.9--139.10.)
+
+\subsection{Planck's constant and the scale of a candidate
+gap}\label{plancks-constant-and-the-scale-of-a-candidate-gap}
+
+Pure Yang--Mills has no mass term in the classical action. At large
+measuring frequency the quantum coupling \(u=\sqrt{\hbar}g_R\) has
+leading flow \(du/d\log\mu=-b_0u^3\), with \(b_0>0\). It is instructive
+to integrate this leading equation and keep track of which quantities
+are fixed. At a reference inverse length \(\mu_0\) it gives the one-loop
+frequency scale \[
+ \Lambda_{\rm 1\,loop}
+       =\mu_0\exp\!\left(-\frac{1}{2 b_0\hbar g_R(\mu_0)^2}\right).
+\] This integration fixes the exponential dependence in the leading
+running model. Higher-order terms affect the conventional scale
+relation, and extrapolation to the strong regime is outside that
+calculation. Even identifying a nonzero RG scale does not show that any
+eigenvalue or continuum threshold of a particular theory is proportional
+to it. The needed assertion would take a form such as
+\(\delta_*/\Lambda>0\) in matched units, with both quantities defined in
+the same constructed theory.
+
+At fixed nonzero classical reference coupling \(g_R(\mu_0)\), the
+displayed scale tends to zero faster than every positive power of
+\(\hbar\). For any fixed \(n>0\) and \(c>0\), \[
+                  \lim_{\lambda\downarrow0}
+                     \lambda^{-n}e^{-c/\lambda}=0,
+        \qquad \lambda=\hbar g_R(\mu_0)^2 .
+\] Substitution \(t=1/\lambda\) reduces this to the elementary
+domination of \(t^n\) by \(e^{ct}\). A perturbation series to all fixed
+orders is therefore compatible both with zero and with a nonzero
+contribution of that exponential order. A finite physical energy would
+be \(\hbar\) times its frequency, a further factor if units are
+restored. No particular value of either gap follows from this
+observation. It explains why improving short-distance matching from one
+fixed order to every fixed order leaves the infrared problem
+substantively unchanged.
+
+Consider now increasing \(g_R\) as \(\hbar\) decreases. Along
+\(g_R=c_1/\sqrt{\hbar}\) the dimensionless reference coupling stays at
+\(u=c_1\). Changing \(\hbar\) along that curve by itself supplies no new
+infrared control. Along paths with \(\hbar g_R^2\to0\) the perturbative
+parameter becomes small and the one-loop candidate scale again becomes
+exponentially small. Along paths with \(\hbar g_R^2\to\infty\) even the
+weak-coupling premise of this extrapolation fails. On a \emph{fixed
+finite pure gauge lattice} the normalized law in that last case tends to
+Haar, as the plaquette calculation shows. On a periodic SU(2) lattice in
+more than four dimensions the theorem in §2 exhibits this order
+dependence even for the trace around a fixed physical rectangle.
+Establishing a trajectory from a strong bare ensemble to the desired
+continuum theory requires uniform comparisons across many scales.
+Sending a finite number of links to Haar and removing the continuum
+ultraviolet cutoff are distinct limiting operations.
+
+A frequency gap is a property of one fixed vacuum theory. To follow it
+as \(\hbar\) changes would require common field units, a family of
+admissible renormalized reference couplings and a rule identifying the
+vacua. The authors' pure gauge construction fixes these data for its
+chosen trajectory. Local analytic variation at a fixed period supplies
+no uniform semiclassical family of reconstructed theories.
+
+\subsection{Which uniformity would change the
+answer?}\label{which-uniformity-would-change-the-answer}
+
+Two short counterexamples identify the strength missing from an estimate
+on a growing collection of detectors. First, let \(K\) have a
+zero-frequency vacuum and orthogonal unit vectors \(e_n\) with
+\(Ke_n=n^{-1}e_n\). Finite linear combinations of these vectors are
+dense after adjoining the vacuum. For any \emph{fixed} finite
+combination, its centered heat reading decays at least exponentially,
+with rate the minimum \(1/n\) among its occupied directions. However,
+given any proposed common \(\delta>0\), choose \(n>1/\delta\). The word
+analogue \(e_n\) then has a strictly positive spectral atom below
+\(\delta\). The whole Hamiltonian has no gap. Exponential fits for every
+member of a list, even one that eventually spans a dense subspace, need
+a lower bound on their rates uniform in the list. This example concerns
+the logical quantifiers of the criterion.
+
+Second, consider the individual measure of a normalized probe. A nonzero
+lower bound on its two-point norm shows that the field is present in the
+Hilbert space. Such a bound can hold at many short physical scales and
+for all components. It still does not tell us where the excited weight
+begins. For any two probability measures on positive energies, the same
+vector norm is obtained by using the constant function one in the two
+spectral representations. In particular the gapped and gapless densities
+above have identical total norm. Short-distance rank estimates add
+information about linear independence and covariance, but the step from
+a nondegenerate short-distance Gram form to the bottom of the spectrum
+would need a new inequality.
+
+There is a quantitative alternative to proving exponential bounds
+separately for word correlations. For example, at some fixed physical
+time \(t_0>0\) one could prove a contraction \[
+ \|e^{-t_0 K}(1-P_0)\|\le q<1 .
+\] By the spectral theorem every frequency in the excitation spectrum
+then satisfies \(\omega\ge -\log(q)/t_0\). Conversely a gap of size
+\(\delta\) gives this contraction with \(q=e^{-t_0\delta}\). This shows
+how strong even a \emph{single-time} norm estimate can be when it is
+uniform over the whole orthogonal complement. Matrix elements for an
+increasing collection of unit vectors, each with a different \(q<1\),
+are consistent with norm one for the reason just exhibited. If one tries
+to prove the estimate at finite lattice spacing, a block of Euclidean
+time should approximate \(t_0\) in unchanged physical units.
+
+The manuscript's uniformity over characters in (46.4) and (46.5) serves
+a different logical purpose. It allows a finite-time inequality for a
+particular word to pass from almost every vacuum to all of them. It does
+not bound the constants \(C_A\) for arbitrary normalized words, and
+replacing \(s^{-2}\) by a common exponential rate remains necessary for
+the criterion. One could also pose a uniform gap over all characters of
+one hierarchy or over all admissible infinite-volume extractions. Those
+strengthenings require control across distinct vacuum theories. Even for
+a single character of a single constructed hierarchy, the common
+positive frequency threshold remains to be shown.
+
+\subsection{The missing infrared
+estimate}\label{the-missing-infrared-estimate}
+
+One possible target starts directly in the selected continuum vacuum.
+Construct a dense set of compactly smeared, gauge-invariant word
+vectors. For each centered vector show that the positive-energy spectral
+weight below one fixed \(\delta>0\) vanishes. Equivalently, prove the
+uniform-in-rate exponential bounds on its reflected Euclidean readings.
+Either assertion, with the hypotheses already supplied by the
+construction, proves a gap by the spectral argument above. The hard step
+is obtaining the common positive \(\delta\) from the dynamics. The
+spectral theorem supplies the final implication.
+
+A second possible target starts on the lattice. Run the integration
+beyond the reference length into larger physical blocks, or control the
+effective reference-scale measure by some other infrared argument. What
+is needed is a bound that is stable as the volume grows, applies to the
+relevant vacuum and controls a family of observables dense in the
+eventual Hilbert space. The original one-step induction chooses
+sufficiently weak coupling for its local expansion. Its estimates do not
+give that new long-distance induction automatically. A strong-coupling
+lattice expansion can be effective for a particular fixed bare
+parameter, while the Wilson bare inverse coupling along the continuum
+trajectory grows toward the ultraviolet. A bridge identifying an
+overlapping regime for the two arguments would itself be a substantial
+theorem.
+
+The distinction also explains the relation to confinement. A Wilson-loop
+area law concerns a limit of extended loop observables. A spectral gap
+concerns all excitations of a Hamiltonian reconstructed from local
+vacuum correlations. Establishing a relation between them requires
+definitions of the relevant loop or charged sectors and estimates
+transporting one observable to the other. The two manuscripts' local OPE
+is powerful evidence about shrinking products of local fields. That is a
+different range of observables and scales. Massive fundamental matter,
+where long external flux can break by pair creation, illustrates why one
+should specify the theory before interchanging these questions.
+
+An equivalent target uses a static susceptibility. For a centered vector
+integrate the reflected reading over all positive times. Positivity
+permits the order of integration to be exchanged, giving \[
+ \chi_\psi=\int_0^\infty C_\psi(s)\,ds
+              =\int_{(0,\infty)}\omega^{-1}\,d\nu_\psi(\omega).
+\] The \(s^{-2}\) bound already makes the long-time part finite for each
+of the compactly smeared words under discussion. The short-time part is
+bounded by the squared vector norm. For the explicitly gapless measure
+\(\omega e^{-\omega}d\omega\) the answer is exactly one. Thus a finite
+susceptibility for an individual word is consistent with zero threshold.
+A bound \(\chi_\psi\le B\|\psi\|^2\) for \emph{all} centered vectors,
+with one finite \(B>0\), would have a different consequence. A unit
+vector spectrally supported in \((0,b]\) would give \(\chi_\psi\ge1/b\).
+Such a vector cannot exist for \(b<1/B\). Taking \(b\) up to \(1/B\)
+proves a gap of at least \(1/B\). Conversely a gap \(\delta\) gives the
+uniform bound with \(B=1/\delta\). It suffices to prove the bound on a
+dense \emph{linear span} of centered words. On the excitation space
+\(\chi_\psi=\|K^{-1/2}\psi\|^2\). Uniform boundedness on the span
+extends the restriction continuously to its closure. The graph of
+\(K^{-1/2}\) is closed, so this extension belongs to that operator at
+every vector. The same bound now holds on the whole excitation space.
+
+The content available now can be summarized by a measurable difference.
+In each pure gauge character phase the authors control the total weight
+a local word can assign to arbitrarily low positive frequencies. It is
+at most quadratic in the width of the band. A mass gap would require one
+positive-width band with exactly zero weight for every word. The first
+fact is enough to extend vacuum uniqueness to every phase. The second
+remains the missing spectral theorem. (October and November, Thms. 4.2,
+46.1 and Prop. 92.1. November, §141.)
+
+\end{document}

@@ -24,8 +24,8 @@ Length in the working drafts means the number of whitespace-delimited words in t
 | v8 | | | [14,433](drafts/wilson-lattice-to-continuum.v8.md) | |
 | v9 continuous prose | | | [7,083](drafts/wilson-lattice-to-continuum.v9.md) | 15 |
 | Restored from v5 | | | [9,308](drafts/wilson-lattice-to-continuum.v9-plus-v5.md) | 20 |
-| Restored from v4, reconciled with originals and extended as requested | | | [14,066](wilson-lattice-to-continuum.md) | **30** |
-| Main paper plus the mass-gap appendix | | | 14,066 + [4,608](mass-gap.md) | **40** |
+| Restored from v4, reconciled with originals and extended as requested | | | [13,869](wilson-lattice-to-continuum.md) | **30** |
+| Main paper plus the mass-gap appendix | | | 13,869 + [4,679](mass-gap.md) | **40** |
 
 1. **Halve each manuscript separately.** The selector strips page headers and footers, rejoins prose across typeset lines and scores passages within their original sections. It favors introductions, mathematical statements and explanatory paragraphs. Each new draft draws from its immediate predecessor and retains every numbered section, 149 in October and 141 in November. The target is half the previous complete file. Each section retains a passage and a link to its starting PDF page. Formulas in these working extracts retain the v2 transcription's limitations.
 2. **Fuse at v6.** November supplies the common sections through 114. October §§4, 69, 71, 96, 108 and 109 supply variant statements and measurements where passages differ. Both editions' Part VII remain identifiable throughout the working fusion. This preserves October's one- and three-generation construction alongside November's distinct three-generation construction.
@@ -37,20 +37,22 @@ Length in the working drafts means the number of whitespace-delimited words in t
 
 Sol and Terra independently compared the exposition with Theorems 4.2 and 96.1 of both manuscripts, October Theorem 116.1 and November Theorem 115.1. They checked intermediate implications from bounded readings to common limits, from a complex integral to a positive reflected form, and from a nonzero mixed reading to an open family of spacelike smearings. Reconciliation restored the October layer-count limit at finite projection length, the two editions' volume quantifiers, the November QCD calibration tolerances, the chiral field and rank scopes and the domains of the real-time statements. The paper's closing concordance gives the original section numbers. This checked theorem coverage and claim strength. The originals supply the long multiscale estimates. [Source-by-source concordance of the reviews](checks/content.md)
 
-On a fixed finite Wilson lattice at fixed classical coupling, the limit as Planck's constant tends to zero concentrates on the zero-action set. In more than four dimensions the mean plaquette cost on the periodic torus tends to one if the mesh vanishes first and to zero if the classical limit comes first, at fixed dimensionful bare coupling. A contractible rectangular loop of fixed physical size also distinguishes the two orders. The two uniform bounds, their proof, and the exact joint threshold appear in §2. The paper evaluates one SU(2) plaquette independently by Haar quadrature and a modified Bessel ratio for twenty parameter choices. For QCD the square roots in §§98 and 103 factor a comparison kernel and covariance singular values. The fifteen Ward pair sums recover the masses themselves. A square-mass flavor model requires an independent prediction for its offsets and signs.
+On a fixed finite Wilson lattice at fixed classical coupling, the limit as Planck's constant tends to zero concentrates on the zero-action set. In more than four dimensions the mean plaquette cost on the periodic torus tends to one if the mesh vanishes first and to zero if the classical limit comes first, at fixed dimensionful bare coupling. A contractible rectangular loop of fixed physical size also distinguishes the two orders. The two uniform bounds, their proof, and the exact joint threshold appear in §2. The paper evaluates one SU(2) plaquette independently by Haar quadrature and a modified Bessel ratio for twenty parameter choices. For QCD the square roots in §§98 and 103 factor a comparison kernel and covariance singular values. The fifteen Ward pair sums recover the masses themselves. For direct and reciprocal square laws, the independent tests use raw pair residuals, three physical deformation readings, and a calibrated pion-pole residue. The reported sector-scale agreement near 92 MeV alone leaves family products and the current matching undetermined.
 
-Claude Fable 5.2 separately refereed the complete TeX source. It recommended major revision. The report includes the source locations it checked and an editorial verification of its two principal mathematical findings about the four-dimensional bare rectangular loop and the six near-degenerate masses in November's explicit construction. [Fable 5.2 referee report and follow-up](checks/Fable-5.2-referee.md)
+Claude Fable 5.2 reviewed the entire first TeX submission and recommended major revision. The revised paper distinguishes the four-dimensional bare perimeter effect from the higher-dimensional plaquette counterexample, identifies the proved Lean dependencies, and compares direct and reciprocal square mass laws under the clarified scope. It checks the reported seesaw scale against the definitions in Randeep Chaudhary's primary paper. [First referee report](checks/Fable-5.2-referee.md) · [Revision and mathematical response](checks/revision-response.md)
 
 ## Executed Lean checks
 
-The new Lean files use the October pin, Lean 4.32.0 with Mathlib at `81a5d257c8e410db227a6665ed08f64fea08e997`. The October source revision is `3456e5e75cf8d4cd558955a5c7638fba2d68f464`. The checked declarations report only `propext`, `Classical.choice` and `Quot.sound`. [Actual Lean and kernel outputs](checks/results.txt)
+The new Lean files use the common October/November pin, Lean 4.32.0 with Mathlib at `81a5d257c8e410db227a6665ed08f64fea08e997`. The October source revision is `3456e5e75cf8d4cd558955a5c7638fba2d68f464`. The checked declarations report only `propext`, `Classical.choice` and `Quot.sound`. [Actual Lean and kernel outputs](checks/results.txt)
 
 | File | Result checked |
 |---|---|
-| [Existence.lean](checks/Existence.lean) | Constructs the complete October public proposition `YangMills.JointExistence` from `YM.Nonperturbative.existence` and the bridge lemmas. A single Wilson family precedes the choice of increasing periods. The same hierarchy witnesses the limit, reconstruction, OPE and nonfree trace. The proof imports `Construction` and builds a new proof term. |
+| [Existence.lean](checks/Existence.lean) | Constructs the complete October public proposition `YangMills.JointExistence` from `YM.Nonperturbative.existence` and the bridge lemmas. A single Wilson family precedes the choice of increasing periods. The same hierarchy witnesses the limit, reconstruction, OPE and nonfree trace. The public target requests a positive logarithmic slope. The stronger companion statement exhibits the source coefficient on the same family and keeps all four public conclusions. |
 | [AssemblyLemmas.lean](checks/AssemblyLemmas.lean) | Proves iteration of the scale-dependent remainder bounds and the common period refinement from bounded readings, including extension from uniformly approximating reference tests to all tests. These lemmas use Mathlib alone. |
 | [Original proof replay](../lean/OwnReplay.lean) | Fresh kernel replay of the archived public existence endpoint and its SU(2) realization. It checked 93,999 project declarations against 14,112 external references and 10,910 base modules. |
-| [MassReadings.lean](checks/MassReadings.lean) | Counts the fifteen unordered pairs, proves the loss gap and unique fit for arbitrary real pair data, and recovers square masses, absolute-value roots and factored differences on exact square-mass pair sums. Two explicit moment hypotheses give a testable three-flavor relation. |
+| [MassReadings.lean](checks/MassReadings.lean) | Proves the exact loss gap and unique fit on all fifteen pairs, recovery of both square and reciprocal-square assignments, the finite-mixing seesaw identity, the three-reading residual identity and its error bound. An exact counterexample distinguishes sector normalization from individual mass products. |
+| [QCDTargetReadings.lean](checks/QCDTargetReadings.lean) | Imports the authentic November QCD target. A symmetric four-pair perturbation adds a constant to its ordered-pair loss independently of the trial masses and can respect its numerical margin. The theorem projects the certified reading and fit conditions from the actual existential target. |
+| [SpectralReadings.lean](checks/SpectralReadings.lean) | Verifies the low-band weights and exact heat transform of a normalized gapless measure, the spectral-band implication from a uniform susceptibility bound, and a finite Gram example where every basis vector passes a common bound while a linear combination violates it. |
 | [ClassicalLimit.lean](checks/ClassicalLimit.lean) | Proves the exponential tail bound and right-hand limit on a finite measure space with measurable action, integrable Boltzmann weights and positive measure near the minimum. It also proves the constant-product scaling identity. A compact finite Wilson lattice satisfies these hypotheses. |
 | [GibbsEnergy.lean](checks/GibbsEnergy.lean) | Derives the normalized Gibbs mean-energy bound and its finite-volume form from the probability of a low-action event. The proof integrates the exponential tangent inequality. |
 | [HigherDimension.lean](checks/HigherDimension.lean) | Proves the centered, normalized one-link integral bound on a probability space. From the two uniform Wilson bounds it proves the iterated limits and two simultaneous paths in five dimensions. The paper identifies the full torus inputs by conditional Haar integration, plaquette incidence and the Haar-ball event. |
@@ -69,7 +71,7 @@ pandoc wilson-lattice-to-continuum.md mass-gap.md --number-sections --pdf-engine
 python3 checks/plaquette.py
 ~~~
 
-The complete TeX source supplied for refereeing is generated with the same inputs. Two XeLaTeX passes on that file reproduced all 40 pages of the published PDF, including identical extracted text and rasterized pages at 90 dpi.
+The current complete TeX source is generated from the same Markdown inputs. The first referee report links its exact earlier submission. Two XeLaTeX passes on that file reproduced all 40 pages of the published PDF, including identical extracted text and rasterized pages at 90 dpi.
 
 ~~~sh
 pandoc wilson-lattice-to-continuum.md mass-gap.md --number-sections --standalone \
@@ -91,9 +93,17 @@ From the repository root, build the pinned October construction, then run the ne
 lake build WilsonConstruction
 lake env lean independent-review/reader/checks/Existence.lean
 lake env lean independent-review/reader/checks/AssemblyLemmas.lean
+lake env lean independent-review/reader/checks/SpectralReadings.lean
 lake env lean independent-review/reader/checks/MassReadings.lean
 lake env lean independent-review/reader/checks/ClassicalLimit.lean
 lake env lean independent-review/reader/checks/GibbsEnergy.lean
 lake env lean independent-review/reader/checks/HigherDimension.lean
 lake env lean independent-review/lean/OwnReplay.lean
+~~~
+
+The native QCD signal check uses the frozen November target at revision **53f81cafe5cb**. From the QCD submission's proof directory, compile its reference modules, then run the reader file. The recorded run used the source-verified target modules from the isolated November build and the identical pinned Mathlib. This check can be run before the full QCD existence solution finishes.
+
+~~~sh
+lake build +YM.Massive.Target.Statement
+lake env lean /path/to/independent-review/reader/checks/QCDTargetReadings.lean
 ~~~

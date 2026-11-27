@@ -8,7 +8,8 @@ import Mathlib.Tactic.Ring
 
 /-! The finite all-pairs mass fit of November §108. Unordered pairs use only
 their increasing orientation. The data in the opposite orientation and on the
-diagonal are immaterial. Exact square readings are a separate algebraic input. -/
+diagonal are immaterial. Direct and reciprocal square readings are conditional
+algebraic inputs in a common mass normalization. -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
@@ -150,15 +151,154 @@ theorem recoveredMassDifference (b : PairData) (A : ℝ) (offset : MassVector)
   rw [recoverSquareMasses b A offset exactSums i, recoverSquareMasses b A offset exactSums j,
     squareMassDifference]
 
-/-- Two independent constituent-moment hypotheses imply a relation among three
-signed amplitudes at a common mass calibration. -/
-theorem tripletMomentRelation (A x y z : ℝ) (centered : x + y + z = 0)
-    (balanced : x^2 + y^2 + z^2 = 3 * A^2) :
-    2 * ((A + x) + (A + y) + (A + z))^2 =
-      3 * ((A + x)^2 + (A + y)^2 + (A + z)^2) := by
-  have hz : z = -(x + y) := by linarith
-  subst z
-  nlinarith [balanced]
+def inverseSquareMass (S A : ℝ) (offset : MassVector) (i : Flavor) : ℝ :=
+  S^2 / (A + offset i)^2
+
+/-- A direct square and its reciprocal alternative at the same amplitude
+have a product fixed by the common pivot. -/
+theorem directInverseMassProduct (S A : ℝ) (offset : MassVector) (i : Flavor)
+    (amplitude_ne : A + offset i ≠ 0) :
+    (A + offset i)^2 * inverseSquareMass S A offset i = S^2 := by
+  unfold inverseSquareMass
+  field_simp
+
+/-- Exact inverse-square pair readings recover the inverse-square masses.
+Nonzero amplitudes allow the equivalent reciprocal product reading. -/
+theorem recoverInverseSquareMasses (b : PairData) (S A : ℝ) (offset : MassVector)
+    (exactSums : ∀ i j, i < j → b i j =
+      inverseSquareMass S A offset i + inverseSquareMass S A offset j)
+    (i : Flavor) (amplitude_ne : A + offset i ≠ 0) :
+    fittedMass b i = inverseSquareMass S A offset i ∧
+      (A + offset i)^2 * fittedMass b i = S^2 := by
+  have recovery := congrFun (recoverExactPairSums b (inverseSquareMass S A offset) exactSums) i
+  refine ⟨recovery, ?_⟩
+  rw [recovery, directInverseMassProduct S A offset i amplitude_ne]
+
+/-- Separate exact fits for the two alternatives have the same constant
+product at each flavor, provided the amplitudes and pivot are common. -/
+theorem pairedFitsMassProduct (direct inverse : PairData) (S A : ℝ) (offset : MassVector)
+    (directSums : ∀ i j, i < j → direct i j = (A + offset i)^2 + (A + offset j)^2)
+    (inverseSums : ∀ i j, i < j → inverse i j =
+      inverseSquareMass S A offset i + inverseSquareMass S A offset j)
+    (i : Flavor) (amplitude_ne : A + offset i ≠ 0) :
+    fittedMass direct i * fittedMass inverse i = S^2 := by
+  rw [recoverSquareMasses direct A offset directSums i]
+  exact (recoverInverseSquareMasses inverse S A offset inverseSums i amplitude_ne).2
+
+theorem sqrtRecoveredInverseMass (b : PairData) (S A : ℝ) (offset : MassVector)
+    (exactSums : ∀ i j, i < j → b i j =
+      inverseSquareMass S A offset i + inverseSquareMass S A offset j)
+    (i : Flavor) (amplitude_ne : A + offset i ≠ 0) :
+    Real.sqrt (fittedMass b i) = |S| / |A + offset i| := by
+  rw [(recoverInverseSquareMasses b S A offset exactSums i amplitude_ne).1]
+  unfold inverseSquareMass
+  rw [Real.sqrt_div (sq_nonneg S), Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs]
+
+theorem inverseSquareMassDifference (S A : ℝ) (offset : MassVector) (i j : Flavor)
+    (hi : A + offset i ≠ 0) (hj : A + offset j ≠ 0) :
+    inverseSquareMass S A offset i - inverseSquareMass S A offset j =
+      -(S^2) * ((offset i - offset j) * (2 * A + offset i + offset j)) /
+        ((A + offset i)^2 * (A + offset j)^2) := by
+  unfold inverseSquareMass
+  field_simp
+  ring
+
+/-- For a nonnegative heavy diagonal M, this is the light eigenvalue magnitude
+of the real two-by-two matrix with zero light diagonal and mixing d. The
+algebraic identity holds for every real M and d. -/
+theorem seesawLightMassIdentity (M d : ℝ) :
+    let light := (Real.sqrt (M^2 + 4 * d^2) - M) / 2
+    light * (M + light) = d^2 := by
+  dsimp
+  have radicandNonneg : 0 ≤ M^2 + 4 * d^2 := by
+    nlinarith [sq_nonneg M, sq_nonneg d]
+  nlinarith only [Real.sq_sqrt radicandNonneg]
+
+/-! Use root readings in common reference units at three deformation values
+fixed independently of the measured masses. The algebraic identities below
+apply to every positive triple. Equal spacing enters the model predictions as
+the stated affine condition on the underlying amplitudes. -/
+
+def directResidual (a b c : ℝ) : ℝ :=
+  a + c - 2 * b
+
+def reciprocalResidual (a b c : ℝ) : ℝ :=
+  1 / a + 1 / c - 2 / b
+
+theorem deformationResidualIdentity (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
+    (a - c)^2 = (a + c) * directResidual a b c + 2 * b * a * c * reciprocalResidual a b c := by
+  unfold directResidual reciprocalResidual
+  field_simp [ha.ne', hb.ne', hc.ne']
+  ring
+
+theorem deformationResidualBound (a b c etaPlus etaMinus : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hplus : |directResidual a b c| ≤ etaPlus) (hminus : |reciprocalResidual a b c| ≤ etaMinus) :
+    (a - c)^2 ≤ (a + c) * etaPlus + 2 * b * a * c * etaMinus := by
+  rw [deformationResidualIdentity a b c ha hb hc]
+  exact add_le_add (mul_le_mul_of_nonneg_left ((le_abs_self _).trans hplus) (by positivity))
+    (mul_le_mul_of_nonneg_left ((le_abs_self _).trans hminus) (by positivity))
+
+theorem zeroDeformationResiduals_imply_constant (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hplus : directResidual a b c = 0) (hminus : reciprocalResidual a b c = 0) :
+    a = b ∧ b = c := by
+  have endpointSquare := deformationResidualIdentity a b c ha hb hc
+  rw [hplus, hminus, mul_zero, mul_zero, add_zero] at endpointSquare
+  have endpointEqual : a = c := by nlinarith
+  unfold directResidual at hplus
+  constructor <;> linarith
+
+private theorem abs_of_same_sign_branch (x sign : ℝ) (hsign : sign = 1 ∨ sign = -1)
+    (hx : 0 < sign * x) : |x| = sign * x := by
+  rcases hsign with rfl | rfl
+  · rw [one_mul] at hx ⊢
+    exact abs_of_pos hx
+  · rw [neg_one_mul] at hx ⊢
+    exact abs_of_neg (neg_pos.mp hx)
+
+/-- A direct square of an affine amplitude on a fixed nonzero sign branch
+has zero midpoint residual in its positive roots. -/
+theorem directSquareResidual_zero (x y z sign : ℝ) (affine : x + z = 2 * y)
+    (hsign : sign = 1 ∨ sign = -1) (hx : 0 < sign * x) (hy : 0 < sign * y)
+    (hz : 0 < sign * z) :
+    directResidual (Real.sqrt (x^2)) (Real.sqrt (y^2)) (Real.sqrt (z^2)) = 0 := by
+  unfold directResidual
+  rw [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs,
+    abs_of_same_sign_branch x sign hsign hx, abs_of_same_sign_branch y sign hsign hy,
+    abs_of_same_sign_branch z sign hsign hz]
+  nlinarith only [congrArg (fun v : ℝ => sign * v) affine]
+
+/-- A reciprocal square with a common nonzero pivot and the same branch
+condition has zero midpoint residual in the reciprocals of its roots. -/
+theorem reciprocalSquareResidual_zero (S x y z sign : ℝ) (hS : S ≠ 0) (affine : x + z = 2 * y)
+    (hsign : sign = 1 ∨ sign = -1) (hx : 0 < sign * x) (hy : 0 < sign * y)
+    (hz : 0 < sign * z) :
+    reciprocalResidual (Real.sqrt (S^2 / x^2)) (Real.sqrt (S^2 / y^2))
+      (Real.sqrt (S^2 / z^2)) = 0 := by
+  have reciprocalRoot (v : ℝ) (hv : 0 < sign * v) :
+      1 / Real.sqrt (S^2 / v^2) = (sign * v) / |S| := by
+    rw [Real.sqrt_div (sq_nonneg S), Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs,
+      abs_of_same_sign_branch v sign hsign hv, one_div_div]
+  unfold reciprocalResidual
+  rw [show 2 / Real.sqrt (S^2 / y^2) = 2 * (1 / Real.sqrt (S^2 / y^2)) by ring,
+    reciprocalRoot x hx, reciprocalRoot y hy, reciprocalRoot z hz]
+  field_simp [abs_ne_zero.mpr hS]
+  nlinarith only [congrArg (fun v : ℝ => sign * v) affine]
+
+/-- An exact dimensionless sector normalization can hold while the
+individual family products differ from its common squared target. -/
+theorem sectorNormalization_counterexample :
+    let light₁ : ℝ := 9 / 2
+    let light₂ : ℝ := 3 / 2
+    let light₃ : ℝ := 1
+    let heavy₁ : ℝ := 1
+    let heavy₂ : ℝ := 2
+    let heavy₃ : ℝ := 4
+    let target : ℝ := 2
+    (light₁ + light₂ + light₃) / (1 / heavy₁ + 1 / heavy₂ + 1 / heavy₃) = target^2 ∧
+      (light₁ * heavy₁, light₂ * heavy₂, light₃ * heavy₃) = ((9 / 2 : ℝ), 3, 4) ∧
+      ¬ (light₁ * heavy₁ = target^2 ∧ light₂ * heavy₂ = target^2 ∧ light₃ * heavy₃ = target^2) := by
+  norm_num
 
 #print axioms unorderedPairs_count
 #print axioms lossGap
@@ -170,6 +310,17 @@ theorem tripletMomentRelation (A x y z : ℝ) (centered : x + y + z = 0)
 #print axioms sqrtRecoveredMass
 #print axioms squareMassDifference
 #print axioms recoveredMassDifference
-#print axioms tripletMomentRelation
+#print axioms directInverseMassProduct
+#print axioms recoverInverseSquareMasses
+#print axioms pairedFitsMassProduct
+#print axioms sqrtRecoveredInverseMass
+#print axioms inverseSquareMassDifference
+#print axioms seesawLightMassIdentity
+#print axioms deformationResidualIdentity
+#print axioms deformationResidualBound
+#print axioms zeroDeformationResiduals_imply_constant
+#print axioms directSquareResidual_zero
+#print axioms reciprocalSquareResidual_zero
+#print axioms sectorNormalization_counterexample
 
 end WilsonReader.MassReadings
