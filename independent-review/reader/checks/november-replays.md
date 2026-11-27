@@ -4,7 +4,7 @@ This receipt concerns three local builds of the pinned solution modules. A pass 
 
 | Project | Source revision | Endpoint | Fresh local result |
 |---|---|---|---|
-| Pure Yang–Mills | c1bb5a5566b2 | YangMills.jointExistence | Pending |
+| Pure Yang–Mills | c1bb5a5566b2 | YangMills.jointExistence | Local solution compiled and endpoint axioms checked (Classical.choice, Quot.sound, propext) |
 | Massive QCD | 53f81cafe5cb | YM.Massive.interacting_six | Pending |
 | Chiral SU(5) | 986dd35e0c0c | ChiralSU5.exists_interacting_three_generation_theory_with_exact_running | Pending |
 
