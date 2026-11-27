@@ -1,0 +1,31 @@
+New proof of the public pure-gauge existence statement
+'WilsonReader.continuumExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Replay of the archived pure-gauge proof
+OWN_REPLAY_START projectDecls=93999 externalRefs=14112 baseModules=10910
+OWN_REPLAY_PASS projectDecls=93999 seconds=677
+
+All-pairs mass fit and squared-mass tests
+'WilsonReader.MassReadings.unorderedPairs_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.lossGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.fitMinimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.fitStrictlyMinimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.fitUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.recoverExactPairSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.recoverSquareMasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.sqrtRecoveredMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.squareMassDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.recoveredMassDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Finite-measure semiclassical limit and critical scaling
+'ClassicalLimit.finite_measure_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalLimit.critical_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalLimit.finite_measure_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent quadrature and Bessel evaluation of mean SU(2) plaquette cost
+hbar       g=1       g=h^(-1/4)   g=h^(-1/2)   g=h^(-3/4)
+      1    0.7598063     0.7598063     0.7598063     0.7598063
+    0.1    0.1458147     0.4148756     0.7598063     0.9212704
+   0.01    0.0149621     0.1458147     0.7598063     0.9750104
+  0.001    0.0014996     0.0470468     0.7598063     0.9920946
+ 0.0001    0.0001500     0.0149621     0.7598063     0.9975000

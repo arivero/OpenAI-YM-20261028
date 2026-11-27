@@ -18,6 +18,10 @@ The review was produced on 11 November 2026 with Claude Fable 5.2 in Claude Code
 
 Local absolute paths in logs and scripts appear as `/path/to/ym-release`, the directory that held the two clones and this review. Where the reports say `review/…`, read this directory. The 32 MB table of all 250,319 declarations (`work/audit/declarations.tsv`), three large scan and graph files, and the group runner's `runs/` records are left out; `lean/OwnAudit.lean` and the group's `scripts/verify.py` regenerate them.
 
+## Reader for the two informal manuscripts
+
+The two 2026 manuscripts are condensed into a [30-page paper](reader/wilson-lattice-to-continuum.pdf) and a [40-page edition with the mass-gap appendix](reader/wilson-lattice-to-continuum-with-mass-gap.pdf). The [reader guide](reader/README.md) gives the halving passes, theorem checks, and reproducible Lean and fixed-coupling calculations.
+
 ## Follow-up notes
 
 Each note answers one question raised after the main review. They are commentary of the same independent status.
