@@ -39,6 +39,8 @@ Sol and Terra independently compared the exposition with Theorems 4.2 and 96.1 o
 
 On a fixed finite Wilson lattice at fixed classical coupling, the limit as Planck's constant tends to zero concentrates on the zero-action set. In more than four dimensions the mean plaquette cost on the periodic torus tends to one if the mesh vanishes first and to zero if the classical limit comes first, at fixed dimensionful bare coupling. A contractible rectangular loop of fixed physical size also distinguishes the two orders. The two uniform bounds, their proof, and the exact joint threshold appear in §2. The paper evaluates one SU(2) plaquette independently by Haar quadrature and a modified Bessel ratio for twenty parameter choices. For QCD the square roots in §§98 and 103 factor a comparison kernel and covariance singular values. The fifteen Ward pair sums recover the masses themselves. A square-mass flavor model requires an independent prediction for its offsets and signs.
 
+Claude Fable 5.2 separately refereed the complete TeX source. It recommended major revision. The report includes the source locations it checked and an editorial verification of its two principal mathematical findings about the four-dimensional bare rectangular loop and the six near-degenerate masses in November's explicit construction. [Fable 5.2 referee report and follow-up](checks/Fable-5.2-referee.md)
+
 ## Executed Lean checks
 
 The new Lean files use the October pin, Lean 4.32.0 with Mathlib at `81a5d257c8e410db227a6665ed08f64fea08e997`. The October source revision is `3456e5e75cf8d4cd558955a5c7638fba2d68f464`. The checked declarations report only `propext`, `Classical.choice` and `Quot.sound`. [Actual Lean and kernel outputs](checks/results.txt)
