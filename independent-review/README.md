@@ -43,6 +43,7 @@ Each note answers one question raised after the main review. They are commentary
 | [notes/13-INFORMAL-MANUSCRIPTS.md](notes/13-INFORMAL-MANUSCRIPTS.md) | Are the Markdown transcriptions of the October and November manuscripts correct, how are the 1,150-page texts organized, what repeats, what changed between the versions, and where do the mass gap and the classical limit stand? |
 | [reports/original.md](reports/original.md) | Originality audit across both 2026 manuscripts and the Lean releases |
 | [reports/applications.md](reports/applications.md) | Applications to lattice and analytical calculations of nucleon masses and deuteron binding |
+| [Pions, cutoff removal and the mass gap](reports/pions-cutoff-and-mass-gap.md) | When can a description in terms of hadrons establish a gap in the underlying theory? |
 
 ## Findings in brief
 
