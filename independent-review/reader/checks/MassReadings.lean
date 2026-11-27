@@ -150,6 +150,16 @@ theorem recoveredMassDifference (b : PairData) (A : ℝ) (offset : MassVector)
   rw [recoverSquareMasses b A offset exactSums i, recoverSquareMasses b A offset exactSums j,
     squareMassDifference]
 
+/-- Two independent constituent-moment hypotheses imply a relation among three
+signed amplitudes at a common mass calibration. -/
+theorem tripletMomentRelation (A x y z : ℝ) (centered : x + y + z = 0)
+    (balanced : x^2 + y^2 + z^2 = 3 * A^2) :
+    2 * ((A + x) + (A + y) + (A + z))^2 =
+      3 * ((A + x)^2 + (A + y)^2 + (A + z)^2) := by
+  have hz : z = -(x + y) := by linarith
+  subst z
+  nlinarith [balanced]
+
 #print axioms unorderedPairs_count
 #print axioms lossGap
 #print axioms fitMinimizes
@@ -160,5 +170,6 @@ theorem recoveredMassDifference (b : PairData) (A : ℝ) (offset : MassVector)
 #print axioms sqrtRecoveredMass
 #print axioms squareMassDifference
 #print axioms recoveredMassDifference
+#print axioms tripletMomentRelation
 
 end WilsonReader.MassReadings

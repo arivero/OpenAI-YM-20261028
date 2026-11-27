@@ -16,6 +16,7 @@ All-pairs mass fit and squared-mass tests
 'WilsonReader.MassReadings.sqrtRecoveredMass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.MassReadings.squareMassDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WilsonReader.MassReadings.recoveredMassDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.MassReadings.tripletMomentRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Finite-measure semiclassical limit and critical scaling
 'ClassicalLimit.finite_measure_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
