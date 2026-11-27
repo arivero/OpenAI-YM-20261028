@@ -1,6 +1,11 @@
 New proof of the public pure-gauge existence statement
 'WilsonReader.continuumExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+Iteration, common refinements and extension to every test
+'WilsonReader.Assembly.iterateRemainderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.Assembly.commonPeriodRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.Assembly.refinementOnAllTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 Replay of the archived pure-gauge proof
 OWN_REPLAY_START projectDecls=93999 externalRefs=14112 baseModules=10910
 OWN_REPLAY_PASS projectDecls=93999 seconds=677
@@ -23,10 +28,26 @@ Finite-measure semiclassical limit and critical scaling
 'ClassicalLimit.critical_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClassicalLimit.finite_measure_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Independent quadrature and Bessel evaluation of mean SU(2) plaquette cost
+Uniform Gibbs energy inequality from a low-action event
+'WilsonReader.GibbsEnergy.gibbsEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.GibbsEnergy.energyPerPlaquette_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonReader.GibbsEnergy.energyPerPlaquette_le_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+One-link strong-coupling comparison and five-dimensional noncommuting limits
+'HigherDimension.joint_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherDimension.normalized_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherDimension.beta5_fixed_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherDimension.beta5_fixed_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherDimension.iterated_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherDimension.strong_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherDimension.weak_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent quadrature, Bessel evaluation and bounds at fixed five-dimensional spacing
 hbar       g=1       g=h^(-1/4)   g=h^(-1/2)   g=h^(-3/4)
       1    0.7598063     0.7598063     0.7598063     0.7598063
     0.1    0.1458147     0.4148756     0.7598063     0.9212704
    0.01    0.0149621     0.1458147     0.7598063     0.9750104
   0.001    0.0014996     0.0470468     0.7598063     0.9920946
  0.0001    0.0001500     0.0149621     0.7598063     0.9975000
+D=5, a=0.0001, hbar=a^(1/2): full-torus mean cost >= 0.852143789
+D=5, a=0.0001, hbar=a^2:     full-torus mean cost <= 0.001568286

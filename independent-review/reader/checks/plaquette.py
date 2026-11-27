@@ -1,5 +1,5 @@
 """Evaluate the one-plaquette SU(2) Wilson integral at nonzero hbar and g."""
-from math import exp, isclose, sqrt
+from math import asin, cos, exp, isclose, log, pi, sin, sqrt
 
 from scipy.integrate import quad
 from scipy.special import ive
@@ -28,3 +28,15 @@ if __name__ == "__main__":
     for hbar in (1.0, 0.1, 0.01, 0.001, 0.0001):
         readings = [mean_cost(hbar, hbar**(-power)) for power in (0, 0.25, 0.5, 0.75)]
         print(f"{hbar:7g}   " + "    ".join(f"{value:10.7f}" for value in readings))
+
+    # Full periodic SU(2) bounds at R=kappa=g_D^2=hbar_0=1, D=5.
+    spacing = 1e-4
+    radius = 0.01
+    angle = 2 * asin(radius / 2)
+    ball_volume = (angle - sin(angle) * cos(angle)) / pi
+    strong_beta = spacing / sqrt(spacing)
+    weak_beta = spacing / spacing**2
+    strong_lower = exp(-16 * strong_beta)
+    weak_upper = 8 * radius**2 - log(ball_volume) / (2 * weak_beta)
+    print(f"D=5, a={spacing:g}, hbar=a^(1/2): full-torus mean cost >= {strong_lower:.9f}")
+    print(f"D=5, a={spacing:g}, hbar=a^2:     full-torus mean cost <= {weak_upper:.9f}")
