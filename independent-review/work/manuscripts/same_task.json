@@ -1,0 +1,1605 @@
+{
+ "oct27": {
+  "cos_quantiles": {
+   "0.5": 0.081,
+   "0.9": 0.146,
+   "0.99": 0.24,
+   "1.0": 0.407
+  },
+  "max_sh5_pair": {
+   "a": "78",
+   "b": "80",
+   "a_title": "78. Overview of Part V",
+   "b_title": "80. From the position scheme to dimensional minimal subtraction",
+   "a_part": "Part V",
+   "b_part": "Part V",
+   "cos": 0.329,
+   "sh5_a_in_b": 0.0047,
+   "sh5_b_in_a": 0.0187
+  },
+  "top_cross_part": [
+   {
+    "a": "76",
+    "b": "90",
+    "a_title": "76. A field-local extension across multiple collision strata",
+    "b_title": "90. Coupling comparisons on multiple-contact distributions",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.387,
+    "sh5_a_in_b": 0.0004,
+    "sh5_b_in_a": 0.0005
+   },
+   {
+    "a": "113",
+    "b": "148",
+    "a_title": "113. Relativistic reconstruction with fermionic fields",
+    "b_title": "148. Relativistic local observables",
+    "a_part": "Part VI",
+    "b_part": "Part VII",
+    "cos": 0.379,
+    "sh5_a_in_b": 0.0047,
+    "sh5_b_in_a": 0.006
+   },
+   {
+    "a": "111",
+    "b": "146",
+    "a_title": "111. No outer torque and exact rotations",
+    "b_title": "146. Continuous Euclidean symmetry from the stress tensor",
+    "a_part": "Part VI",
+    "b_part": "Part VII",
+    "cos": 0.37,
+    "sh5_a_in_b": 0.0011,
+    "sh5_b_in_a": 0.0015
+   },
+   {
+    "a": "11",
+    "b": "99",
+    "a_title": "11. Exact regrouping of the density step",
+    "b_title": "99. Density transfer with fermion insertions",
+    "a_part": "Part I",
+    "b_part": "Part VI",
+    "cos": 0.357,
+    "sh5_a_in_b": 0.0004,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "66",
+    "b": "79",
+    "a_title": "66. The leading trace coefficient",
+    "b_title": "79. Minimal subtraction in lattice spacing and the leading logarithms",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.343,
+    "sh5_a_in_b": 0.0011,
+    "sh5_b_in_a": 0.0006
+   },
+   {
+    "a": "11",
+    "b": "125",
+    "a_title": "11. Exact regrouping of the density step",
+    "b_title": "125. An unnormalized bound for one RG step",
+    "a_part": "Part I",
+    "b_part": "Part VII",
+    "cos": 0.307,
+    "sh5_a_in_b": 0.0006,
+    "sh5_b_in_a": 0.0003
+   },
+   {
+    "a": "42",
+    "b": "112",
+    "a_title": "42. From reflection cells to bounded slab operators",
+    "b_title": "112. Selecting a vacuum without losing local fields",
+    "a_part": "Part III",
+    "b_part": "Part VI",
+    "cos": 0.306,
+    "sh5_a_in_b": 0.002,
+    "sh5_b_in_a": 0.0013
+   },
+   {
+    "a": "11",
+    "b": "21",
+    "a_title": "11. Exact regrouping of the density step",
+    "b_title": "21. Local cylinders and transfer of one source",
+    "a_part": "Part I",
+    "b_part": "Part II",
+    "cos": 0.303,
+    "sh5_a_in_b": 0.0009,
+    "sh5_b_in_a": 0.0006
+   },
+   {
+    "a": "64",
+    "b": "88",
+    "a_title": "64. Propagation of the actual-to-formal comparison",
+    "b_title": "88. Transmission across longer close-scale intervals",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.301,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "112",
+    "b": "147",
+    "a_title": "112. Selecting a vacuum without losing local fields",
+    "b_title": "147. Vacuum selection and retention of local fields",
+    "a_part": "Part VI",
+    "b_part": "Part VII",
+    "cos": 0.3,
+    "sh5_a_in_b": 0.0033,
+    "sh5_b_in_a": 0.0023
+   },
+   {
+    "a": "61",
+    "b": "79",
+    "a_title": "61. Extraction using far Euclidean probes",
+    "b_title": "79. Minimal subtraction in lattice spacing and the leading logarithms",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.298,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "45",
+    "b": "148",
+    "a_title": "45. The relativistic boundary",
+    "b_title": "148. Relativistic local observables",
+    "a_part": "Part III",
+    "b_part": "Part VII",
+    "cos": 0.297,
+    "sh5_a_in_b": 0.0042,
+    "sh5_b_in_a": 0.006
+   },
+   {
+    "a": "12",
+    "b": "99",
+    "a_title": "12. Uniform gas estimates",
+    "b_title": "99. Density transfer with fermion insertions",
+    "a_part": "Part I",
+    "b_part": "Part VI",
+    "cos": 0.295,
+    "sh5_a_in_b": 0.0017,
+    "sh5_b_in_a": 0.0014
+   },
+   {
+    "a": "46",
+    "b": "148",
+    "a_title": "46. Locality and field realization",
+    "b_title": "148. Relativistic local observables",
+    "a_part": "Part III",
+    "b_part": "Part VII",
+    "cos": 0.293,
+    "sh5_a_in_b": 0.0007,
+    "sh5_b_in_a": 0.004
+   },
+   {
+    "a": "12",
+    "b": "21",
+    "a_title": "12. Uniform gas estimates",
+    "b_title": "21. Local cylinders and transfer of one source",
+    "a_part": "Part I",
+    "b_part": "Part II",
+    "cos": 0.291,
+    "sh5_a_in_b": 0.0017,
+    "sh5_b_in_a": 0.0009
+   },
+   {
+    "a": "45",
+    "b": "113",
+    "a_title": "45. The relativistic boundary",
+    "b_title": "113. Relativistic reconstruction with fermionic fields",
+    "a_part": "Part III",
+    "b_part": "Part VI",
+    "cos": 0.288,
+    "sh5_a_in_b": 0.0049,
+    "sh5_b_in_a": 0.0055
+   },
+   {
+    "a": "46",
+    "b": "113",
+    "a_title": "46. Locality and field realization",
+    "b_title": "113. Relativistic reconstruction with fermionic fields",
+    "a_part": "Part III",
+    "b_part": "Part VI",
+    "cos": 0.282,
+    "sh5_a_in_b": 0.0007,
+    "sh5_b_in_a": 0.0031
+   },
+   {
+    "a": "63",
+    "b": "88",
+    "a_title": "63. Re-expressing marked densities for the local comparison",
+    "b_title": "88. Transmission across longer close-scale intervals",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.277,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "110",
+    "b": "144",
+    "a_title": "110. Charge maps at a puncture",
+    "b_title": "144. Fusion estimates and local stress-tensor actions",
+    "a_part": "Part VI",
+    "b_part": "Part VII",
+    "cos": 0.272,
+    "sh5_a_in_b": 0.0007,
+    "sh5_b_in_a": 0.0008
+   },
+   {
+    "a": "21",
+    "b": "99",
+    "a_title": "21. Local cylinders and transfer of one source",
+    "b_title": "99. Density transfer with fermion insertions",
+    "a_part": "Part II",
+    "b_part": "Part VI",
+    "cos": 0.27,
+    "sh5_a_in_b": 0.0005,
+    "sh5_b_in_a": 0.0007
+   },
+   {
+    "a": "19",
+    "b": "34",
+    "a_title": "19. Complex coupling bounds and the full ultraviolet limit",
+    "b_title": "34. Holomorphic dependence on the coarse coupling",
+    "a_part": "Part I",
+    "b_part": "Part II",
+    "cos": 0.269,
+    "sh5_a_in_b": 0.0012,
+    "sh5_b_in_a": 0.0014
+   },
+   {
+    "a": "7",
+    "b": "122",
+    "a_title": "7. The block kernel and the admissible Wilson density",
+    "b_title": "122. A predictor for arbitrary links and the stationary gauge expansion",
+    "a_part": "Part I",
+    "b_part": "Part VII",
+    "cos": 0.268,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0005
+   },
+   {
+    "a": "8",
+    "b": "121",
+    "a_title": "8. Wilson linear data and exterior lifts",
+    "b_title": "121. The quadratic gauge system under repeated blocking",
+    "a_part": "Part I",
+    "b_part": "Part VII",
+    "cos": 0.267,
+    "sh5_a_in_b": 0.0008,
+    "sh5_b_in_a": 0.0033
+   },
+   {
+    "a": "14",
+    "b": "100",
+    "a_title": "14. Low-order coefficients of the bulk logarithm",
+    "b_title": "100. Local terms generated by the fermion integral",
+    "a_part": "Part I",
+    "b_part": "Part VI",
+    "cos": 0.266,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0007
+   },
+   {
+    "a": "44",
+    "b": "112",
+    "a_title": "44. Selection of a vacuum phase",
+    "b_title": "112. Selecting a vacuum without losing local fields",
+    "a_part": "Part III",
+    "b_part": "Part VI",
+    "cos": 0.266,
+    "sh5_a_in_b": 0.0008,
+    "sh5_b_in_a": 0.0003
+   },
+   {
+    "a": "99",
+    "b": "125",
+    "a_title": "99. Density transfer with fermion insertions",
+    "b_title": "125. An unnormalized bound for one RG step",
+    "a_part": "Part VI",
+    "b_part": "Part VII",
+    "cos": 0.265,
+    "sh5_a_in_b": 0.0009,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "10",
+    "b": "125",
+    "a_title": "10. Local energy and Gaussian integration",
+    "b_title": "125. An unnormalized bound for one RG step",
+    "a_part": "Part I",
+    "b_part": "Part VII",
+    "cos": 0.263,
+    "sh5_a_in_b": 0.0026,
+    "sh5_b_in_a": 0.0016
+   },
+   {
+    "a": "10",
+    "b": "122",
+    "a_title": "10. Local energy and Gaussian integration",
+    "b_title": "122. A predictor for arbitrary links and the stationary gauge expansion",
+    "a_part": "Part I",
+    "b_part": "Part VII",
+    "cos": 0.256,
+    "sh5_a_in_b": 0.0005,
+    "sh5_b_in_a": 0.0015
+   },
+   {
+    "a": "13",
+    "b": "21",
+    "a_title": "13. Contraction of the inherited regular interaction",
+    "b_title": "21. Local cylinders and transfer of one source",
+    "a_part": "Part I",
+    "b_part": "Part II",
+    "cos": 0.256,
+    "sh5_a_in_b": 0.0021,
+    "sh5_b_in_a": 0.0005
+   },
+   {
+    "a": "21",
+    "b": "63",
+    "a_title": "21. Local cylinders and transfer of one source",
+    "b_title": "63. Re-expressing marked densities for the local comparison",
+    "a_part": "Part II",
+    "b_part": "Part IV",
+    "cos": 0.256,
+    "sh5_a_in_b": 0.0001,
+    "sh5_b_in_a": 0.0001
+   }
+  ],
+  "top_within_part": [
+   {
+    "a": "95",
+    "b": "96",
+    "a_title": "95. Overview of Part VI",
+    "b_title": "96. Massive QCD with six unequal quark masses",
+    "a_part": "Part VI",
+    "b_part": "Part VI",
+    "cos": 0.407,
+    "sh5_a_in_b": 0.0022,
+    "sh5_b_in_a": 0.0076
+   },
+   {
+    "a": "64",
+    "b": "69",
+    "a_title": "64. Propagation of the actual-to-formal comparison",
+    "b_title": "69. Exact spatial comparison for the perturbative interface",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.391,
+    "sh5_a_in_b": 0.0017,
+    "sh5_b_in_a": 0.0022
+   },
+   {
+    "a": "82",
+    "b": "85",
+    "a_title": "82. Dimensional prescription before the adiabatic limit",
+    "b_title": "85. Separated continuum correlations and infrared removal",
+    "a_part": "Part V",
+    "b_part": "Part V",
+    "cos": 0.367,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "73",
+    "b": "77",
+    "a_title": "73. Finite nested operator products and their position-scheme comparison",
+    "b_title": "77. Polylogarithmic strengthening through multiple fusions",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.353,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "78",
+    "b": "80",
+    "a_title": "78. Overview of Part V",
+    "b_title": "80. From the position scheme to dimensional minimal subtraction",
+    "a_part": "Part V",
+    "b_part": "Part V",
+    "cos": 0.329,
+    "sh5_a_in_b": 0.0047,
+    "sh5_b_in_a": 0.0187
+   },
+   {
+    "a": "63",
+    "b": "70",
+    "a_title": "63. Re-expressing marked densities for the local comparison",
+    "b_title": "70. All-order comparison of exact and formal correlations",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.327,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0006
+   },
+   {
+    "a": "11",
+    "b": "12",
+    "a_title": "11. Exact regrouping of the density step",
+    "b_title": "12. Uniform gas estimates",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.318,
+    "sh5_a_in_b": 0.0013,
+    "sh5_b_in_a": 0.0017
+   },
+   {
+    "a": "115",
+    "b": "116",
+    "a_title": "115. Overview of Part VII",
+    "b_title": "116. Formulation with a mixed ultraviolet lattice",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.311,
+    "sh5_a_in_b": 0.0031,
+    "sh5_b_in_a": 0.0015
+   },
+   {
+    "a": "138",
+    "b": "141",
+    "a_title": "138. Exact equations and the number of local fields",
+    "b_title": "141. Exact equations at an intermediate RG scale",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.311,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "119",
+    "b": "120",
+    "a_title": "119. Locally sampled pairing fields and determinant-line orientation",
+    "b_title": "120. Layer regulator, reflection positivity, and Fock representation",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.303,
+    "sh5_a_in_b": 0.0015,
+    "sh5_b_in_a": 0.0013
+   },
+   {
+    "a": "73",
+    "b": "75",
+    "a_title": "73. Finite nested operator products and their position-scheme comparison",
+    "b_title": "75. Offset realization and simultaneous signed replacement",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.3,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0006
+   },
+   {
+    "a": "85",
+    "b": "86",
+    "a_title": "85. Separated continuum correlations and infrared removal",
+    "b_title": "86. Removal of the inversion-quotient regulator",
+    "a_part": "Part V",
+    "b_part": "Part V",
+    "cos": 0.296,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "96",
+    "b": "114",
+    "a_title": "96. Massive QCD with six unequal quark masses",
+    "b_title": "114. Assembly of the massive QCD theory",
+    "a_part": "Part VI",
+    "b_part": "Part VI",
+    "cos": 0.293,
+    "sh5_a_in_b": 0.0,
+    "sh5_b_in_a": 0.0
+   },
+   {
+    "a": "10",
+    "b": "11",
+    "a_title": "10. Local energy and Gaussian integration",
+    "b_title": "11. Exact regrouping of the density step",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.288,
+    "sh5_a_in_b": 0.0006,
+    "sh5_b_in_a": 0.0008
+   },
+   {
+    "a": "18",
+    "b": "19",
+    "a_title": "18. Convergence of the linear and stationary data",
+    "b_title": "19. Complex coupling bounds and the full ultraviolet limit",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.288,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "63",
+    "b": "64",
+    "a_title": "63. Re-expressing marked densities for the local comparison",
+    "b_title": "64. Propagation of the actual-to-formal comparison",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.283,
+    "sh5_a_in_b": 0.0007,
+    "sh5_b_in_a": 0.0009
+   },
+   {
+    "a": "7",
+    "b": "10",
+    "a_title": "7. The block kernel and the admissible Wilson density",
+    "b_title": "10. Local energy and Gaussian integration",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.281,
+    "sh5_a_in_b": 0.0015,
+    "sh5_b_in_a": 0.0008
+   },
+   {
+    "a": "125",
+    "b": "128",
+    "a_title": "125. An unnormalized bound for one RG step",
+    "b_title": "128. Recovery of deterministic terms from the integrals",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.28,
+    "sh5_a_in_b": 0.0004,
+    "sh5_b_in_a": 0.0014
+   },
+   {
+    "a": "56",
+    "b": "59",
+    "a_title": "56. Unconditioning the scalar formal reports with an infrared regulator",
+    "b_title": "59. Bulk perturbative supplies and fixed-order UV tail control",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.279,
+    "sh5_a_in_b": 0.002,
+    "sh5_b_in_a": 0.0027
+   },
+   {
+    "a": "104",
+    "b": "106",
+    "a_title": "104. Local fields and transmission of observable products",
+    "b_title": "106. Comparison with free Wick correlations at short distances",
+    "a_part": "Part VI",
+    "b_part": "Part VI",
+    "cos": 0.276,
+    "sh5_a_in_b": 0.0014,
+    "sh5_b_in_a": 0.001
+   },
+   {
+    "a": "7",
+    "b": "8",
+    "a_title": "7. The block kernel and the admissible Wilson density",
+    "b_title": "8. Wilson linear data and exterior lifts",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.275,
+    "sh5_a_in_b": 0.0028,
+    "sh5_b_in_a": 0.0014
+   },
+   {
+    "a": "52",
+    "b": "57",
+    "a_title": "52. The Gaussian report at arbitrary fixed horizons",
+    "b_title": "57. Stable formal single-mark estimates",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.275,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0007
+   },
+   {
+    "a": "52",
+    "b": "59",
+    "a_title": "52. The Gaussian report at arbitrary fixed horizons",
+    "b_title": "59. Bulk perturbative supplies and fixed-order UV tail control",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.274,
+    "sh5_a_in_b": 0.0001,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "12",
+    "b": "13",
+    "a_title": "12. Uniform gas estimates",
+    "b_title": "13. Contraction of the inherited regular interaction",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.273,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0007
+   },
+   {
+    "a": "63",
+    "b": "71",
+    "a_title": "63. Re-expressing marked densities for the local comparison",
+    "b_title": "71. The position-scheme comparison",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.272,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0006
+   },
+   {
+    "a": "8",
+    "b": "9",
+    "a_title": "8. Wilson linear data and exterior lifts",
+    "b_title": "9. Stationary coefficients and the kinetic term",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.271,
+    "sh5_a_in_b": 0.0021,
+    "sh5_b_in_a": 0.0015
+   },
+   {
+    "a": "125",
+    "b": "130",
+    "a_title": "125. An unnormalized bound for one RG step",
+    "b_title": "130. Closing the RG iteration",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.271,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0011
+   },
+   {
+    "a": "21",
+    "b": "25",
+    "a_title": "21. Local cylinders and transfer of one source",
+    "b_title": "25. The weak comparison sequence",
+    "a_part": "Part II",
+    "b_part": "Part II",
+    "cos": 0.267,
+    "sh5_a_in_b": 0.0006,
+    "sh5_b_in_a": 0.0009
+   },
+   {
+    "a": "45",
+    "b": "46",
+    "a_title": "45. The relativistic boundary",
+    "b_title": "46. Locality and field realization",
+    "a_part": "Part III",
+    "b_part": "Part III",
+    "cos": 0.267,
+    "sh5_a_in_b": 0.0049,
+    "sh5_b_in_a": 0.0012
+   },
+   {
+    "a": "75",
+    "b": "77",
+    "a_title": "75. Offset realization and simultaneous signed replacement",
+    "b_title": "77. Polylogarithmic strengthening through multiple fusions",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.263,
+    "sh5_a_in_b": 0.0,
+    "sh5_b_in_a": 0.0
+   }
+  ],
+  "refs": {
+   "later, other Part": 51,
+   "later, same Part": 269,
+   "own section": 670,
+   "earlier, same Part": 1677,
+   "earlier, other Part": 804
+  },
+  "most_cited": [
+   [
+    "125",
+    137
+   ],
+   [
+    "8",
+    131
+   ],
+   [
+    "21",
+    117
+   ],
+   [
+    "10",
+    103
+   ],
+   [
+    "22",
+    102
+   ],
+   [
+    "7",
+    96
+   ],
+   [
+    "9",
+    76
+   ],
+   [
+    "23",
+    75
+   ],
+   [
+    "52",
+    70
+   ],
+   [
+    "71",
+    64
+   ],
+   [
+    "56",
+    64
+   ],
+   [
+    "59",
+    61
+   ],
+   [
+    "16",
+    59
+   ],
+   [
+    "14",
+    57
+   ],
+   [
+    "104",
+    56
+   ]
+  ],
+  "part_flow": {
+   "Part VII -> Part VII": 545,
+   "Part IV -> Part IV": 514,
+   "Part I -> Part I": 314,
+   "Part VI -> Part VI": 239,
+   "Part V -> Part IV": 201,
+   "Part II -> Part II": 186,
+   "Part IV -> Part II": 120,
+   "Part IV -> Part I": 110,
+   "Part II -> Part I": 105,
+   "Part V -> Part V": 91,
+   "Part VI -> Part I": 77,
+   "Part III -> Part III": 50,
+   "Part III -> Part II": 41,
+   "Part III -> Part I": 23,
+   "Part III -> Intro": 20,
+   "Part IV -> Part III": 20,
+   "Part I -> Part II": 16,
+   "Part VI -> Part II": 16,
+   "Part VI -> Part III": 15,
+   "Part VII -> Part III": 12,
+   "Part V -> Part III": 9,
+   "Part II -> Intro": 8,
+   "Part IV -> Part V": 8,
+   "Part V -> Part II": 8,
+   "Intro -> Intro": 7,
+   "Intro -> Part II": 7,
+   "Intro -> Part V": 7,
+   "Intro -> Part III": 5,
+   "Part VII -> Part I": 5,
+   "Part I -> Part III": 3,
+   "Part IV -> Intro": 3,
+   "Part V -> Intro": 3,
+   "Part V -> Part I": 3,
+   "Part I -> Intro": 2,
+   "Part VII -> Intro": 2,
+   "Intro -> Part VI": 1,
+   "Intro -> Part VII": 1,
+   "Intro -> Part I": 1,
+   "Intro -> Part IV": 1,
+   "Part III -> Part V": 1,
+   "Part VII -> Part II": 1
+  },
+  "ref_token_distance": {
+   "n": 2801,
+   "median": 52557,
+   "p90": 310077,
+   "share_beyond_200k": 0.173
+  }
+ },
+ "nov15": {
+  "cos_quantiles": {
+   "0.5": 0.081,
+   "0.9": 0.149,
+   "0.99": 0.248,
+   "1.0": 0.405
+  },
+  "max_sh5_pair": {
+   "a": "33",
+   "b": "43",
+   "a_title": "33. Bounded approximation on a fixed grid",
+   "b_title": "43. Reflection invariance of the ground algebra",
+   "a_part": "Part II",
+   "b_part": "Part III",
+   "cos": 0.156,
+   "sh5_a_in_b": 0.0021,
+   "sh5_b_in_a": 0.0163
+  },
+  "top_cross_part": [
+   {
+    "a": "76",
+    "b": "90",
+    "a_title": "76. A field-local extension across multiple collision strata",
+    "b_title": "90. Coupling comparisons on multiple-contact distributions",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.372,
+    "sh5_a_in_b": 0.0004,
+    "sh5_b_in_a": 0.0006
+   },
+   {
+    "a": "45",
+    "b": "135",
+    "a_title": "45. The relativistic boundary",
+    "b_title": "135. Analytic continuation of the vacuum correlations",
+    "a_part": "Part III",
+    "b_part": "Part VII",
+    "cos": 0.362,
+    "sh5_a_in_b": 0.009,
+    "sh5_b_in_a": 0.0062
+   },
+   {
+    "a": "11",
+    "b": "99",
+    "a_title": "11. Exact regrouping of the density step",
+    "b_title": "99. Density transfer with fermion insertions",
+    "a_part": "Part I",
+    "b_part": "Part VI",
+    "cos": 0.354,
+    "sh5_a_in_b": 0.0004,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "66",
+    "b": "79",
+    "a_title": "66. The leading trace coefficient",
+    "b_title": "79. Minimal subtraction in lattice spacing and the leading logarithms",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.353,
+    "sh5_a_in_b": 0.0036,
+    "sh5_b_in_a": 0.0018
+   },
+   {
+    "a": "113",
+    "b": "135",
+    "a_title": "113. Relativistic reconstruction with fermionic fields",
+    "b_title": "135. Analytic continuation of the vacuum correlations",
+    "a_part": "Part VI",
+    "b_part": "Part VII",
+    "cos": 0.313,
+    "sh5_a_in_b": 0.0,
+    "sh5_b_in_a": 0.0
+   },
+   {
+    "a": "11",
+    "b": "21",
+    "a_title": "11. Exact regrouping of the density step",
+    "b_title": "21. Local cylinders and transfer of one source",
+    "a_part": "Part I",
+    "b_part": "Part II",
+    "cos": 0.31,
+    "sh5_a_in_b": 0.0009,
+    "sh5_b_in_a": 0.0006
+   },
+   {
+    "a": "64",
+    "b": "88",
+    "a_title": "64. Propagation of the actual-to-formal comparison",
+    "b_title": "88. Transmission across longer close-scale intervals",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.308,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "61",
+    "b": "79",
+    "a_title": "61. Extraction using far Euclidean probes",
+    "b_title": "79. Minimal subtraction in lattice spacing and the leading logarithms",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.301,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "113",
+    "b": "136",
+    "a_title": "113. Relativistic reconstruction with fermionic fields",
+    "b_title": "136. Local relativistic fields and the vacuum",
+    "a_part": "Part VI",
+    "b_part": "Part VII",
+    "cos": 0.299,
+    "sh5_a_in_b": 0.0,
+    "sh5_b_in_a": 0.0
+   },
+   {
+    "a": "46",
+    "b": "135",
+    "a_title": "46. Locality and field realization",
+    "b_title": "135. Analytic continuation of the vacuum correlations",
+    "a_part": "Part III",
+    "b_part": "Part VII",
+    "cos": 0.295,
+    "sh5_a_in_b": 0.0013,
+    "sh5_b_in_a": 0.0038
+   },
+   {
+    "a": "12",
+    "b": "99",
+    "a_title": "12. Uniform gas estimates",
+    "b_title": "99. Density transfer with fermion insertions",
+    "a_part": "Part I",
+    "b_part": "Part VI",
+    "cos": 0.293,
+    "sh5_a_in_b": 0.0017,
+    "sh5_b_in_a": 0.0014
+   },
+   {
+    "a": "12",
+    "b": "21",
+    "a_title": "12. Uniform gas estimates",
+    "b_title": "21. Local cylinders and transfer of one source",
+    "a_part": "Part I",
+    "b_part": "Part II",
+    "cos": 0.292,
+    "sh5_a_in_b": 0.0017,
+    "sh5_b_in_a": 0.0009
+   },
+   {
+    "a": "96",
+    "b": "141",
+    "a_title": "96. Massive QCD with six unequal quark masses",
+    "b_title": "141. From the Wilson lattice to continuum fields",
+    "a_part": "Part VI",
+    "b_part": "Part VII",
+    "cos": 0.285,
+    "sh5_a_in_b": 0.0,
+    "sh5_b_in_a": 0.0
+   },
+   {
+    "a": "63",
+    "b": "88",
+    "a_title": "63. Re-expressing marked densities for the local comparison",
+    "b_title": "88. Transmission across longer close-scale intervals",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.283,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "46",
+    "b": "136",
+    "a_title": "46. Locality and field realization",
+    "b_title": "136. Local relativistic fields and the vacuum",
+    "a_part": "Part III",
+    "b_part": "Part VII",
+    "cos": 0.279,
+    "sh5_a_in_b": 0.0022,
+    "sh5_b_in_a": 0.0066
+   },
+   {
+    "a": "42",
+    "b": "112",
+    "a_title": "42. From reflection cells to bounded slab operators",
+    "b_title": "112. Selecting a vacuum without losing local fields",
+    "a_part": "Part III",
+    "b_part": "Part VI",
+    "cos": 0.277,
+    "sh5_a_in_b": 0.002,
+    "sh5_b_in_a": 0.0013
+   },
+   {
+    "a": "46",
+    "b": "113",
+    "a_title": "46. Locality and field realization",
+    "b_title": "113. Relativistic reconstruction with fermionic fields",
+    "a_part": "Part III",
+    "b_part": "Part VI",
+    "cos": 0.275,
+    "sh5_a_in_b": 0.0007,
+    "sh5_b_in_a": 0.0031
+   },
+   {
+    "a": "19",
+    "b": "34",
+    "a_title": "19. Complex coupling bounds and the full ultraviolet limit",
+    "b_title": "34. Holomorphic dependence on the coarse coupling",
+    "a_part": "Part I",
+    "b_part": "Part II",
+    "cos": 0.274,
+    "sh5_a_in_b": 0.0012,
+    "sh5_b_in_a": 0.0014
+   },
+   {
+    "a": "21",
+    "b": "99",
+    "a_title": "21. Local cylinders and transfer of one source",
+    "b_title": "99. Density transfer with fermion insertions",
+    "a_part": "Part II",
+    "b_part": "Part VI",
+    "cos": 0.272,
+    "sh5_a_in_b": 0.0005,
+    "sh5_b_in_a": 0.0007
+   },
+   {
+    "a": "45",
+    "b": "113",
+    "a_title": "45. The relativistic boundary",
+    "b_title": "113. Relativistic reconstruction with fermionic fields",
+    "a_part": "Part III",
+    "b_part": "Part VI",
+    "cos": 0.271,
+    "sh5_a_in_b": 0.0042,
+    "sh5_b_in_a": 0.0046
+   },
+   {
+    "a": "95",
+    "b": "141",
+    "a_title": "95. Overview of Part VI",
+    "b_title": "141. From the Wilson lattice to continuum fields",
+    "a_part": "Part VI",
+    "b_part": "Part VII",
+    "cos": 0.271,
+    "sh5_a_in_b": 0.0,
+    "sh5_b_in_a": 0.0
+   },
+   {
+    "a": "44",
+    "b": "112",
+    "a_title": "44. Selection of a vacuum phase",
+    "b_title": "112. Selecting a vacuum without losing local fields",
+    "a_part": "Part III",
+    "b_part": "Part VI",
+    "cos": 0.267,
+    "sh5_a_in_b": 0.0008,
+    "sh5_b_in_a": 0.0003
+   },
+   {
+    "a": "14",
+    "b": "100",
+    "a_title": "14. Low-order coefficients of the bulk logarithm",
+    "b_title": "100. Local terms generated by the fermion integral",
+    "a_part": "Part I",
+    "b_part": "Part VI",
+    "cos": 0.265,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0007
+   },
+   {
+    "a": "21",
+    "b": "63",
+    "a_title": "21. Local cylinders and transfer of one source",
+    "b_title": "63. Re-expressing marked densities for the local comparison",
+    "a_part": "Part II",
+    "b_part": "Part IV",
+    "cos": 0.264,
+    "sh5_a_in_b": 0.0001,
+    "sh5_b_in_a": 0.0001
+   },
+   {
+    "a": "13",
+    "b": "21",
+    "a_title": "13. Contraction of the inherited regular interaction",
+    "b_title": "21. Local cylinders and transfer of one source",
+    "a_part": "Part I",
+    "b_part": "Part II",
+    "cos": 0.262,
+    "sh5_a_in_b": 0.0021,
+    "sh5_b_in_a": 0.0005
+   },
+   {
+    "a": "71",
+    "b": "79",
+    "a_title": "71. The position-scheme comparison",
+    "b_title": "79. Minimal subtraction in lattice spacing and the leading logarithms",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.26,
+    "sh5_a_in_b": 0.0005,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "1",
+    "b": "141",
+    "a_title": "1. Introduction",
+    "b_title": "141. From the Wilson lattice to continuum fields",
+    "a_part": "Intro",
+    "b_part": "Part VII",
+    "cos": 0.258,
+    "sh5_a_in_b": 0.0056,
+    "sh5_b_in_a": 0.0137
+   },
+   {
+    "a": "4",
+    "b": "94",
+    "a_title": "4. Main theorem",
+    "b_title": "94. Completion of the construction",
+    "a_part": "Intro",
+    "b_part": "Part V",
+    "cos": 0.256,
+    "sh5_a_in_b": 0.0008,
+    "sh5_b_in_a": 0.001
+   },
+   {
+    "a": "14",
+    "b": "63",
+    "a_title": "14. Low-order coefficients of the bulk logarithm",
+    "b_title": "63. Re-expressing marked densities for the local comparison",
+    "a_part": "Part I",
+    "b_part": "Part IV",
+    "cos": 0.256,
+    "sh5_a_in_b": 0.0001,
+    "sh5_b_in_a": 0.0001
+   },
+   {
+    "a": "70",
+    "b": "88",
+    "a_title": "70. All-order comparison of exact and formal correlations",
+    "b_title": "88. Transmission across longer close-scale intervals",
+    "a_part": "Part IV",
+    "b_part": "Part V",
+    "cos": 0.255,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0002
+   }
+  ],
+  "top_within_part": [
+   {
+    "a": "95",
+    "b": "96",
+    "a_title": "95. Overview of Part VI",
+    "b_title": "96. Massive QCD with six unequal quark masses",
+    "a_part": "Part VI",
+    "b_part": "Part VI",
+    "cos": 0.405,
+    "sh5_a_in_b": 0.0022,
+    "sh5_b_in_a": 0.0071
+   },
+   {
+    "a": "64",
+    "b": "69",
+    "a_title": "64. Propagation of the actual-to-formal comparison",
+    "b_title": "69. Exact spatial comparison for the perturbative interface",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.392,
+    "sh5_a_in_b": 0.0017,
+    "sh5_b_in_a": 0.002
+   },
+   {
+    "a": "73",
+    "b": "77",
+    "a_title": "73. Finite nested operator products and their position-scheme comparison",
+    "b_title": "77. Polylogarithmic strengthening through multiple fusions",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.359,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0004
+   },
+   {
+    "a": "82",
+    "b": "85",
+    "a_title": "82. Dimensional prescription before the adiabatic limit",
+    "b_title": "85. Separated continuum correlations and infrared removal",
+    "a_part": "Part V",
+    "b_part": "Part V",
+    "cos": 0.352,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "63",
+    "b": "70",
+    "a_title": "63. Re-expressing marked densities for the local comparison",
+    "b_title": "70. All-order comparison of exact and formal correlations",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.33,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0008
+   },
+   {
+    "a": "96",
+    "b": "114",
+    "a_title": "96. Massive QCD with six unequal quark masses",
+    "b_title": "114. Assembly of the massive QCD theory",
+    "a_part": "Part VI",
+    "b_part": "Part VI",
+    "cos": 0.328,
+    "sh5_a_in_b": 0.0,
+    "sh5_b_in_a": 0.0
+   },
+   {
+    "a": "11",
+    "b": "12",
+    "a_title": "11. Exact regrouping of the density step",
+    "b_title": "12. Uniform gas estimates",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.318,
+    "sh5_a_in_b": 0.0013,
+    "sh5_b_in_a": 0.0017
+   },
+   {
+    "a": "73",
+    "b": "75",
+    "a_title": "73. Finite nested operator products and their position-scheme comparison",
+    "b_title": "75. Offset realization and simultaneous signed replacement",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.3,
+    "sh5_a_in_b": 0.0004,
+    "sh5_b_in_a": 0.0009
+   },
+   {
+    "a": "115",
+    "b": "141",
+    "a_title": "115. Overview of Part VII",
+    "b_title": "141. From the Wilson lattice to continuum fields",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.297,
+    "sh5_a_in_b": 0.0035,
+    "sh5_b_in_a": 0.008
+   },
+   {
+    "a": "10",
+    "b": "11",
+    "a_title": "10. Local energy and Gaussian integration",
+    "b_title": "11. Exact regrouping of the density step",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.294,
+    "sh5_a_in_b": 0.0006,
+    "sh5_b_in_a": 0.0008
+   },
+   {
+    "a": "18",
+    "b": "19",
+    "a_title": "18. Convergence of the linear and stationary data",
+    "b_title": "19. Complex coupling bounds and the full ultraviolet limit",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.294,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "120",
+    "b": "126",
+    "a_title": "120. One-step stability of the coupled effective density",
+    "b_title": "126. Transporting local insertions through the lattice integrations",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.293,
+    "sh5_a_in_b": 0.0016,
+    "sh5_b_in_a": 0.001
+   },
+   {
+    "a": "85",
+    "b": "86",
+    "a_title": "85. Separated continuum correlations and infrared removal",
+    "b_title": "86. Removal of the inversion-quotient regulator",
+    "a_part": "Part V",
+    "b_part": "Part V",
+    "cos": 0.291,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "63",
+    "b": "64",
+    "a_title": "63. Re-expressing marked densities for the local comparison",
+    "b_title": "64. Propagation of the actual-to-formal comparison",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.29,
+    "sh5_a_in_b": 0.0008,
+    "sh5_b_in_a": 0.0011
+   },
+   {
+    "a": "7",
+    "b": "10",
+    "a_title": "7. The block kernel and the admissible Wilson density",
+    "b_title": "10. Local energy and Gaussian integration",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.287,
+    "sh5_a_in_b": 0.0015,
+    "sh5_b_in_a": 0.0008
+   },
+   {
+    "a": "56",
+    "b": "59",
+    "a_title": "56. Unconditioning the scalar formal reports with an infrared regulator",
+    "b_title": "59. Bulk perturbative supplies and fixed-order UV tail control",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.286,
+    "sh5_a_in_b": 0.002,
+    "sh5_b_in_a": 0.0027
+   },
+   {
+    "a": "78",
+    "b": "80",
+    "a_title": "78. Overview of Part V",
+    "b_title": "80. From the position scheme to dimensional minimal subtraction",
+    "a_part": "Part V",
+    "b_part": "Part V",
+    "cos": 0.285,
+    "sh5_a_in_b": 0.0034,
+    "sh5_b_in_a": 0.0156
+   },
+   {
+    "a": "119",
+    "b": "120",
+    "a_title": "119. The effective density after one lattice integration",
+    "b_title": "120. One-step stability of the coupled effective density",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.284,
+    "sh5_a_in_b": 0.0011,
+    "sh5_b_in_a": 0.0018
+   },
+   {
+    "a": "104",
+    "b": "106",
+    "a_title": "104. Local fields and transmission of observable products",
+    "b_title": "106. Comparison with free Wick correlations at short distances",
+    "a_part": "Part VI",
+    "b_part": "Part VI",
+    "cos": 0.283,
+    "sh5_a_in_b": 0.0016,
+    "sh5_b_in_a": 0.0012
+   },
+   {
+    "a": "118",
+    "b": "119",
+    "a_title": "118. Lattice measurements and the exact change of resolution",
+    "b_title": "119. The effective density after one lattice integration",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.282,
+    "sh5_a_in_b": 0.0012,
+    "sh5_b_in_a": 0.0009
+   },
+   {
+    "a": "12",
+    "b": "13",
+    "a_title": "12. Uniform gas estimates",
+    "b_title": "13. Contraction of the inherited regular interaction",
+    "a_part": "Part I",
+    "b_part": "Part I",
+    "cos": 0.279,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0007
+   },
+   {
+    "a": "118",
+    "b": "124",
+    "a_title": "118. Lattice measurements and the exact change of resolution",
+    "b_title": "124. Lattice measurements at fixed period and in infinite volume",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.278,
+    "sh5_a_in_b": 0.0006,
+    "sh5_b_in_a": 0.0019
+   },
+   {
+    "a": "52",
+    "b": "57",
+    "a_title": "52. The Gaussian report at arbitrary fixed horizons",
+    "b_title": "57. Stable formal single-mark estimates",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.277,
+    "sh5_a_in_b": 0.0002,
+    "sh5_b_in_a": 0.0007
+   },
+   {
+    "a": "115",
+    "b": "139",
+    "a_title": "115. Overview of Part VII",
+    "b_title": "139. A mixed correlation at spacelike separation",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.276,
+    "sh5_a_in_b": 0.0035,
+    "sh5_b_in_a": 0.0009
+   },
+   {
+    "a": "119",
+    "b": "126",
+    "a_title": "119. The effective density after one lattice integration",
+    "b_title": "126. Transporting local insertions through the lattice integrations",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.276,
+    "sh5_a_in_b": 0.0014,
+    "sh5_b_in_a": 0.0015
+   },
+   {
+    "a": "126",
+    "b": "127",
+    "a_title": "126. Transporting local insertions through the lattice integrations",
+    "b_title": "127. Inserting a local observable into the effective density",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.276,
+    "sh5_a_in_b": 0.0007,
+    "sh5_b_in_a": 0.0016
+   },
+   {
+    "a": "61",
+    "b": "71",
+    "a_title": "61. Extraction using far Euclidean probes",
+    "b_title": "71. The position-scheme comparison",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.274,
+    "sh5_a_in_b": 0.0003,
+    "sh5_b_in_a": 0.0002
+   },
+   {
+    "a": "63",
+    "b": "71",
+    "a_title": "63. Re-expressing marked densities for the local comparison",
+    "b_title": "71. The position-scheme comparison",
+    "a_part": "Part IV",
+    "b_part": "Part IV",
+    "cos": 0.274,
+    "sh5_a_in_b": 0.0008,
+    "sh5_b_in_a": 0.001
+   },
+   {
+    "a": "129",
+    "b": "130",
+    "a_title": "129. Local fields and their lattice measurements",
+    "b_title": "130. Independent fields and their normalization",
+    "a_part": "Part VII",
+    "b_part": "Part VII",
+    "cos": 0.274,
+    "sh5_a_in_b": 0.0016,
+    "sh5_b_in_a": 0.0006
+   },
+   {
+    "a": "21",
+    "b": "25",
+    "a_title": "21. Local cylinders and transfer of one source",
+    "b_title": "25. The weak comparison sequence",
+    "a_part": "Part II",
+    "b_part": "Part II",
+    "cos": 0.273,
+    "sh5_a_in_b": 0.0005,
+    "sh5_b_in_a": 0.0009
+   }
+  ],
+  "refs": {
+   "later, other Part": 58,
+   "later, same Part": 220,
+   "own section": 578,
+   "earlier, same Part": 1366,
+   "earlier, other Part": 844
+  },
+  "most_cited": [
+   [
+    "8",
+    133
+   ],
+   [
+    "21",
+    117
+   ],
+   [
+    "10",
+    107
+   ],
+   [
+    "22",
+    101
+   ],
+   [
+    "7",
+    101
+   ],
+   [
+    "9",
+    82
+   ],
+   [
+    "23",
+    77
+   ],
+   [
+    "71",
+    72
+   ],
+   [
+    "52",
+    70
+   ],
+   [
+    "56",
+    63
+   ],
+   [
+    "59",
+    62
+   ],
+   [
+    "16",
+    60
+   ],
+   [
+    "14",
+    58
+   ],
+   [
+    "104",
+    58
+   ],
+   [
+    "64",
+    57
+   ]
+  ],
+  "part_flow": {
+   "Part IV -> Part IV": 530,
+   "Part I -> Part I": 314,
+   "Part VI -> Part VI": 254,
+   "Part V -> Part IV": 205,
+   "Part II -> Part II": 189,
+   "Part VII -> Part VII": 145,
+   "Part IV -> Part II": 125,
+   "Part IV -> Part I": 112,
+   "Part II -> Part I": 105,
+   "Part V -> Part V": 95,
+   "Part VI -> Part I": 77,
+   "Part III -> Part III": 52,
+   "Part III -> Part II": 41,
+   "Part VII -> Part I": 25,
+   "Part III -> Part I": 24,
+   "Part IV -> Part III": 24,
+   "Part III -> Intro": 20,
+   "Part I -> Part II": 16,
+   "Part VI -> Part II": 16,
+   "Part VI -> Part III": 15,
+   "Part IV -> Part V": 11,
+   "Part V -> Part III": 9,
+   "Intro -> Part V": 8,
+   "Part II -> Intro": 8,
+   "Part V -> Part II": 8,
+   "Intro -> Intro": 7,
+   "Intro -> Part II": 7,
+   "Part VII -> Part III": 6,
+   "Intro -> Part III": 5,
+   "Intro -> Part IV": 5,
+   "Part IV -> Intro": 5,
+   "Part VII -> Part VI": 4,
+   "Part I -> Part III": 3,
+   "Part V -> Intro": 3,
+   "Part V -> Part I": 3,
+   "Part VII -> Intro": 3,
+   "Part I -> Intro": 2,
+   "Part VII -> Part IV": 2,
+   "Part VII -> Part V": 2,
+   "Intro -> Part VI": 1,
+   "Intro -> Part VII": 1,
+   "Part III -> Part V": 1
+  },
+  "ref_token_distance": {
+   "n": 2488,
+   "median": 60655,
+   "p90": 337202,
+   "share_beyond_200k": 0.209
+  }
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "oct27_md_identity": {
+  "blocks": 1149,
+  "identical": 1149,
+  "pages_complete": true
+ },
+ "nov15_md_identity": {
+  "blocks": 1147,
+  "identical": 1147,
+  "pages_complete": true
+ },
+ "oct27_glyphs": {
+  "sum_int_R_Z": 0,
+  "prime": 2719,
+  "6=": 140,
+  "neq": 80,
+  "ell": 256,
+  "backtick": 334,
+  "control": 1040,
+  "pua": 139,
+  "ligatures": 3825
+ },
+ "nov15_glyphs": {
+  "sum_int_R_Z": 0,
+  "prime": 444,
+  "6=": 274,
+  "neq": 0,
+  "ell": 33,
+  "backtick": 727,
+  "control": 1327,
+  "pua": 152,
+  "ligatures": 3902
+ },
+ "parts_I_VI_sentences": {
+  "same_sentences": 25463,
+  "deleted": 528,
+  "inserted": 1445,
+  "deleted_words": 10789,
+  "inserted_words": 26099,
+  "edited": 990,
+  "prose edit": 353,
+  "math-only edit": 637,
+  "pairs": 114,
+  "same number": 114,
+  "same title": 114
+ },
+ "statements": {
+  "per_part": {
+   "Intro": [
+    10,
+    10
+   ],
+   "II": [
+    36,
+    36
+   ],
+   "III": [
+    20,
+    20
+   ],
+   "I": [
+    32,
+    32
+   ],
+   "IV": [
+    42,
+    46
+   ],
+   "V": [
+    18,
+    18
+   ],
+   "VI": [
+    27,
+    27
+   ],
+   "VII": [
+    86,
+    56
+   ]
+  },
+  "added": [
+   "Proposition 69.1",
+   "Theorem 69.2",
+   "Corollary 71.2",
+   "Proposition 71.3",
+   "Corollary 73.3"
+  ],
+  "dropped": [
+   "Theorem 69.1"
+  ],
+  "renamed": [
+   "Proposition 108.3: An ordinary local Ward upgrade -> An ordinary local Ward identity"
+  ]
+ },
+ "same_task_citations": {
+  "oct27 §99->§11": {
+   "cites_counterpart": 10,
+   "to_parts_I_III": 29,
+   "total": 35
+  },
+  "oct27 §99->§12": {
+   "cites_counterpart": 8,
+   "to_parts_I_III": 29,
+   "total": 35
+  },
+  "oct27 §125->§11": {
+   "cites_counterpart": 0,
+   "to_parts_I_III": 1,
+   "total": 84
+  },
+  "oct27 §113->§45": {
+   "cites_counterpart": 4,
+   "to_parts_I_III": 9,
+   "total": 19
+  },
+  "oct27 §148->§45": {
+   "cites_counterpart": 2,
+   "to_parts_I_III": 6,
+   "total": 11
+  },
+  "oct27 §112->§42": {
+   "cites_counterpart": 3,
+   "to_parts_I_III": 3,
+   "total": 22
+  },
+  "oct27 §147->§42": {
+   "cites_counterpart": 1,
+   "to_parts_I_III": 2,
+   "total": 44
+  },
+  "nov15 §99->§11": {
+   "cites_counterpart": 10,
+   "to_parts_I_III": 29,
+   "total": 35
+  },
+  "nov15 §99->§12": {
+   "cites_counterpart": 8,
+   "to_parts_I_III": 29,
+   "total": 35
+  },
+  "nov15 §119->§11": {
+   "cites_counterpart": 0,
+   "to_parts_I_III": 13,
+   "total": 33
+  },
+  "nov15 §113->§45": {
+   "cites_counterpart": 4,
+   "to_parts_I_III": 9,
+   "total": 20
+  },
+  "nov15 §135->§45": {
+   "cites_counterpart": 2,
+   "to_parts_I_III": 3,
+   "total": 4
+  },
+  "nov15 §112->§42": {
+   "cites_counterpart": 3,
+   "to_parts_I_III": 3,
+   "total": 21
+  },
+  "nov15 §134->§42": {
+   "cites_counterpart": 0,
+   "to_parts_I_III": 0,
+   "total": 6
+  }
+ },
+ "mass_constants": {
+  "october_six_pairs": [
+   [
+    "3/2",
+    "3/2",
+    "3/2",
+    "5/2",
+    "5/2",
+    "5/2"
+   ],
+   "4"
+  ],
+  "november_equal_weight_fit": [
+   [
+    "3/2",
+    "3/2",
+    "3/2",
+    "3/2",
+    "3/2",
+    "3/2"
+   ],
+   "2"
+  ]
+ }
+}

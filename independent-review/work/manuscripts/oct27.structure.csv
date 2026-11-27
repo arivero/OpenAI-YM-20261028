@@ -1,0 +1,432 @@
+kind,num,title,pdf_page,own_tokens,total_tokens,n_subsections
+section,1,1. Introduction,4,2721,2721,0
+section,2,2. Classical and quantum Yang–Mills,7,5065,5065,0
+section,3,3. Objects and conventions,14,49,6380,7
+subsection,3.1,Wilson cutoff measures and scales,14,699,,
+subsection,3.2,Curvature-jet labels,15,873,,
+subsection,3.3,Exact reference normalization of the cutoff fields,16,1536,,
+subsection,3.4,Reflection and separated limits,18,859,,
+subsection,3.5,Local field quotients and their differential system,19,694,,
+subsection,3.6,Stress normalization and Euclidean covariance,19,566,,
+subsection,3.7,Time continuation and the relativistic boundary,20,1104,,
+section,4,4. Main theorem,21,1935,1935,0
+section,5,5. Euclidean reconstruction criterion,23,4005,4005,0
+part,I,Part I. The Euclidean measure and its continuum limit,29,11,166770,36
+section,6,6. Overview of Part I,29,4582,4582,0
+section,7,7. The block kernel and the admissible Wilson density,36,137,10289,4
+subsection,7.1,The one-step lattice and block kernel,36,1999,,
+subsection,7.2,"Coupling bands, thresholds, and order of choices",38,802,,
+subsection,7.3,Data and hypotheses for one vacuum step,39,2502,,
+subsubsection,7.3.1,Stationary action and loop data,42,1204,,
+subsection,7.4,"Flags, supports, and the admissible density class",43,3645,,
+section,8,8. Wilson linear data and exterior lifts,47,144,26133,7
+subsection,8.1,Scale history and linear data,47,923,,
+subsection,8.2,Cochain conventions and analytic kernel bounds,48,2384,,
+subsection,8.3,Cumulative filters and the unmodified metric,51,1834,,
+subsubsection,8.3.1,Extraction of the diagonal pole,53,1860,,
+subsection,8.4,The stationary column and its dual,55,458,,
+subsubsection,8.4.1,Analytic stationary column,55,1984,,
+subsubsection,8.4.2,Dual column and exact difference transfer,57,2408,,
+subsection,8.5,Exterior lifts in Laurent coeﬀicient norms,59,2425,,
+subsubsection,8.5.1,Several momentum arguments,62,3055,,
+subsection,8.6,A positive completion on all two-form coordinates,65,3944,,
+subsection,8.7,"Path labels, centered derivatives, and tree stationarity",69,87,,
+subsubsection,8.7.1,Covariant path presentations,69,610,,
+subsubsection,8.7.2,The predictor near the identity,70,2245,,
+subsubsection,8.7.3,Return to the tree slice,73,1770,,
+section,9,9. Stationary coefficients and the kinetic term,75,297,31073,7
+subsection,9.1,Scale data and path norms,75,1394,,
+subsection,9.2,The joint stationary formulation,77,1779,,
+subsection,9.3,Derivatives of the centered frame and block map,79,3535,,
+subsection,9.4,The joint flat gap and routed inverse,83,1405,,
+subsubsection,9.4.1,Complex fibers in Bloch coordinates,85,1061,,
+subsection,9.5,"Classical jets, exchange terms, and width choices",86,852,,
+subsubsection,9.5.1,External-wave estimates,87,1852,,
+subsubsection,9.5.2,Periodization and curvature matching,89,1345,,
+subsubsection,9.5.3,Simultaneous choice of strip widths,90,483,,
+subsection,9.6,The determinant contribution to the kinetic term,91,123,,
+subsubsection,9.6.1,Coordinates and determinant normalization,91,1452,,
+subsubsection,9.6.2,The auxiliary fine determinant,93,750,,
+subsubsection,9.6.3,Matrix derivatives and momentum flow,94,2181,,
+subsubsection,9.6.4,Trace bounds,96,1392,,
+subsubsection,9.6.5,The bond-gradient correction,97,1233,,
+subsubsection,9.6.6,The fine Ward identity and reference normalization,99,1203,,
+subsubsection,9.6.7,The continuum approximation on the fine annulus,100,3195,,
+subsubsection,9.6.8,The continuum coeﬀicient,104,770,,
+subsubsection,9.6.9,The loop remainder as a curvature correction,105,1580,,
+subsection,9.7,Dependence on the block-noise coeﬀicient,106,3191,,
+section,10,10. Local energy and Gaussian integration,110,318,20115,4
+subsection,10.1,Patch geometry and symmetry,110,1151,,
+subsubsection,10.1.1,Axial comparison on a patch,111,2436,,
+subsection,10.2,Square completion and localization of the energy,114,4209,,
+subsection,10.3,Aﬀine square completion away from the seed regions,119,2259,,
+subsection,10.4,The Gaussian reference on the active links,121,585,,
+subsubsection,10.4.1,The selected precision,122,1683,,
+subsubsection,10.4.2,Principal windows and Gaussian density ratios,124,4065,,
+subsubsection,10.4.3,Remote prediction and guards,129,3407,,
+section,11,11. Exact regrouping of the density step,133,3241,12987,2
+subsection,11.1,Local factors and their supports,136,7576,,
+subsection,11.2,Integrating connected components,145,2170,,
+section,12,12. Uniform gas estimates,148,3299,10883,2
+subsection,12.1,Shared Gaussian tail events and component derivatives,152,4017,,
+subsection,12.2,Tree bounds and restoration of exclusions,156,3567,,
+section,13,13. Contraction of the inherited regular interaction,160,1823,5518,1
+subsection,13.1,The sharp estimate for small supports,162,3695,,
+section,14,14. Low-order coefficients of the bulk logarithm,166,2675,12246,3
+subsection,14.1,An ideal Gaussian identity for the finite jets,169,3238,,
+subsection,14.2,Flat coeﬀicient estimates and a change of one tree tag,173,3441,,
+subsection,14.3,Actual jet comparison and finite-mesh recovery,177,2892,,
+section,15,15. Conversion to local curvature terms,180,4371,8393,2
+subsection,15.1,Normalization and coupling reset,185,3149,,
+subsection,15.2,Continuity at fixed depth,189,873,,
+section,16,16. Initializing and scheduling the Wilson vacuum trajectory,190,3095,6204,1
+subsection,16.1,Choosing the trajectory,194,3109,,
+section,17,17. Fixed-period ultraviolet convergence,197,208,5844,2
+subsection,17.1,Analytic free kernels on the fixed scale,198,2662,,
+subsection,17.2,A criterion with coupling calibration at the coarse end,200,2974,,
+section,18,18. Convergence of the linear and stationary data,204,2599,6039,1
+subsection,18.1,Common label spaces and the nonlinear limit,206,3439,,
+section,19,19. Complex coupling bounds and the full ultraviolet limit,210,6446,6446,0
+part,II,Part II. Renormalized observables and correlation functions,218,11,111223,25
+section,20,20. Overview of Part II,218,1915,1915,0
+section,21,21. Local cylinders and transfer of one source,220,1767,22390,6
+subsection,21.1,Finite readout and invariant lattice cylinders,223,1859,,
+subsection,21.2,Flat cancellation and polynomial reproduction,225,2765,,
+subsection,21.3,Exact source representation and transfer estimate,228,3317,,
+subsection,21.4,Proof of Lemma 21.4: integration and bulk source terms,232,4540,,
+subsection,21.5,"Forced exclusions, canonical extraction, and linearity",237,2675,,
+subsection,21.6,The leading Gaussian term and completion of the single-source estimate,240,5467,,
+section,22,22. Exact reference normalization and joint source propagation,245,110,7752,2
+subsection,22.1,Reference normalization and matched discrepancies,245,3741,,
+subsection,22.2,Propagation of the complete source polynomial,250,3900,,
+section,23,"23. Product grouping, reflection bounds, and limits",254,76,14108,4
+subsection,23.1,Grouping products into new sources,254,4831,,
+subsection,23.2,Reflection bounds and separated configurations,260,3808,,
+subsection,23.3,Euclidean transfer kernels and generic point limits,265,1805,,
+subsection,23.4,Completion of the fixed-period source limits,267,3588,,
+section,24,24. Free curvature kernels for the weak Wilson comparison,271,4568,4568,0
+section,25,25. The weak comparison sequence,276,160,13944,5
+subsection,25.1,Probe placements and the two reflection geometries,277,1029,,
+subsection,25.2,Finite requirements and parameter choices,278,1894,,
+subsection,25.3,Linear-cell calibration at the starting level,280,4085,,
+subsection,25.4,Exact re-expression at the smaller threshold,285,3663,,
+subsection,25.5,Restarted vacuum and unscaled source transfer,289,3112,,
+section,26,26. Source comparison in one reflection cell,293,955,8388,2
+subsection,26.1,Polynomial bounds and complete support assignment,294,2303,,
+subsection,26.2,Comparison with the common conditional law,297,5130,,
+section,27,27. Free endpoints and corrected cutoff products,302,4205,9039,1
+subsection,27.1,Corrections for all reflected copies,307,2719,,
+subsubsection,27.1.1,The terminal numerator and denominator,310,2114,,
+section,28,28. Local fields detected by separated correlations,312,105,3977,1
+subsection,28.1,The free equation ideal and reflected detectors,312,3872,,
+section,29,29. Finite-cutoff field coordinates and derivative bounds,317,331,7993,3
+subsection,29.1,A finite square system at each blocking offset,317,2198,,
+subsection,29.2,Derivative bounds and their quantifiers,320,4610,,
+subsection,29.3,Convergence at every separated configuration,325,853,,
+section,30,30. The local field quotient and differential system,326,3240,3240,0
+section,31,31. The conserved stress tensor,329,1320,1320,0
+section,32,32. Local stress fluxes,331,6,3135,1
+subsection,32.1,Local translation and centered angular fluxes,331,3128,,
+section,33,33. Bounded approximation on a fixed grid,335,3794,3794,0
+section,34,34. Holomorphic dependence on the coarse coupling,339,5643,5643,0
+part,III,Part III. From correlation functions to a relativistic QFT,346,12,50134,27
+section,35,35. Overview of Part III,346,1702,1702,0
+section,36,36. Local stress identities and the rotation theorem,348,160,4707,3
+subsection,36.1,The local framework,348,855,,
+subsection,36.2,Spectral measures associated with a coordinate axis,349,1826,,
+subsection,36.3,A positive response obtained by polynomial subtraction,351,1864,,
+section,37,37. Comparison between coordinate axes,353,3997,3997,0
+section,38,38. The gain from stress conservation,358,90,3343,1
+subsection,38.1,The polynomial remainder in conservation,358,3253,,
+section,39,39. Ward identities on a coordinate line,362,2366,2881,1
+subsection,39.1,Local Ward sums and their positional jets,364,514,,
+section,40,40. Finite detection in the free Wick system,365,110,5833,4
+subsection,40.1,"Linear jets, polarizations, and reflected detection",365,1869,,
+subsection,40.2,One fixed family of detecting fields,367,1106,,
+subsection,40.3,The normalization of free stress fluxes,368,694,,
+subsection,40.4,The free Ward-map kernels,369,2053,,
+section,41,41. From collinear identities to Euclidean covariance,371,91,3697,4
+subsection,41.1,Identifying the local flux maps,371,934,,
+subsection,41.2,A spectral cone for single insertions,372,808,,
+subsection,41.3,Analyticity of one insertion and propagation,373,653,,
+subsection,41.4,The rotation action and the tensorial stress,374,1210,,
+section,42,42. From reflection cells to bounded slab operators,375,389,3539,2
+subsection,42.1,The ground space and transverse translations,376,2206,,
+subsection,42.2,Compression to the ground space,378,943,,
+section,43,43. Reflection invariance of the ground algebra,379,569,569,0
+section,44,44. Selection of a vacuum phase,380,94,1949,2
+subsection,44.1,Characters and inherited field identities,380,751,,
+subsection,44.2,Preservation of local field classes,381,1104,,
+section,45,45. The relativistic boundary,382,325,2752,3
+subsection,45.1,Ordered complex times,383,536,,
+subsection,45.2,A joint tempered boundary,383,974,,
+subsection,45.3,Lorentz covariance and the full tube,384,917,,
+section,46,46. Locality and field realization,385,76,11092,7
+subsection,46.1,Spacelike exchange,386,809,,
+subsection,46.2,Positive word vectors,386,555,,
+subsection,46.3,The common field domain,387,993,,
+subsection,46.4,Vacuum uniqueness for every character,388,2463,,
+subsection,46.5,Boundary before phase selection and separated regularity,391,750,,
+subsection,46.6,Clustering on the Osterwalder–Schrader domains,392,2948,,
+subsection,46.7,The local action of the real-time stress tensor,395,2496,,
+section,47,47. Proof of the reconstruction criterion,398,824,824,0
+section,48,48. Assembly on one Wilson construction,399,3229,3229,0
+part,IV,Part IV. The operator product expansion,404,7,223674,37
+section,49,49. Overview of Part IV,404,2085,2085,0
+section,50,50. Common OPE coefficients across character phases,406,2106,2106,0
+section,51,51. Gaussian covariance estimates for the OPE comparison,409,1629,6705,2
+subsection,51.1,Soft covariance across arbitrarily many block steps,410,1401,,
+subsection,51.2,Quadratic channel with identity output,412,3673,,
+section,52,52. The Gaussian report at arbitrary fixed horizons,416,87,18041,6
+subsection,52.1,The Gaussian comparison,416,3118,,
+subsection,52.2,One-step Gaussian facts,419,3199,,
+subsection,52.3,Polynomial kernel estimates for the one-mark reporting graph,422,4112,,
+subsection,52.4,Capture and soft-decay estimate for the cover calculation,427,2863,,
+subsection,52.5,Collapse back at the top,430,3812,,
+subsection,52.6,Relation to the interacting OPE question,433,847,,
+section,53,53. First-order continuum normalization,434,2165,10833,3
+subsection,53.1,Harmonic tests and estimates,436,3170,,
+subsection,53.2,Subtractions and gauge-induced local ambiguity,440,4146,,
+subsection,53.3,Observing only a finite mixing matrix,444,1352,,
+section,54,54. A separated first-order interaction detector,446,3940,3940,0
+section,55,55. Nondegenerate position-normalization conditions in the free limit,450,5267,5267,0
+section,56,56. Unconditioning the scalar formal reports with an infrared regulator,455,168,11538,2
+subsection,56.1,Geometry and formal rules,455,6378,,
+subsection,56.2,Propagation of tested sources,462,4991,,
+section,57,57. Stable formal single-mark estimates,468,4779,4779,0
+section,58,58. Comparison of formal field spaces on one regulator,473,2228,7026,2
+subsection,58.1,Equation and address null directions,475,2556,,
+subsection,58.2,Bounded physical conversion and removal by position conditions,478,2242,,
+section,59,59. Bulk perturbative supplies and fixed-order UV tail control,480,93,8532,4
+subsection,59.1,Requirements,480,895,,
+subsection,59.2,Quantitative dependence of the flat data on the fine end,481,1301,,
+subsection,59.3,Vacuum coeﬀicient recursion.,483,3186,,
+subsection,59.4,From finite tops to the bulk UV report,486,3056,,
+section,60,60. A position scheme and continuity in the measuring scale in perturbation theory,489,133,5629,2
+subsection,60.1,Calibration of the coupling,489,2635,,
+subsection,60.2,A common position prediction for correlations,492,2861,,
+section,61,61. Extraction using far Euclidean probes,495,72,10072,4
+subsection,61.1,Mass-independent adjustment,495,724,,
+subsection,61.2,A far estimate on the bulk diagrams,496,3017,,
+subsection,61.3,Perturbative Wilson coeﬀicients in the position scheme,499,3990,,
+subsection,61.4,Comparing the moving-schedule perturbative reports,503,2268,,
+section,62,62. Canonical projections after re-expression of marked densities,506,3680,3680,0
+section,63,63. Re-expressing marked densities for the local comparison,510,668,17259,4
+subsection,63.1,Masks and attachments,510,1317,,
+subsection,63.2,Analytic packets in the local comparison,512,3858,,
+subsection,63.3,Local Taylor re-expression,516,9400,,
+subsection,63.4,Iterating the unmarked reclosure,526,2015,,
+section,64,64. Propagation of the actual-to-formal comparison,528,110,12769,3
+subsection,64.1,The actual-vs-formal one-mark graphs,529,3428,,
+subsection,64.2,Multi-slot propagation to capture,532,5110,,
+subsection,64.3,Physical hierarchy comparison on replication cells,538,4121,,
+section,65,65. Ultraviolet asymptotics on fixed physical fields,542,279,8406,5
+subsection,65.1,The one-vertex anomalous-dimension test,543,1595,,
+subsection,65.2,Extraction of rotation action at short distances,544,3090,,
+subsection,65.3,Transport to a fixed physical basis,548,1570,,
+subsection,65.4,Wilson coeﬀicients on fixed physical fields,549,720,,
+subsection,65.5,Stress normalization from Ward identities,550,1152,,
+section,66,66. The leading trace coefficient,551,9417,9417,0
+section,67,67. Point kernels from tested asymptotic predictions,561,3762,3762,0
+section,68,68. The nonperturbative separated OPE from the Wilson construction,565,3906,3906,0
+section,69,69. Exact spatial comparison for the perturbative interface,570,9780,9780,0
+section,70,70. All-order comparison of exact and formal correlations,580,7449,7449,0
+section,71,71. The position-scheme comparison,588,10683,10683,0
+section,72,72. Local bounds for smoothed field insertions,600,5574,5574,0
+section,73,73. Finite nested operator products and their position-scheme comparison,606,10238,10238,0
+section,74,74. A two-field contact extension in the position comparison,617,5041,5041,0
+section,75,75. Offset realization and simultaneous signed replacement,622,4625,4625,0
+section,76,76. A field-local extension across multiple collision strata,627,6680,6680,0
+section,77,77. Polylogarithmic strengthening through multiple fusions,634,7836,7836,0
+part,V,Part V. Matching conventional perturbation theory,643,8,96865,16
+section,78,78. Overview of Part V,643,1872,1872,0
+section,79,79. Minimal subtraction in lattice spacing and the leading logarithms,645,7549,20486,1
+subsection,79.1,All-order trace and a spacing-counterterm identity,653,12937,,
+section,80,80. From the position scheme to dimensional minimal subtraction,667,475,475,0
+section,81,81. The master equation under Gaussian integration,667,587,3232,1
+subsection,81.1,BV convention and elementary flow formula,668,2645,,
+section,82,82. Dimensional prescription before the adiabatic limit,671,355,7502,2
+subsection,82.1,Gaussian packets in dimensionally continued tensor calculus,671,2606,,
+subsection,82.2,"Bare continuation, including the homotopy identity",674,4541,,
+section,83,83. Comparison of lattice and continuum kernels,679,210,5507,2
+subsection,83.1,Kernel bounds at finite scale,679,2310,,
+subsection,83.2,Matching of jets,681,2987,,
+section,84,84. Gauge identities and the implementation of counterterms,684,88,4436,2
+subsection,84.1,Local algebra checks,684,2207,,
+subsection,84.2,Implementing the lattice criticality and matching,687,2141,,
+section,85,85. Separated continuum correlations and infrared removal,689,823,7000,2
+subsection,85.1,A rooted version of shell integration,690,2855,,
+subsection,85.2,Commuting dimensional specialization with the infrared limit,693,3322,,
+section,86,86. Removal of the inversion-quotient regulator,696,1048,6409,2
+subsection,86.1,Singularity-rooted error estimate,697,3169,,
+subsection,86.2,Why the canonical implementation still computes physical readings,701,2192,,
+section,87,87. Finite scheme conversion and the physical operator product,703,101,7844,4
+subsection,87.1,Alignment on separated correlations,703,3373,,
+subsection,87.2,"The coupling convention, exact operators, and evanescents",707,2457,,
+subsection,87.3,The separated physical OPE and its uniqueness,709,786,,
+subsection,87.4,Matching the constructed theory,710,1127,,
+section,88,88. Transmission across longer close-scale intervals,712,6326,6326,0
+section,89,89. Perturbative comparison when separation is a power of the coupling,719,6940,6940,0
+section,90,90. Coupling comparisons on multiple-contact distributions,726,5607,5607,0
+section,91,91. Analytic short-distance comparisons on the relativistic side,732,3550,3550,0
+section,92,92. Leading boundary spectral predictions and an interaction test,736,4060,4060,0
+section,93,93. Excluding realization even by nonpolynomial local fields of the free system,740,4154,4154,0
+section,94,94. Completion of the construction,745,1451,1451,0
+part,VI,Part VI. Massive QCD,746,6,145116,43
+section,95,95. Overview of Part VI,746,3794,3794,0
+section,96,96. Massive QCD with six unequal quark masses,751,1168,1168,0
+section,97,97. Lattice conventions and the finite theory,752,84,5122,4
+subsection,97.1,Lattice geometry and gauge inputs,752,1157,,
+subsection,97.2,Wilson fermions and the finite functional,754,1613,,
+subsection,97.3,Discrete spin symmetries and reality,755,614,,
+subsection,97.4,Exact joint RG transfer,756,1653,,
+section,98,98. Fermion kernels and the running coupling,758,122,11438,3
+subsection,98.1,The comparison Dirac operator,758,6542,,
+subsection,98.2,Curvature corrections,765,2951,,
+subsection,98.3,The accumulated fermion contribution,768,1823,,
+section,99,99. Density transfer with fermion insertions,770,157,12144,5
+subsection,99.1,"Parameters, supports, and coeﬀicient norms",770,1711,,
+subsection,99.2,The density form and the one-step estimate,772,1282,,
+subsection,99.3,Fermion integration and localization,774,2347,,
+subsection,99.4,Integration on the gauge sectors,776,1787,,
+subsection,99.5,Absolute estimates for the integrated components,778,4860,,
+section,100,100. Local terms generated by the fermion integral,784,4233,4233,0
+section,101,101. Local Taylor coordinates under the renormalization group,788,4949,4949,0
+section,102,102. Choosing the common-mass reference trajectory,794,5125,5125,0
+section,103,103. Separating the bare mass parameters,799,113,8917,6
+subsection,103.1,Analytic perturbations of the reference trajectory,800,1992,,
+subsection,103.2,Choosing the mass direction and size,802,964,,
+subsection,103.3,The coupling in the perturbed representation,803,1016,,
+subsection,103.4,One parameter for all finite-volume pressure bounds,804,3525,,
+subsection,103.5,Reflection positivity and cell estimates,807,714,,
+subsection,103.6,What can be taken along a common subsequence,808,593,,
+section,104,104. Local fields and transmission of observable products,809,8309,10562,1
+subsection,104.1,Normalization at the reference scale,818,2253,,
+section,105,105. Separated correlations and exact field relations,820,89,5119,3
+subsection,105.1,Uniform bounds at separated positions,821,1711,,
+subsection,105.2,The common spacetime limit,823,1396,,
+subsection,105.3,Exact lattice identities and the upper rank,824,1923,,
+section,106,106. Comparison with free Wick correlations at short distances,826,919,14727,5
+subsection,106.1,Free conditional kernels,827,1851,,
+subsection,106.2,Polynomial insertions and their propagation,829,4794,,
+subsection,106.3,Reflection-cell estimates,834,2684,,
+subsection,106.4,Comparison fields normalized at the reference scale,837,2593,,
+subsection,106.5,General positions and continuum distributions,840,1885,,
+section,107,107. Physical field spaces and their derivatives,842,3702,5927,1
+subsection,107.1,Inclusions and derivatives,846,2225,,
+section,108,108. PCAC determination of the selected unequal masses,848,145,13437,7
+subsection,108.1,The exact finite-cutoff axial Ward identity,849,1290,,
+subsection,108.2,Mass measurements in the calibrated hierarchy,850,362,,
+subsection,108.3,An estimate for equation insertions,851,1629,,
+subsection,108.4,Off-diagonal axial and vector variations,852,2377,,
+subsection,108.5,The total equation and its reference-scale moment,855,4120,,
+subsection,108.6,The physical PCAC identities,859,2820,,
+subsection,108.7,Comparison with ordinary Wilson fields,862,694,,
+section,109,109. Momentum balance with reduced flavor symmetry,863,114,16123,8
+subsection,109.1,Tensor and vector families,863,1002,,
+subsection,109.2,Vector channels and divergence counts,864,1019,,
+subsection,109.3,Functionals testing equality of total densities,865,1332,,
+subsection,109.4,Introduction and observation of the variation insertions,867,1982,,
+subsection,109.5,Finite density variations,869,6353,,
+subsection,109.6,Mixing rank and the physical stress line,876,2495,,
+subsection,109.7,Physical rank and its interpretation,879,983,,
+subsection,109.8,Limiting direction of the stress line,880,842,,
+section,110,110. Charge maps at a puncture,881,6296,6296,0
+section,111,111. No outer torque and exact rotations,888,7149,7149,0
+section,112,112. Selecting a vacuum without losing local fields,895,5050,5050,0
+section,113,113. Relativistic reconstruction with fermionic fields,901,2097,2097,0
+section,114,114. Assembly of the massive QCD theory,903,1727,1727,0
+part,VII,Part VII. Chiral matter for the SU(5) gauge group,906,14,219188,57
+section,115,115. Overview of Part VII,906,1940,1940,0
+section,116,116. Formulation with a mixed ultraviolet lattice,908,4244,4244,0
+section,117,"117. Fermion representations, pairing, and anomaly tests",913,2148,2148,0
+section,118,118. Ultraviolet regulator and local kernel estimates,915,1444,3068,1
+subsection,118.1,Local kernel expansions,916,1623,,
+section,119,119. Locally sampled pairing fields and determinant-line orientation,918,2849,6504,2
+subsection,119.1,An oriented section on admissible gauge fields,921,1831,,
+subsection,119.2,Phase and modulus weights local on faces,923,1824,,
+section,120,"120. Layer regulator, reflection positivity, and Fock representation",925,12,7660,3
+subsection,120.1,Integral with finitely many layers and reflection positivity,925,2572,,
+subsection,120.2,Fock representation at fixed layer length,928,3961,,
+subsection,120.3,Nonvanishing of the partition function at finite cutoff,932,1113,,
+section,121,121. The quadratic gauge system under repeated blocking,934,1185,6110,2
+subsection,121.1,The quadratic coeﬀicient on links,935,1604,,
+subsection,121.2,Interpolation of potentials and energy,937,3320,,
+section,122,122. A predictor for arbitrary links and the stationary gauge expansion,941,229,6213,2
+subsection,122.1,"Tree gauge, frames, and the normalized noise law",941,3445,,
+subsection,122.2,Taylor expansion of the stationary value,945,2538,,
+section,123,123. Transferring the wedge and its excitations,948,435,7852,3
+subsection,123.1,Reference projections after repeated blocking,948,3550,,
+subsection,123.2,The phase of the transition coeﬀicient,952,2131,,
+subsection,123.3,The coeﬀicient rule for one step,954,1734,,
+section,124,124. Reference fields for the unrestricted RG step,956,219,5658,3
+subsection,124.1,Constructing capped reference fields,957,1835,,
+subsection,124.2,Comparing occupied states for two references,959,2127,,
+subsection,124.3,The exact identity for the unrestricted step,961,1476,,
+section,125,125. An unnormalized bound for one RG step,963,532,28833,9
+subsection,125.1,Domains and local norms,964,2555,,
+subsection,125.2,Local energy bounds on a sector,966,3794,,
+subsection,125.3,The quadratic form away from exceptional regions,971,1679,,
+subsection,125.4,Finite change of variables,973,2677,,
+subsection,125.5,Agreement of the aﬀine center and the stationary field,976,1157,,
+subsection,125.6,Gaussian bounds for short factors,977,2021,,
+subsection,125.7,Connected expansion of the supported integral,979,6382,,
+subsection,125.8,Bounds for the connected components,987,6302,,
+subsection,125.9,A regular exponent and a forced gas,994,1730,,
+section,126,126. Taylor coefficients without indicators,996,190,4610,2
+subsection,126.1,Cochain lifts and the kernel of the potential test,996,1103,,
+subsection,126.2,"Stationary gauge field, Haar Hessian, and Slater graph",997,3316,,
+section,127,127. Inheritance of the regular remainder,1001,6284,6284,0
+section,128,128. Recovery of deterministic terms from the integrals,1008,7764,7764,0
+section,129,129. Cumulative kinetic shifts,1016,7658,7658,0
+section,130,130. Closing the RG iteration,1024,3686,8540,2
+subsection,130.1,Starting the RG iteration,1028,2564,,
+subsection,130.2,Choosing the bare coupling,1031,2289,,
+section,131,131. Bounds for the partition function at the stopping scale,1034,7439,7439,0
+section,132,132. Markers and finite local coordinates,1041,393,8158,2
+subsection,132.1,Coordinates at a marker,1042,2734,,
+subsection,132.2,Transferring the column,1045,5031,,
+section,133,133. Exact marked systems on the trajectory,1051,1489,3563,1
+subsection,133.1,Simultaneous initialization by physical operators,1052,2073,,
+section,134,134. Normalizing fields and bounding separated correlations,1055,55,3855,3
+subsection,134.1,Matching an inserted field at the reference scale,1055,1661,,
+subsection,134.2,Reflection positivity and separated correlation bounds,1057,1716,,
+subsection,134.3,Extracting the separated continuum hierarchy,1059,423,,
+section,135,135. Field coordinates for the short-distance comparison,1059,1173,6780,2
+subsection,135.1,The reference free Wick rules,1060,2329,,
+subsection,135.2,Calibration and smaller good-field thresholds,1063,3277,,
+section,136,136. Weak polynomial bounds on the actual regulator,1067,52,7101,3
+subsection,136.1,Terminal bounds with smaller good-field thresholds,1067,1687,,
+subsection,136.2,Connected calculation inside a comparison tile,1068,2535,,
+subsection,136.3,Long comparison on a tile,1071,2825,,
+section,137,137. Short-distance correlations and independent local fields,1074,69,2899,2
+subsection,137.1,Control of Euclidean time dependence,1074,914,,
+subsection,137.2,The short-distance comparison,1075,1915,,
+section,138,138. Exact equations and the number of local fields,1078,5156,6107,1
+subsection,138.1,Position derivatives,1083,950,,
+section,139,139. Tensor and vector fields for the stress-exchange test,1084,124,2598,2
+subsection,139.1,The symmetry and normalization conventions,1085,638,,
+subsection,139.2,The free field count,1085,1836,,
+section,140,140. First-order control of tensor and vector fields,1087,243,7306,2
+subsection,140.1,The interval and the retained interactions,1088,4827,,
+subsection,140.2,Comparing representations of the same density,1093,2236,,
+section,141,141. Exact equations at an intermediate RG scale,1096,214,7911,1
+subsection,141.1,Exact operations on the current density,1096,7697,,
+section,142,142. Comparing equation operations with physical fields,1105,3439,3439,0
+section,143,143. The divergence matrix,1108,107,5344,2
+subsection,143.1,Protection under transfer,1109,2443,,
+subsection,143.2,The physical divergence rank,1111,2793,,
+section,144,144. Fusion estimates and local stress-tensor actions,1114,587,6127,1
+subsection,144.1,Fusion of two nearby insertions,1115,5540,,
+section,145,145. Stress normalization and angular algebra,1121,403,5714,2
+subsection,145.1,Weak-field comparison of the local actions,1122,2340,,
+subsection,145.2,One-point identities and positive Gram forms,1124,2971,,
+section,146,146. Continuous Euclidean symmetry from the stress tensor,1128,276,6003,3
+subsection,146.1,Periodic spectral estimates,1128,3223,,
+subsection,146.2,The finite-period torque estimate,1132,1407,,
+subsection,146.3,Propagation from collinear configurations,1133,1096,,
+section,147,147. Vacuum selection and retention of local fields,1134,5046,7411,1
+subsection,147.1,Stress exchange at a physical length,1140,2365,,
+section,148,148. Relativistic local observables,1142,1680,1680,0
+section,149,149. Common parameters,1144,3931,3931,0
+section,,References,1148,703,703,0
