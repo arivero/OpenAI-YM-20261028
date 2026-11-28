@@ -5,7 +5,7 @@ This receipt concerns three local builds of the pinned solution modules. A pass 
 | Project | Source revision | Endpoint | Fresh local result |
 |---|---|---|---|
 | Pure Yang–Mills | c1bb5a5566b2 | YangMills.jointExistence | Local solution compiled and endpoint axioms checked (Classical.choice, Quot.sound, propext) |
-| Massive QCD | 53f81cafe5cb | YM.Massive.interacting_six | Pending |
+| Massive QCD | 53f81cafe5cb | YM.Massive.interacting_six | Local solution compiled and endpoint axioms checked (Classical.choice, Quot.sound, propext) |
 | Chiral SU(5) | 986dd35e0c0c | ChiralSU5.exists_interacting_three_generation_theory_with_exact_running | Pending |
 
 The source toolchain is Lean 4.32.0. The projects share Mathlib revision 81a5d257c8e410db227a6665ed08f64fea08e997. Each proof uses its own build directory. Exact source-identical transitive cache entries may be reused. A pending or interrupted compilation carries no mathematical verdict.
