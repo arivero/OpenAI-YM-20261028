@@ -39,3 +39,9 @@ Final scalar-jet and window follow-up: PASS in a fresh targeted strict check
 of 15 local modules and 99 allowlisted axiom reports. The audited endpoints
 include full_source_probe, smeared_tilt, ratio_at_or_above_two, ratio_below_two
 and quartic_intersection.
+
+Closing fermion-block check: PASS in a fresh targeted strict package run of
+12 local modules and 87 allowlisted axiom reports, including physical upper
+and lower support, normal_source_transfer, signedContractionPrice,
+signedContractionValue and dressedContractionBound. Unfinished HighFermionFree
+and JointShell scratch modules are not included.
