@@ -48,6 +48,7 @@ Each note answers one question raised after the main review. They are commentary
 | [Tenfold splittings and the QCD scale](reports/tenfold-splitting-and-qcd-scale.md) | Can two fully reconstructed six-flavor theories have tenfold different mass splittings at one reference coupling, and where can their masses sit relative to a QCD scale? |
 | [Heavy-quark decoupling](reports/heavy-quark-decoupling.md) · [PDF](reports/heavy-quark-decoupling.pdf) | Which heavy-mass and cutoff limits recover pure gauge correlations for every SU(N)? |
 | [Chiral SU(5) generation and mass matrices](reports/chiral-mass-and-generations.md) · [PDF](reports/chiral-mass-and-generations.pdf) | Which generation counts and mixing patterns have an interacting construction? What changes with a propagating Higgs? |
+| [A propagating Higgs in chiral SU(5)](reports/chiral-yukawa-continuum.md) · [PDF](reports/chiral-yukawa-continuum.pdf) | How far do the arbitrary-generation Weyl phase, signed Yukawa integral and scalar blocking estimates extend cutoff removal? |
 
 ## Findings in brief
 

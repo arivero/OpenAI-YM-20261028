@@ -1,0 +1,24 @@
+Lean 4.32.0, x86_64-linux-gnu; warningAsError=true, one thread.
+
+Chiral-extensions profile: PASS, 30 local modules and 127 axiom reports.
+The complete local import graph was rebuilt in a fresh temporary directory.
+Roots: GenerationLift, GenerationPhase, GenerationBlocks, GenerationTransport,
+DynamicalSymmetry, YukawaPolynomial, RGScalar, RGScreening, MirrorPositive,
+MirrorMulti, and PhysicalGrowth. In particular, the corrected upper-creation /
+lower-removal normalSource_cov and source_background_growth passed.
+
+The November chiral source checkout HEAD was
+986dd35e0c0c930b90b0cd5886fb066ff7126be0. Prebuilt upstream chiral and Mathlib
+olean paths were supplied explicitly; those caches were not rebuilt or
+independently kernel-replayed. Every reported axiom was in {propext,
+Classical.choice, Quot.sound}; no sorryAx was accepted.
+
+Additional isolated strict checks after the first batch:
+GenerationGlobal: PASS, 5 modules and 50 axiom reports, including the replaced
+GenerationTransport and log_fillN. PressureBounds: PASS, 19 modules and 64
+axiom reports, including Pressure.ae_common, root_bound and evaluation_lower.
+RealizedCuts: PASS, 20 modules and 64 axiom reports, including realized_matrices.
+GenerationBaseline: PASS, 7 modules and 55 axiom reports, including
+GenerationReference and baseline_nonzero. PressureSelection: PASS, 20 modules
+and 66 axiom reports, including physical_relative_pressure. These later
+isolated checks used fresh temporary outputs and the same pinned import cache.
