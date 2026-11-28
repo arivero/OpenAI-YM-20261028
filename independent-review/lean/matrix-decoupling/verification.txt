@@ -7,7 +7,8 @@ VariationSUN.lean was copied unchanged as HeavyQuark.SpecialUnitary.
 Chiral profile: PASS, 13 modules and 59 axiom reports, including Branching,
 UVBounds, and Mirrors. EpsilonTrace and its dependencies passed separately
 (5 modules, 22 reports); TwoFamily and its dependency passed separately
-(2 modules, 10 reports). Source HEAD 986dd35e0c0c930b90b0cd5886fb066ff7126be0.
+(2 modules, 10 reports); YukawaTrace and its dependencies passed separately
+(6 modules, 26 reports). Source HEAD 986dd35e0c0c930b90b0cd5886fb066ff7126be0.
 
 QCD profile: PASS, 11 modules and 41 axiom reports, including the completed
 MatrixModel.Extension endpoint. FreeSinglet passed separately (1 module,
