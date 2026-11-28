@@ -44,6 +44,7 @@ Each note answers one question raised after the main review. They are commentary
 | [reports/original.md](reports/original.md) | Originality audit across both 2026 manuscripts and the Lean releases |
 | [reports/applications.md](reports/applications.md) | Applications to lattice and analytical calculations of nucleon masses and deuteron binding |
 | [Pions, cutoff removal and the mass gap](reports/pions-cutoff-and-mass-gap.md) | When can a description in terms of hadrons establish a gap in the underlying theory? |
+| [Quark-mass splittings](reports/quark-mass-splittings.md) | Which minimum and maximum splittings do the October and November proofs control, and which steps extend to three sea flavors? |
 
 ## Findings in brief
 
