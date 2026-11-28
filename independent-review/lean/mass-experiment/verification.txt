@@ -1,0 +1,48 @@
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+Checking Tenfold.Interface
+Checking Tenfold.Bands
+Checking Tenfold.Head
+'Tenfold.headScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.kernelMassShape_log_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.kernelMassShape_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.kernelMassShape_dominates_proxy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tenfold.Ranges
+Checking Tenfold.Scales
+Checking Tenfold.Tuning
+Checking Tenfold.Run
+Checking Tenfold.Full
+'Tenfold.TheoryAtFor.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.theoryAt_iff_exists_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.ready_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tenfold.Main
+'Tenfold.nominal_tenfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.measured_tenfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.unbounded_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tenfold.Running
+'Tenfold.path_running_any_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tenfold.Thresholds
+'Tenfold.Thresholds.allowed_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.Thresholds.common_scale_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.Thresholds.every_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.Thresholds.guarded_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tenfold.MassScale
+'Tenfold.common_mass_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.centered_mass_ratio_lt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.calibrated_mean_proxy_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.small_in_reference_heavy_to_proxy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tenfold.every_light_count_in_leading_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS — 12 modules, 21 theorem axiom reports.
+replaying Tenfold.Interface
+replaying Tenfold.Bands
+replaying Tenfold.Head
+replaying Tenfold.Ranges
+replaying Tenfold.Scales
+replaying Tenfold.Tuning
+replaying Tenfold.Run
+replaying Tenfold.Full
+replaying Tenfold.Main
+replaying Tenfold.Running
+replaying Tenfold.Thresholds
+replaying Tenfold.MassScale
+PASS — kernel replay from imports for every extension module.

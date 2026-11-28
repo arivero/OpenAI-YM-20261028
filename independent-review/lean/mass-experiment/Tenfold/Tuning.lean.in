@@ -1,0 +1,60 @@
+import YM.Mistral.Aster
+import Tenfold.Ranges
+import Tenfold.Scales
+-- upstream YM/Mistral/Orchid.lean 11 103 0
+
+set_option maxHeartbeats 0 in
+lemma tenfold_roam (hv:0<νP) (pX:ℝ)(hPS:(Tribute.pilotX Θ Uv 8).n≤ stDepth)(hPT:(Tribute.pilotX Θ Uv 8).k≤ powerDepth)(hPSx:(Tribute.pilotX Θ Uv 10).n ≤ stDepth)(hPTx:(Tribute.pilotX Θ Uv 10).k ≤ powerDepth)(hpX:0 ≤ pX)(hA0:∀ i j, ‖Lat.g5 i j‖≤pX)(hA1:∀ i j, ‖(1:Spike) i j‖≤pX) (factor : ℝ) (hfactor : 1 ≤ factor) : _root_.Tenfold.CommonFamily factor νP := by
+-- upstream YM/Mistral/Orchid.lean 106 118 0
+       obtain ⟨σ₀,initialKey⟩ := Melt.keys G (D.track e (fun _ _=>0)) E
+       let price (strength β : ℝ) :=
+         margPc G E D strength (Spire.Client.fallback (D.fixed 0).L β)
+       let center (β : ℝ) := cashPc G D (Spire.Client.fallback (D.fixed 0).L β)
+       let amplitude : ℝ := (G (D.fixed 0).node).κ / (8*((D.fixed 0).L.val:ℝ))
+       have uniform (σ : ℝ) (hX1 : key G (D.track e (fun _ _=>0)) E σ) :
+           ∀ᶠ β : ℝ in atTop, 0 < price σ β ∧ 128*price σ β ≤ center β ∧
+             _root_.Tenfold.Ready β νP (_root_.Tenfold.Centered (center β) (price σ β)) := by
+         have hV' := (seasonK G E D e (fun _ _=>0) σ).1 hX1
+-- upstream YM/Mistral/Orchid.lean 120 132 2
+         have hclock : clockQ G Yv β 0 = Spire.Client.fallback (D.fixed 0).L β := by
+           unfold clockQ
+           rw [Track.atBirth, tempoL G D]
+         have hprice : price σ β = Gm := (atPc G E D e p hclock).1
+         have hcenter : center β = StartM G Yv β := (atPc (σ:=σ) G E D e p hclock).2
+         have hkey : key G Yv E σ := (seasonK G E D e p σ).2 hV'
+         have hlim := tenfold_limit G Yv Xv E Λ νP hP.mentor.1.worth hkey Y M hP.ramp.ship
+         have hmean := tenfold_mean_limit G Yv Xv E Λ νP hP.mentor.1.worth hkey Y M hP.ramp.ship
+         have hbound : ∀ S : Massive.Signals, S.Read Cp → S.Masses →
+             _root_.Tenfold.Centered (StartM G Yv β) Gm S :=
+           _root_.Tenfold.centered_of_reference hP.ramp.ship.mass_p hlim hmean
+         have hband : 128*Gm ≤ StartM G Yv β := by
+           change 128*(SeasonR G Yv E σ β / 16) ≤ _
+           linarith only [keyWorth G Yv Xv E hP.mentor.1.worth.views hkey]
+         rw [hprice,hcenter]
+         refine ⟨hP.ramp.ship.mass_p.margin,hband, Cp,Cx,hbound, hl,hP.ramp.ship.β_path,
+           hP.gear.1,hP.gear.2,HH,hΓ,?_⟩
+         intro f' hf'
+         obtain ⟨g',hg',Q,PO,hHQ,hPO⟩ := successF hP.ramp.ship.β_path hP.gear.1 hf'
+           (fun d => Classical.choice (HH d)) hP.gear.2.point.surge
+         refine ⟨g',Q,PO,hg',hHQ,hPO,?_⟩
+         let Fφ := f' ∘ g'
+         have Hφ : Tendsto Fφ atTop atTop := hf'.comp hg'.tendsto_atTop
+-- upstream YM/Mistral/Orchid.lean 134 162 2
+
+
+       have keyAt := (seasonK G E D e (fun _ _=>0) σ₀).1 initialKey
+       have keySmall := tenfold_key_down (E.eps_pos _).le (E.D_pos _).le hfactor keyAt
+       have small := (seasonK G E D e (fun _ _=>0) (σ₀/factor)).2 keySmall
+       have hA : 0 < amplitude :=
+         _root_.Tenfold.headAmplitude_pos (D.fixed 0).flight.patch (G (D.fixed 0).node).pos
+       refine ⟨amplitude,θ,hA,?_⟩
+       filter_upwards [uniform σ₀ initialKey, uniform (σ₀/factor) small] with β hw hn
+       have centerEq : center β = amplitude * _root_.Tenfold.kernelMassShape θ β :=
+         _root_.Tenfold.headScale (D.fixed 0).flight.patch (G (D.fixed 0).node).κ θ β
+       have scaleEq : price (σ₀/factor) β = price σ₀ β / factor^2 := by
+         dsimp only [price, margPc, Glint.Value, Glint.money, Quant.crest]
+         simp only [div_eq_mul_inv]
+         ring
+       rw [← centerEq]
+       exact ⟨price σ₀ β, hw.1, hw.2.1, scaleEq ▸ hn.2.2, hw.2.2⟩
+-- upstream YM/Mistral/Orchid.lean 164 169 0

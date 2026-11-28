@@ -1,0 +1,124 @@
+import YM.VStages.FullRun
+import Tenfold.Bands
+-- upstream YM/VStages/FullRun.lean 20 79 0
+
+/-! Auxiliary bounds on the actual six-flavor Wilson histories. -/
+variable (ν:ℝ)
+variable (stX:Supply P₀ A X E ν O Ht Pt) (ht:key P₀ A E σ)
+variable (EM:Epitome P₀ A X B E fork ν Ht LL Pt Δ O a σ T k)
+
+theorem tenfold_key_down {J₁ : Patch} {fuel defect cap σ₁ factor : ℝ}
+    (hf : 0 ≤ fuel) (hd : 0 ≤ defect) (hfactor : 1 ≤ factor)
+    (h : KeyL J₁ fuel defect cap σ₁) :
+    KeyL J₁ fuel defect cap (σ₁ / factor) := by
+  have hpos : 0 < factor := lt_of_lt_of_le zero_lt_one hfactor
+  have hs : σ₁ / factor ≤ σ₁ := (div_le_iff₀ hpos).2 (by
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hfactor h.room.le)
+  have hsq : (σ₁ / factor)^2 ≤ σ₁^2 :=
+    pow_le_pow_left₀ (div_nonneg h.room.le hpos.le) hs 2
+  refine ⟨?_, (mul_le_mul_of_nonneg_right hs hd).trans h.paid,
+    div_pos h.room hpos, hs.trans h.kept⟩
+  calc
+    64 * fuel * (σ₁ / factor)^2 * (J₁.L.val:ℝ) ≤
+        64 * fuel * σ₁^2 * (J₁.L.val:ℝ) := by gcongr
+    _ ≤ cap := h.bounded
+
+private theorem tenfold_ray (i : Flavor 6) : fork.tip i = 2*(i.val:ℝ)-5 := by
+  fin_cases i <;> norm_num [Reference.fork, Reference.rayU]
+
+private theorem tenfold_finite_band {b : Flavor 6 → ℝ} {p q θ₁ : ℝ}
+    (hq : 0 < q) (hθ : θ₁ ∈ Set.Icc (1/8:ℝ) (1/2))
+    (herr : ∀ i : Flavor 6, |b i-p-θ₁*fork.tip i*q| ≤ q/64)
+    (i j : Flavor 6) (hij : i<j) :
+    (q/5)*((j.val:ℝ)-(i.val:ℝ)) ≤ b j - b i ∧
+      b j-b i ≤ (11*q/10)*((j.val:ℝ)-(i.val:ℝ)) := by
+  have hn : i.val+1 ≤ j.val := hij
+  have hn' : (i.val:ℝ)+1 ≤ (j.val:ℝ) := by exact_mod_cast hn
+  have hd : 1 ≤ (j.val:ℝ)-(i.val:ℝ) := by linarith only [hn']
+  have hqd : 0 ≤ q*((j.val:ℝ)-(i.val:ℝ)) := mul_nonneg hq.le (by linarith only [hd])
+  have hl := mul_le_mul_of_nonneg_right hθ.1 hqd
+  have hh := mul_le_mul_of_nonneg_right hθ.2 hqd
+  have hq' := mul_le_mul_of_nonneg_left hd hq.le
+  have hi := abs_le.mp (herr i)
+  have hj := abs_le.mp (herr j)
+  rw [tenfold_ray] at hi hj
+  constructor
+  · nlinarith only [hi.2, hj.1, hl, hq', hqd]
+  · nlinarith only [hi.1, hj.2, hh, hq', hqd]
+
+include stX ht
+lemma tenfold_at (hn:0<n)(ha:a ≤ SeasonR P₀ A E σ x / 256)
+    (i j : Flavor 6) (hij : i<j) :
+    let q := SeasonR P₀ A E σ x
+    let u := EM.State P₀ A X B T E fork ν Ht LL
+    (q/5)*((j.val:ℝ)-(i.val:ℝ)) ≤ u j-u i ∧
+      u j-u i ≤ (11*q/10)*((j.val:ℝ)-(i.val:ℝ)) := by
+  obtain ⟨w,hw,H⟩ := (Melt.scene P₀ A X B T E fork ν Ht LL ht EM stX hn
+    (by decide : Even 6)).1
+  let q := SeasonR P₀ A E σ x
+  have hq : 0<q := Glint.money_pos (token P₀ A X E stX.views ht).1
+  refine tenfold_finite_band (b:=EM.State P₀ A X B T E fork ν Ht LL)
+    (p:=StartM P₀ A x) hq hw ?_ i j hij
+  intro b
+  exact (H b).trans (by nlinarith only [show a ≤ q/256 from ha,
+    mul_le_mul_of_nonneg_right ht.paid hq.le, hq] : _ ≤ q/64)
+
+lemma tenfold_limit (Y:SeriesR P₀ A X E LL ν Pt Ht O Δ σ) (u:Flavor 6→ℝ)
+    (hY: Ship P₀ A X E LL ν Δ u Y) (i j : Flavor 6) (hij : i<j) :
+    let q := SeasonR P₀ A E σ x
+    (q/5)*((j.val:ℝ)-(i.val:ℝ)) ≤ u j-u i ∧
+      u j-u i ≤ (11*q/10)*((j.val:ℝ)-(i.val:ℝ)) := by
+  have hlim := (tendsto_pi_nhds.1 hY.shape j).sub (tendsto_pi_nhds.1 hY.shape i)
+  have hb (k : ℕ) := tenfold_at P₀ A X (accord (Y.mesh k)) (Y.listed k) E LL ν
+    stX ht (Y.snap k) (hY.mark k) (hY.rich k).2 i j hij
+  exact ⟨ge_of_tendsto' hlim (fun k => (hb k).1),
+    le_of_tendsto' hlim (fun k => (hb k).2)⟩
+
+omit stX ht in
+private theorem six_mean_center {u : Flavor 6 → ℝ} {p q θ₁ : ℝ}
+    (herr : ∀ i : Flavor 6, |u i-p-θ₁*fork.tip i*q| ≤ q/64) :
+    |_root_.Tenfold.mean6 u - p| ≤ q/64 := by
+  have h (i : Fin 6) := abs_le.mp (herr i)
+  have h0 := h 0
+  have h1 := h 1
+  have h2 := h 2
+  have h3 := h 3
+  have h4 := h 4
+  have h5 := h 5
+  simp only [tenfold_ray] at h0 h1 h2 h3 h4 h5
+  norm_num at h0 h1 h2 h3 h4 h5
+  unfold _root_.Tenfold.mean6
+  apply abs_le.mpr
+  constructor <;> linarith only [h0.1,h1.1,h2.1,h3.1,h4.1,h5.1,
+    h0.2,h1.2,h2.2,h3.2,h4.2,h5.2]
+
+lemma tenfold_mean_at (hn:0<n)(ha:a ≤ SeasonR P₀ A E σ x / 256) :
+    |_root_.Tenfold.mean6 (EM.State P₀ A X B T E fork ν Ht LL) -
+      StartM P₀ A x| ≤ SeasonR P₀ A E σ x / 64 := by
+  obtain ⟨w, _, H⟩ := (Melt.scene P₀ A X B T E fork ν Ht LL ht EM stX hn
+    (by decide : Even 6)).1
+  let q := SeasonR P₀ A E σ x
+  have hq : 0 < q := Glint.money_pos (token P₀ A X E stX.views ht).1
+  apply six_mean_center (θ₁:=w)
+  intro b
+  exact (H b).trans (by nlinarith only [show a ≤ q/256 from ha,
+    mul_le_mul_of_nonneg_right ht.paid hq.le, hq] : _ ≤ q/64)
+
+lemma tenfold_mean_limit (Y:SeriesR P₀ A X E LL ν Pt Ht O Δ σ) (u:Flavor 6→ℝ)
+    (hY: Ship P₀ A X E LL ν Δ u Y) :
+    |_root_.Tenfold.mean6 u - StartM P₀ A x| ≤ SeasonR P₀ A E σ x/64 := by
+  let v := Y.flagP P₀ A X E LL ν
+  have h (i : Fin 6) : Tendsto (fun n => v n i) atTop (𝓝 (u i)) :=
+    tendsto_pi_nhds.1 hY.shape i
+  have hm : Tendsto (fun n => _root_.Tenfold.mean6 (v n)) atTop
+      (𝓝 (_root_.Tenfold.mean6 u)) :=
+    ((((((h 0).add (h 1)).add (h 2)).add (h 3)).add (h 4)).add (h 5)).div_const 6
+  apply le_of_tendsto' ((hm.sub_const (StartM P₀ A x)).abs)
+  intro k
+  exact tenfold_mean_at P₀ A X (accord (Y.mesh k)) (Y.listed k) E LL ν
+    stX ht (Y.snap k) (hY.mark k) (hY.rich k).2
+
+end Melt
+end Suburb
+end Stratum.MarchQ
+end YM.QCD.Acre

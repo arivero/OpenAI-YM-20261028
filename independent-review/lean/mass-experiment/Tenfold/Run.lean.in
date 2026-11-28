@@ -1,0 +1,13 @@
+import Tenfold.Tuning
+-- upstream YM/Mistral/Aster.lean 2 97 0
+lemma tenfold_family (ε : ℝ) (hp : 0 < ε) (factor : ℝ) (hf : 1 ≤ factor) :
+    _root_.Tenfold.CommonFamily factor ε := by
+-- upstream YM/Mistral/Aster.lean 99 104 0
+    have hF:= tenfold_roam T X ε (Δ:=Δ) W D (fun b=>D b+2) (fun _=>1) wb f g (fun b=>⟨lt_min (he b) (Sprig.vv _),zero_lt_one,Nat.div_le_self _ _,(show D b + 3 ≤ b.new from (by unfold D ChangeQ.new rank; omega)),by omega⟩) (q.n+p.n+6) (q.k+p.k+2) (Nat.le_add_left ..) (Nat.le_add_left ..) V J (?_) rfl (fun b=>(hv b).trans_le (le_max_left ..)) (fun _=>by omega) F (?_) (fun b=> ⟨(by omega), le_max_right .., min_le_right ..⟩) hp N ((Nat.le_add_right ..).trans (Nat.le_add_right ..)) ((Nat.le_add_right ..).trans (Nat.le_add_right ..)) ((Nat.le_add_left ..).trans (Nat.le_add_right ..)) ((Nat.le_add_left ..).trans (Nat.le_add_right ..)) ((le_max_right ..).trans (le_max_right ..)) (fun i j=> (hA ⟨(i,j),rfl⟩).trans (le_max_left ..)) (fun i j=>(hB ⟨(i,j),rfl⟩).trans ((le_max_left ..).trans (le_max_right ..))) factor hf -- arity
+-- upstream YM/Mistral/Aster.lean 106 108 0
+    exact hF
+
+lemma tenfold_ready (ε : ℝ) (hp : 0 < ε) (factor : ℝ) (hf : 1 ≤ factor) :
+    ∀ᶠ β : ℝ in atTop, _root_.Tenfold.TwinReady factor β ε :=
+  (tenfold_family ε hp factor hf).twins
+-- upstream YM/Mistral/Aster.lean 112 117 0
