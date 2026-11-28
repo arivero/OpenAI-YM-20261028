@@ -43,5 +43,21 @@ and quartic_intersection.
 Closing fermion-block check: PASS in a fresh targeted strict package run of
 12 local modules and 87 allowlisted axiom reports, including physical upper
 and lower support, normal_source_transfer, signedContractionPrice,
-signedContractionValue and dressedContractionBound. Unfinished HighFermionFree
-and JointShell scratch modules are not included.
+signedContractionValue and dressedContractionBound. Unfinished HighFermionFree and JointShell scratch modules were excluded
+from that earlier check; subsequent repairs are reported separately.
+
+JointShell repaired: PASS in a fresh strict targeted package run, one module
+and five allowlisted axiom reports. The audited statements include closed_sq,
+det_schur, upper_schur, cubic_identity and cubic_error.
+
+HighFermionFree repaired: PASS in a fresh strict targeted package run, one
+module and three allowlisted axiom reports, including openArmAntiperiodicLimit,
+flatCompressionInverse and flatTransitionBound.
+
+CutoffShellSum: PASS in a fresh strict targeted package run of two modules
+and nine allowlisted axiom reports, including schur_tail, observing_scale_limit,
+unbounded_higgs_ray and physical_limit.
+
+CutoffCounterexample: PASS in a fresh strict targeted package run, one module
+and five allowlisted axiom reports, including harmonic_price, increments_vanish
+and observing_nonconvergence.
