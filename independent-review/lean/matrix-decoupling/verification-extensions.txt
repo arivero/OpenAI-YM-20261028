@@ -29,3 +29,13 @@ FamilyGaugeIntegral / FamilyPressure graph passed a fresh strict check: 38 local
 modules and 159 allowed axiom reports. This includes the updated GenerationRegulator,
 all_families, all_family_gauge and all_family_pressure endpoints. FamilyTensor
 keeps unused-simp checks scoped off only in two multi-branch proofs.
+
+Continuum-facing follow-up: PASS in a fresh targeted strict check of 15 local
+modules and 94 allowlisted axiom reports. Roots were YukawaBudget, RGTilt and
+RGSusceptibility, including YukawaProjection; requires_coordinate,
+subtract_from_interaction, tilted_mean_derivative and lower_response were audited.
+
+Final scalar-jet and window follow-up: PASS in a fresh targeted strict check
+of 15 local modules and 99 allowlisted axiom reports. The audited endpoints
+include full_source_probe, smeared_tilt, ratio_at_or_above_two, ratio_below_two
+and quartic_intersection.
