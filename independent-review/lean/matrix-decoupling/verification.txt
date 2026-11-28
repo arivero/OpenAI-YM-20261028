@@ -1,0 +1,22 @@
+Lean 4.32.0, x86_64-linux-gnu; warningAsError=true, one thread.
+
+Pure profile: PASS, 10 modules and 27 axiom reports. The checked endpoint is
+HeavyQuark.every_su_joint. Source HEAD 3456e5e75cf8d4cd558955a5c7638fba2d68f464;
+VariationSUN.lean was copied unchanged as HeavyQuark.SpecialUnitary.
+
+Chiral profile: PASS, 13 modules and 59 axiom reports, including Branching,
+UVBounds, and Mirrors. EpsilonTrace and its dependencies passed separately
+(5 modules, 22 reports); TwoFamily and its dependency passed separately
+(2 modules, 10 reports). Source HEAD 986dd35e0c0c930b90b0cd5886fb066ff7126be0.
+
+QCD profile: PASS, 11 modules and 41 axiom reports, including the completed
+MatrixModel.Extension endpoint. FreeSinglet passed separately (1 module,
+2 reports), and Gram plus Texture passed separately (2 modules, 8 reports).
+Source HEAD 53f81cafe5cb9cd18cd0d5b49b8364cce50a0fe7.
+
+Every reported dependency was in {propext, Classical.choice, Quot.sound};
+no sorryAx was accepted. Each run used a fresh profile-specific extension
+output directory and prebuilt release/Mathlib oleans supplied by --olean-path.
+The source HEADs were verified; the prebuilt import caches were not rebuilt or
+independently kernel-replayed in these runs. Mathlib-only extension dependencies
+were rebuilt independently within each applicable profile.

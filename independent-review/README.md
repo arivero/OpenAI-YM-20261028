@@ -46,6 +46,8 @@ Each note answers one question raised after the main review. They are commentary
 | [Pions, cutoff removal and the mass gap](reports/pions-cutoff-and-mass-gap.md) | When can a description in terms of hadrons establish a gap in the underlying theory? |
 | [Quark-mass splittings](reports/quark-mass-splittings.md) | Which minimum and maximum splittings do the October and November proofs control, and which steps extend to three sea flavors? |
 | [Tenfold splittings and the QCD scale](reports/tenfold-splitting-and-qcd-scale.md) | Can two fully reconstructed six-flavor theories have tenfold different mass splittings at one reference coupling, and where can their masses sit relative to a QCD scale? |
+| [Heavy-quark decoupling](reports/heavy-quark-decoupling.md) · [PDF](reports/heavy-quark-decoupling.pdf) | Which heavy-mass and cutoff limits recover pure gauge correlations for every SU(N)? |
+| [Chiral SU(5) generation and mass matrices](reports/chiral-mass-and-generations.md) · [PDF](reports/chiral-mass-and-generations.pdf) | Which generation counts and mixing patterns have an interacting construction? What changes with a propagating Higgs? |
 
 ## Findings in brief
 
