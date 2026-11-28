@@ -22,3 +22,10 @@ GenerationBaseline: PASS, 7 modules and 55 axiom reports, including
 GenerationReference and baseline_nonzero. PressureSelection: PASS, 20 modules
 and 66 axiom reports, including physical_relative_pressure. These later
 isolated checks used fresh temporary outputs and the same pinned import cache.
+
+FamilyReadout final source: PASS, 11 local modules and 80 allowed axiom reports,
+including field_readouts and fluctuating_field_bound. The final combined
+FamilyGaugeIntegral / FamilyPressure graph passed a fresh strict check: 38 local
+modules and 159 allowed axiom reports. This includes the updated GenerationRegulator,
+all_families, all_family_gauge and all_family_pressure endpoints. FamilyTensor
+keeps unused-simp checks scoped off only in two multi-branch proofs.

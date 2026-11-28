@@ -35,7 +35,9 @@ ROOTS = {
         'ChiralMass.GenerationBaseline',
         'ChiralMass.DynamicalSymmetry', 'ChiralMass.YukawaPolynomial',
         'ChiralMass.RealizedCuts', 'ChiralMass.Pressure', 'ChiralMass.PressureBounds',
-        'ChiralMass.PressureSelection',
+        'ChiralMass.PressureSelection', 'ChiralMass.FamilyDynamics',
+        'ChiralMass.FamilyReadout', 'ChiralMass.FamilyGaugeIntegral',
+        'ChiralMass.FamilyPressure',
         'ChiralMass.RGScalar', 'ChiralMass.RGScreening',
         'ChiralMass.MirrorPositive', 'ChiralMass.MirrorMulti', 'ChiralMass.PhysicalGrowth'],
     'qcd': ['MatrixModel.Continuum', 'MatrixModel.SoftExtension',
@@ -50,7 +52,14 @@ REQUIRED = {
                'ChiralMass.UVBounds.three_generation_rays', 'ChiralMass.EpsilonTrace.eps_trace',
                'ChiralMass.UVBounds.two_family_mixing', 'ChiralMass.UVBounds.one_family_coefficients',
                'ChiralMass.YukawaTrace.mixed_down', 'ChiralMass.YukawaTrace.mixed_up'},
-    'chiral-extensions': {'ChiralMass.GenerationBaseline.baseline_nonzero',
+    'chiral-extensions': {'ChiralMass.FamilyDynamics.all_families',
+        'ChiralMass.FamilyDynamics.all_family_gauge',
+        'ChiralMass.FamilyDynamics.all_family_pressure',
+        'ChiralMass.FamilyYukawa.field_readouts',
+        'ChiralMass.FamilyYukawa.extract_physical',
+        'ChiralMass.FamilyYukawa.fluctuating_field_bound',
+        'ChiralMass.GenerationRegulator.select_actual_parameters',
+        'ChiralMass.GenerationBaseline.baseline_nonzero',
         'ChiralMass.Pressure.physical_relative_pressure',
         'ChiralMass.GenerationGlobal.orbit_all',
         'ChiralMass.GenerationTransport.log_fillN',
@@ -95,7 +104,7 @@ def run(args):
     if 'version 4.32.0' not in version:
         raise ValueError(f'Expected Lean 4.32.0, got {version}')
     local = HERE / 'src'
-    roots = [args.only_module] if args.only_module else list(ROOTS[args.suite])
+    roots = args.only_module if args.only_module else list(ROOTS[args.suite])
     visited, visiting, order, missing = set(), set(), [], set()
 
     def local_source(module):
@@ -123,8 +132,9 @@ def run(args):
         visited.add(module)
         order.append(module)
 
-    if args.only_module and not local_source(args.only_module).is_file():
-        raise ValueError(f'Unknown local module: {args.only_module}')
+    for module in args.only_module or []:
+        if not local_source(module).is_file():
+            raise ValueError(f'Unknown local module: {module}')
     for module in roots:
         walk(module)
     if missing:
@@ -164,7 +174,7 @@ def main():
     parser.add_argument('suite', choices=sorted(PINS))
     parser.add_argument('project', type=Path, help='root of the pinned release source checkout')
     parser.add_argument('--olean-path', help='exact release and Mathlib search path, separated by os.pathsep')
-    parser.add_argument('--only-module', help='check this local module and its local dependencies')
+    parser.add_argument('--only-module', action='append', help='check this local module and its local dependencies; may be repeated')
     run(parser.parse_args())
 
 
